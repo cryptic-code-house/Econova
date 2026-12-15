@@ -44,7 +44,11 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
   const [capacity, setCapacity] = useState('');
   const [roofArea, setRoofArea] = useState('');
   const [notes, setNotes] = useState('');
+  const [formError, setFormError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  const sanitizeSingleLine = (val: string, maxLen: number) =>
+    val.replace(/[\r\n\0]+/g, ' ').trim().slice(0, maxLen);
 
   // Sync only when a new prefill payload arrives (preserves user edits while drawer stays open)
   useEffect(() => {
@@ -98,6 +102,26 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const cleanName = sanitizeSingleLine(name, 80);
+    const cleanPhone = sanitizeSingleLine(phone, 20);
+    const cleanEmail = sanitizeSingleLine(email, 120);
+    const cleanNotes = notes.replace(/\0/g, '').trim().slice(0, 600);
+
+    if (!cleanName || !cleanPhone || !cleanEmail || !cleanNotes) {
+      setFormError('Please fill in all required fields without leaving them blank.');
+      return;
+    }
+    if (!/^[+0-9\s\-()]{7,20}$/.test(cleanPhone)) {
+      setFormError('Please enter a valid phone number (7–20 digits/symbols).');
+      return;
+    }
+    setFormError('');
+    setName(cleanName);
+    setCompany(sanitizeSingleLine(company, 100));
+    setPhone(cleanPhone);
+    setEmail(cleanEmail);
+    setRoofArea(sanitizeSingleLine(roofArea, 40));
+    setNotes(cleanNotes);
     setSubmitted(true);
   };
 
@@ -225,7 +249,7 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
                   <MessageCircle size={13} /> Get Estimate on WhatsApp
                 </a>
                 <a
-                  href={`${BRAND.emailHref}?subject=${encodeURIComponent(`Solar EPC Site Assessment — ${projectType} (${city})`)}&body=${encodeURIComponent(`Name: ${name}\nCompany: ${company}\nPhone: ${phone}\nEmail: ${email}\nLocation: ${city}\nProject Type: ${projectType}\nApproximate Capacity: ${capacity}\nRoof Area: ${roofArea}\nMessage: ${notes}`)}`}
+                  href={`${BRAND.emailHref}?subject=${encodeURIComponent(sanitizeSingleLine(`Solar EPC Site Assessment — ${projectType} (${city})`, 140))}&body=${encodeURIComponent(`Name: ${sanitizeSingleLine(name, 80)}\nCompany: ${sanitizeSingleLine(company, 100)}\nPhone: ${sanitizeSingleLine(phone, 20)}\nEmail: ${sanitizeSingleLine(email, 120)}\nLocation: ${sanitizeSingleLine(city, 50)}\nProject Type: ${sanitizeSingleLine(projectType, 40)}\nApproximate Capacity: ${sanitizeSingleLine(capacity, 40)}\nRoof Area: ${sanitizeSingleLine(roofArea, 40)}\nMessage: ${notes.replace(/\0/g, '').trim().slice(0, 600)}`.slice(0, 1500))}`}
                   className="arch-btn arch-btn-glass"
                 >
                   <Mail size={13} /> Send via Email
@@ -269,18 +293,18 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                 <label style={labelStyle}>
                   Full Name *
-                  <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" style={inputStyle} />
+                  <input required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" style={inputStyle} />
                 </label>
                 <label style={labelStyle}>
                   Phone Number *
-                  <input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 ..." style={inputStyle} />
+                  <input required type="tel" maxLength={20} pattern="[+0-9\s\-()]{7,20}" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 ..." style={inputStyle} />
                 </label>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                 <label style={labelStyle}>
                   Company / Facility
-                  <input value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Optional" style={inputStyle} />
+                  <input maxLength={100} value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Optional" style={inputStyle} />
                 </label>
                 <label style={labelStyle}>
                   Maharashtra Location *
@@ -306,19 +330,20 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
                 </label>
                 <label style={labelStyle}>
                   Roof / Land Area (Optional)
-                  <input value={roofArea} onChange={(e) => setRoofArea(e.target.value)} placeholder="e.g. 5,000 sq.ft" style={inputStyle} />
+                  <input maxLength={40} value={roofArea} onChange={(e) => setRoofArea(e.target.value)} placeholder="e.g. 5,000 sq.ft" style={inputStyle} />
                 </label>
               </div>
 
               <label style={labelStyle}>
                 Email Address *
-                <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" style={inputStyle} />
+                <input required type="email" maxLength={120} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" style={inputStyle} />
               </label>
 
               <label style={labelStyle}>
                 Message &amp; Facility Details *
                 <textarea
                   required
+                  maxLength={600}
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
@@ -326,6 +351,12 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
                   style={{ ...inputStyle, resize: 'vertical' }}
                 />
               </label>
+
+              {formError && (
+                <div role="alert" style={{ fontSize: '0.78rem', color: 'var(--color-accent-bright)', fontFamily: 'var(--font-mono)' }}>
+                  {formError}
+                </div>
+              )}
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', marginTop: '0.25rem' }}>
                 <button type="submit" className="arch-btn arch-btn-accent" style={{ width: '100%', height: '44px' }}>
