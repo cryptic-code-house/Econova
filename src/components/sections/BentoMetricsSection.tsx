@@ -153,7 +153,7 @@ export const BentoMetricsSection: React.FC<BentoMetricsSectionProps> = ({ reduce
             <EyebrowLabel>Track Record &amp; Regional Footprint</EyebrowLabel>
           </div>
           <h2 style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.167, margin: 0 }}>
-            Verified scale across Maharashtra.
+            Solar EPC Expertise Across Maharashtra.
           </h2>
         </div>
 
@@ -172,8 +172,8 @@ export const BentoMetricsSection: React.FC<BentoMetricsSectionProps> = ({ reduce
               style={{
                 backgroundColor: 'var(--color-secondary-background)',
                 borderRadius: 'var(--radius-bento)',
-                padding: 'clamp(1.75rem, 3.333vw, 3rem)',
-                minHeight: '275px',
+                padding: 'clamp(1.6rem, 2.8vw, 2.5rem)',
+                minHeight: '225px',
                 overflow: 'hidden',
                 display: 'flex',
                 flexDirection: 'column',
@@ -183,30 +183,49 @@ export const BentoMetricsSection: React.FC<BentoMetricsSectionProps> = ({ reduce
             >
               <div
                 style={{
-                  alignSelf: 'flex-end',
-                  fontSize: 'clamp(2.8rem, 5.2vw, 5.2rem)',
-                  fontWeight: 200,
-                  letterSpacing: '-0.055em',
-                  lineHeight: 0.95,
-                  whiteSpace: 'nowrap',
-                  color: 'var(--color-kpi-text)',
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  justifyContent: 'space-between',
+                  gap: '1rem',
                 }}
               >
-                <AnimatedStatValue
-                  statKey={stat.label}
-                  target={stat.target}
-                  suffix={stat.suffix}
-                  durationMs={stat.durationMs}
-                  shouldStart={statsTriggered}
-                  reducedMotion={reducedMotion}
-                />
+                <div
+                  style={{
+                    fontSize: 'clamp(2.75rem, 4.4vw, 4.25rem)',
+                    fontWeight: 300,
+                    letterSpacing: '-0.045em',
+                    lineHeight: 1,
+                    whiteSpace: 'nowrap',
+                    color: 'var(--color-primary-text)',
+                  }}
+                >
+                  <AnimatedStatValue
+                    statKey={stat.label}
+                    target={stat.target}
+                    suffix={stat.suffix}
+                    durationMs={stat.durationMs}
+                    shouldStart={statsTriggered}
+                    reducedMotion={reducedMotion}
+                  />
+                </div>
+                <span
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.68rem',
+                    letterSpacing: '0.08em',
+                    color: 'var(--color-accent-bright)',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  {stat.label.includes('Projects') ? '01 · PORTFOLIO' : '02 · CAPACITY'}
+                </span>
               </div>
 
               <div>
-                <h3 style={{ fontSize: 'var(--text-h4)', fontWeight: 300, letterSpacing: '-0.02em', margin: '0 0 0.45rem', color: 'var(--color-primary-text)' }}>
+                <h3 style={{ fontSize: 'var(--text-h4)', fontWeight: 400, letterSpacing: '-0.02em', margin: '0 0 0.4rem', color: 'var(--color-primary-text)' }}>
                   {stat.label}
                 </h3>
-                <p style={{ margin: 0, fontSize: 'var(--text-body)', fontWeight: 300, color: 'var(--color-kpi-text)', lineHeight: 1.375, letterSpacing: '-0.02em', maxWidth: '30ch' }}>
+                <p style={{ margin: 0, fontSize: '0.92rem', fontWeight: 300, color: 'var(--color-secondary-text)', lineHeight: 1.48, letterSpacing: '-0.01em', maxWidth: '36ch' }}>
                   {stat.detail}
                 </p>
               </div>
@@ -237,29 +256,48 @@ export const BentoMetricsSection: React.FC<BentoMetricsSectionProps> = ({ reduce
             >
               <div
                 style={{
-                  alignSelf: 'flex-end',
-                  fontSize: 'clamp(2.6rem, 4.6vw, 4.4rem)',
-                  fontWeight: 200,
-                  letterSpacing: '-0.055em',
-                  lineHeight: 0.95,
-                  whiteSpace: 'nowrap',
-                  color: 'var(--color-kpi-text)',
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  justifyContent: 'space-between',
+                  gap: '1rem',
                 }}
               >
-                <AnimatedStatValue
-                  statKey={experienceStat.label}
-                  target={experienceStat.target}
-                  suffix={experienceStat.suffix}
-                  durationMs={experienceStat.durationMs}
-                  shouldStart={statsTriggered}
-                  reducedMotion={reducedMotion}
-                />
+                <div
+                  style={{
+                    fontSize: 'clamp(2.75rem, 4.4vw, 4.25rem)',
+                    fontWeight: 300,
+                    letterSpacing: '-0.045em',
+                    lineHeight: 1,
+                    whiteSpace: 'nowrap',
+                    color: 'var(--color-primary-text)',
+                  }}
+                >
+                  <AnimatedStatValue
+                    statKey={experienceStat.label}
+                    target={experienceStat.target}
+                    suffix={experienceStat.suffix}
+                    durationMs={experienceStat.durationMs}
+                    shouldStart={statsTriggered}
+                    reducedMotion={reducedMotion}
+                  />
+                </div>
+                <span
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.68rem',
+                    letterSpacing: '0.08em',
+                    color: 'var(--color-accent-bright)',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  03 · TRACK RECORD
+                </span>
               </div>
               <div>
-                <h3 style={{ fontSize: 'var(--text-h4)', fontWeight: 300, letterSpacing: '-0.02em', margin: '0 0 0.35rem', color: 'var(--color-primary-text)' }}>
+                <h3 style={{ fontSize: 'var(--text-h4)', fontWeight: 400, letterSpacing: '-0.02em', margin: '0 0 0.4rem', color: 'var(--color-primary-text)' }}>
                   {experienceStat.label}
                 </h3>
-                <p style={{ margin: 0, fontSize: 'var(--text-body)', fontWeight: 300, color: 'var(--color-kpi-text)', lineHeight: 1.375, letterSpacing: '-0.02em', maxWidth: '34ch' }}>
+                <p style={{ margin: 0, fontSize: '0.92rem', fontWeight: 300, color: 'var(--color-secondary-text)', lineHeight: 1.48, letterSpacing: '-0.01em', maxWidth: '38ch' }}>
                   {experienceStat.detail}
                 </p>
               </div>
@@ -279,7 +317,7 @@ export const BentoMetricsSection: React.FC<BentoMetricsSectionProps> = ({ reduce
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                 <span className="eyebrow-label" style={{ color: 'var(--color-kpi-text)' }}>
-                  Verified EPC Scope
+                  Complete EPC Scope
                 </span>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-accent-bright)' }}>
                   END-TO-END

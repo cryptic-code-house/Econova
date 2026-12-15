@@ -50,7 +50,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
                   margin: '0 0 1.5rem',
                 }}
               >
-                Practical engineering. Disciplined execution. Long-term solar performance.
+                {BRAND.footerDescription}
               </h2>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
                 <button type="button" onClick={onOpenAssessment} className="arch-btn arch-btn-dark">
@@ -72,19 +72,42 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
               </div>
             </div>
 
-            <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.15rem', flexWrap: 'wrap' }}>
               <div
                 style={{
-                  fontSize: 'clamp(2.6rem, 5.8vw, 4.8rem)',
-                  fontWeight: 400,
-                  letterSpacing: '-0.05em',
-                  lineHeight: 0.9,
+                  backgroundColor: '#0A0A0C',
+                  borderRadius: '14px',
+                  padding: '0.75rem 1rem',
+                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.22)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                 }}
               >
-                {BRAND.shortName}
+                <img
+                  src="/images/logo-full.png"
+                  alt="Econova Power Solutions Pvt. Ltd. logo"
+                  style={{
+                    width: '132px',
+                    height: 'auto',
+                    display: 'block',
+                  }}
+                />
               </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', letterSpacing: '0.1em', marginTop: '0.45rem', fontWeight: 400 }}>
-                {BRAND.subName}
+              <div>
+                <div
+                  style={{
+                    fontSize: 'clamp(1.65rem, 3.2vw, 2.5rem)',
+                    fontWeight: 500,
+                    letterSpacing: '-0.03em',
+                    lineHeight: 1.05,
+                  }}
+                >
+                  Econova Power
+                </div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', letterSpacing: '0.12em', marginTop: '0.35rem', fontWeight: 500 }}>
+                  SOLUTIONS PVT. LTD.
+                </div>
               </div>
             </div>
           </div>

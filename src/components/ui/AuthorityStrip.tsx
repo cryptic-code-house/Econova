@@ -1,33 +1,11 @@
 import React from 'react';
 import { EyebrowLabel } from './EyebrowLabel';
-
-const ALIGNMENTS = [
-  {
-    code: 'SUBSIDY SCHEME',
-    title: 'PM Surya Ghar: Muft Bijli Yojana',
-    note: 'End-to-end residential & society application guidance',
-  },
-  {
-    code: 'GRID SYNC',
-    title: 'DISCOM Net-Metering Coordination',
-    note: 'Commissioning & bidirectional meter execution',
-  },
-  {
-    code: 'HARDWARE ECOSYSTEM',
-    title: 'Tier-1 PV & Inverter Architecture',
-    note: 'QA-checked procurement matched to site load profiles',
-  },
-  {
-    code: 'LIFECYCLE QA',
-    title: 'Documented Site QC & O&M',
-    note: 'Pre-energization checks & preventive plant care',
-  },
-];
+import { BRAND } from '../../data/brand';
 
 export const AuthorityStrip: React.FC = () => {
   return (
     <section
-      aria-label="Engineering Standards and Programme Alignment"
+      aria-label="Why Choose Econova"
       data-nav-surface="dark"
       style={{
         position: 'relative',
@@ -35,7 +13,7 @@ export const AuthorityStrip: React.FC = () => {
         backgroundColor: '#121214',
         borderTop: '1px solid var(--color-border-dark)',
         borderBottom: '1px solid var(--color-border-dark)',
-        paddingBlock: 'clamp(2.25rem, 4vw, 3.25rem)',
+        paddingBlock: 'clamp(2.5rem, 4.5vw, 3.75rem)',
       }}
     >
       <div className="container-arch">
@@ -49,7 +27,7 @@ export const AuthorityStrip: React.FC = () => {
             marginBottom: '1.5rem',
           }}
         >
-          <EyebrowLabel>Engineering Standards &amp; Programme Alignment</EyebrowLabel>
+          <EyebrowLabel>Why Choose Econova</EyebrowLabel>
           <span
             style={{
               fontFamily: 'var(--font-mono)',
@@ -57,22 +35,22 @@ export const AuthorityStrip: React.FC = () => {
               color: 'var(--color-muted-text)',
             }}
           >
-            VERIFIED EPC CAPABILITIES · MAHARASHTRA SOLAR ECOSYSTEM
+            SITE-BASED ENGINEERING · DOCUMENTED QA · DAILY SITE SAFETY
           </span>
         </div>
 
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
             gap: '1rem',
           }}
         >
-          {ALIGNMENTS.map((item) => (
+          {BRAND.whyChoose.map((item) => (
             <div
               key={item.title}
               style={{
-                padding: '1rem 1.15rem',
+                padding: '1.1rem 1.2rem',
                 borderRadius: '10px',
                 backgroundColor: 'rgba(255, 255, 255, 0.03)',
                 border: '1px solid rgba(238, 238, 238, 0.1)',
@@ -102,10 +80,10 @@ export const AuthorityStrip: React.FC = () => {
               </div>
               <div
                 style={{
-                  fontSize: '0.78rem',
+                  fontSize: '0.8rem',
                   fontWeight: 300,
                   color: 'var(--color-muted-text)',
-                  lineHeight: 1.4,
+                  lineHeight: 1.45,
                 }}
               >
                 {item.note}

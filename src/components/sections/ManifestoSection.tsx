@@ -2,11 +2,11 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { EyebrowLabel } from '../ui/EyebrowLabel';
+import { BRAND } from '../../data/brand';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const STATEMENT =
-  'We engineer industrial, commercial, and residential solar infrastructure across Maharashtra—combining structural precision, Tier-1 procurement, and dependable long-term support.';
+const STATEMENT = BRAND.whoWeAre;
 
 interface ManifestoSectionProps {
   reducedMotion: boolean;
@@ -56,7 +56,7 @@ export const ManifestoSection: React.FC<ManifestoSectionProps> = ({ reducedMotio
     >
       <div className="container-arch">
         <div style={{ marginBottom: '2rem' }}>
-          <EyebrowLabel dotColor="#000000">Engineering Philosophy</EyebrowLabel>
+          <EyebrowLabel dotColor="#000000">Who We Are</EyebrowLabel>
         </div>
 
         <p
@@ -84,6 +84,42 @@ export const ManifestoSection: React.FC<ManifestoSectionProps> = ({ reducedMotio
             </span>
           ))}
         </p>
+
+        <div
+          style={{
+            marginTop: 'clamp(2.5rem, 5vw, 4rem)',
+            paddingTop: 'clamp(1.75rem, 3vw, 2.5rem)',
+            borderTop: '1px solid rgba(0, 0, 0, 0.2)',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+            gap: 'clamp(1.25rem, 2.5vw, 2.25rem)',
+          }}
+        >
+          <div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem', opacity: 0.78 }}>
+              Approach · {BRAND.approach.title}
+            </div>
+            <p style={{ margin: 0, fontSize: '0.92rem', fontWeight: 400, lineHeight: 1.48, color: '#000000' }}>
+              {BRAND.approach.description}
+            </p>
+          </div>
+          <div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem', opacity: 0.78 }}>
+              Our Mission
+            </div>
+            <p style={{ margin: 0, fontSize: '0.92rem', fontWeight: 400, lineHeight: 1.48, color: '#000000' }}>
+              {BRAND.mission}
+            </p>
+          </div>
+          <div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem', opacity: 0.78 }}>
+              Our Vision
+            </div>
+            <p style={{ margin: 0, fontSize: '0.92rem', fontWeight: 400, lineHeight: 1.48, color: '#000000' }}>
+              {BRAND.vision}
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

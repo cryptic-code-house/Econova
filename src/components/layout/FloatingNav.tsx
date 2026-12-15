@@ -185,34 +185,46 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
               pointerEvents: 'auto',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.45rem',
-              height: '36px',
-              padding: '0 14px',
+              gap: '0.6rem',
+              height: '38px',
+              padding: '0 14px 0 11px',
               borderRadius: '9999px',
-              border: 'none',
-              backgroundColor: brandBg,
+              border: '1px solid rgba(255, 255, 255, 0.14)',
+              backgroundColor: 'rgba(10, 10, 12, 0.9)',
               backdropFilter: 'blur(14px) saturate(150%)',
               WebkitBackdropFilter: 'blur(14px) saturate(150%)',
-              color: brandFg,
+              color: '#F5F5F7',
               fontFamily: 'var(--font-display)',
-              fontWeight: 500,
-              fontSize: '0.76rem',
-              letterSpacing: '0.03em',
-              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.22), 0 4px 14px rgba(0, 0, 0, 0.12)',
+              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.16), 0 4px 14px rgba(0, 0, 0, 0.18)',
               transition:
                 'background-color 0.35s var(--ease-expo-out), color 0.35s var(--ease-expo-out), filter 0.25s ease',
             }}
           >
-            <span
+            <img
+              src="/images/logo-mark.png"
+              alt="Econova Power Solutions Pvt. Ltd."
               style={{
-                width: 6,
-                height: 6,
-                borderRadius: '50%',
-                backgroundColor: brandFg,
-                transition: 'background-color 0.35s var(--ease-expo-out)',
+                height: '18px',
+                width: 'auto',
+                display: 'block',
+                objectFit: 'contain',
               }}
             />
-            {BRAND.shortName}
+            <span
+              style={{
+                display: 'inline-flex',
+                flexDirection: 'column',
+                alignItems: 'flex-start',
+                lineHeight: 1.05,
+              }}
+            >
+              <span style={{ fontSize: '0.76rem', fontWeight: 600, letterSpacing: '0.06em' }}>
+                ECONOVA
+              </span>
+              <span style={{ fontSize: '0.52rem', fontWeight: 400, letterSpacing: '0.09em', color: 'var(--color-accent-bright)' }}>
+                POWER SOLUTIONS
+              </span>
+            </span>
           </button>
 
           {/* Desktop Compact Centered Liquid-Glass Navigation Pill */}

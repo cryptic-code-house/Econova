@@ -92,10 +92,10 @@ export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1.25rem', marginBottom: '2.5rem' }}>
             <div>
               <div style={{ marginBottom: '0.85rem' }}>
-                <EyebrowLabel>Verified EPC Portfolio</EyebrowLabel>
+                <EyebrowLabel>Sample EPC Portfolio</EyebrowLabel>
               </div>
               <h2 style={{ fontSize: 'var(--text-h2)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.167, margin: 0 }}>
-                Featured Ahilyanagar deployments.
+                Representative Ahilyanagar deployments.
               </h2>
             </div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-label)', color: 'var(--color-ink-dark-muted)' }}>

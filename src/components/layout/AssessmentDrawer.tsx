@@ -10,12 +10,32 @@ interface AssessmentDrawerProps {
   prefill: AssessmentPrefill | null;
 }
 
+const PROJECT_TYPES = [
+  'Industrial Rooftop',
+  'Commercial Rooftop',
+  'Ground Mounted',
+  'Institutional',
+  'O&M',
+  'Consultancy',
+  'Other',
+] as const;
+
+const CAPACITY_RANGES = [
+  'Below 10 kW',
+  '10–50 kW',
+  '50–100 kW',
+  '100–500 kW',
+  'Above 500 kW',
+  'Not Sure',
+] as const;
+
 export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
   open,
   onClose,
   prefill,
 }) => {
   const [segment, setSegment] = useState<CustomerSegment>('Industrial');
+  const [projectType, setProjectType] = useState<string>('Industrial Rooftop');
   const [city, setCity] = useState('Ahilyanagar');
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
@@ -30,6 +50,9 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
   useEffect(() => {
     if (!prefill) return;
     setSegment(prefill.segment);
+    if (prefill.segment === 'Industrial') setProjectType('Industrial Rooftop');
+    else if (prefill.segment === 'Commercial') setProjectType('Commercial Rooftop');
+    else setProjectType('Other');
     if (prefill.recommendedKw) {
       setCapacity(`${prefill.recommendedKw} kW`);
     }
@@ -83,6 +106,7 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Request Solar Site Assessment"
+      data-lenis-prevent
       style={{
         position: 'fixed',
         inset: 0,
@@ -91,15 +115,18 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
         justifyContent: 'flex-end',
         backgroundColor: 'rgba(0, 0, 0, 0.72)',
         backdropFilter: 'blur(8px)',
+        overscrollBehavior: 'contain',
       }}
       onClick={onClose}
     >
       <div
+        data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
         style={{
           width: 'min(100%, 540px)',
           height: '100%',
           overflowY: 'auto',
+          overscrollBehavior: 'contain',
           backgroundColor: 'var(--color-secondary-background)',
           borderLeft: '1px solid var(--color-border-dark)',
           padding: 'clamp(1.5rem, 3vw, 2.5rem)',
@@ -198,7 +225,7 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
                   <MessageCircle size={13} /> Get Estimate on WhatsApp
                 </a>
                 <a
-                  href={`${BRAND.emailHref}?subject=${encodeURIComponent(`Solar EPC Site Assessment — ${segment} (${city})`)}&body=${encodeURIComponent(`Name: ${name}\nCompany: ${company}\nPhone: ${phone}\nLocation: ${city}\nEstimated Capacity: ${capacity}\nRoof Area: ${roofArea}\nNotes: ${notes}`)}`}
+                  href={`${BRAND.emailHref}?subject=${encodeURIComponent(`Solar EPC Site Assessment — ${projectType} (${city})`)}&body=${encodeURIComponent(`Name: ${name}\nCompany: ${company}\nPhone: ${phone}\nEmail: ${email}\nLocation: ${city}\nProject Type: ${projectType}\nApproximate Capacity: ${capacity}\nRoof Area: ${roofArea}\nMessage: ${notes}`)}`}
                   className="arch-btn arch-btn-glass"
                 >
                   <Mail size={13} /> Send via Email
@@ -209,26 +236,31 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem' }}>
               <div>
                 <span style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-muted-text)', marginBottom: '0.5rem' }}>
-                  Project Segment
+                  Project Type
                 </span>
                 <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
-                  {(['Industrial', 'Commercial', 'Residential'] as CustomerSegment[]).map((seg) => (
+                  {PROJECT_TYPES.map((type) => (
                     <button
-                      key={seg}
+                      key={type}
                       type="button"
-                      onClick={() => setSegment(seg)}
+                      onClick={() => {
+                        setProjectType(type);
+                        if (type === 'Industrial Rooftop' || type === 'Ground Mounted') setSegment('Industrial');
+                        else if (type === 'Commercial Rooftop' || type === 'Institutional' || type === 'O&M' || type === 'Consultancy') setSegment('Commercial');
+                        else setSegment('Residential');
+                      }}
                       style={{
-                        padding: '0.45rem 0.9rem',
+                        padding: '0.42rem 0.78rem',
                         borderRadius: 'var(--radius-button)',
                         border: '1px solid',
-                        borderColor: segment === seg ? 'var(--color-accent)' : 'var(--color-border-dark)',
-                        backgroundColor: segment === seg ? 'var(--color-accent)' : 'transparent',
-                        color: segment === seg ? '#000000' : 'var(--color-primary-text)',
+                        borderColor: projectType === type ? 'var(--color-accent)' : 'var(--color-border-dark)',
+                        backgroundColor: projectType === type ? 'var(--color-accent)' : 'transparent',
+                        color: projectType === type ? '#000000' : 'var(--color-primary-text)',
                         fontFamily: 'var(--font-mono)',
-                        fontSize: '0.72rem',
+                        fontSize: '0.68rem',
                       }}
                     >
-                      {seg}
+                      {type}
                     </button>
                   ))}
                 </div>
@@ -264,27 +296,33 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                 <label style={labelStyle}>
-                  Target Capacity (Editable)
-                  <input value={capacity} onChange={(e) => setCapacity(e.target.value)} placeholder="e.g. 50 kW – 200 kW" style={inputStyle} />
+                  Approximate Capacity
+                  <select value={CAPACITY_RANGES.includes(capacity as (typeof CAPACITY_RANGES)[number]) ? capacity : ''} onChange={(e) => setCapacity(e.target.value)} style={inputStyle}>
+                    <option value="">{capacity || 'Select range (optional)'}</option>
+                    {CAPACITY_RANGES.map((range) => (
+                      <option key={range} value={range}>{range}</option>
+                    ))}
+                  </select>
                 </label>
                 <label style={labelStyle}>
-                  Roof / Land Area (Editable)
+                  Roof / Land Area (Optional)
                   <input value={roofArea} onChange={(e) => setRoofArea(e.target.value)} placeholder="e.g. 5,000 sq.ft" style={inputStyle} />
                 </label>
               </div>
 
               <label style={labelStyle}>
-                Email Address
-                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" style={inputStyle} />
+                Email Address *
+                <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" style={inputStyle} />
               </label>
 
               <label style={labelStyle}>
-                Calculated Specs &amp; Roof Notes
+                Message &amp; Facility Details *
                 <textarea
+                  required
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Industrial tin shed, RCC terrace, ground-mounted land, or hybrid BESS requirement..."
+                  placeholder="Share facility details, roof type, or energy requirements for our follow-up discussion..."
                   style={{ ...inputStyle, resize: 'vertical' }}
                 />
               </label>

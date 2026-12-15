@@ -10,49 +10,43 @@ export const EPC_PROCESS_STEPS: EpcStep[] = [
   {
     number: '01',
     title: 'Site Assessment',
-    phase: 'Structural & Electrical Audit',
-    summary:
-      'On-site inspection of roof geometry, load-bearing capacity, shading profiles, and existing LT/HT electrical panels.',
-    deliverable: 'Shadow & Structural Audit Report',
+    phase: 'Site Audit',
+    summary: 'We check your roof strength, shading and electrical setup on site.',
+    deliverable: 'Site & Shadow Report',
   },
   {
     number: '02',
     title: 'Feasibility & Design',
-    phase: 'Yield & ROI Modeling',
-    summary:
-      'Irradiance simulation tailored to Maharashtra solar insolation curves, tariff analysis, and PM Surya Ghar subsidy mapping where eligible.',
-    deliverable: 'kWh Generation & Payback Forecast',
+    phase: 'Sizing & ROI',
+    summary: 'We estimate energy yield and size the system to your power bills.',
+    deliverable: 'Yield & Sizing Study',
   },
   {
     number: '03',
     title: 'Engineering',
-    phase: 'CAD, Wind-Load & SLD',
-    summary:
-      'Detailed single-line diagrams (SLD), hot-dip galvanized/anodized mounting schematics, DC/AC string sizing, and earthing design.',
-    deliverable: 'Certified GFC Engineering Drawings',
+    phase: 'Drawings & Safety',
+    summary: 'We prepare structural, electrical and protection layouts for your site.',
+    deliverable: 'Engineering Drawings',
   },
   {
     number: '04',
     title: 'Procurement',
-    phase: 'Tier-1 Component Sourcing',
-    summary:
-      'Verified sourcing of Mono-PERC/TOPCon PV modules, smart hybrid/grid-tie inverters, BESS banks, and weatherproof balance-of-system switchgear.',
-    deliverable: 'QA-Checked Equipment Dispatch',
+    phase: 'Equipment Sourcing',
+    summary: 'We source panels, inverters and mounts to clear quality specs.',
+    deliverable: 'QA-Checked Dispatch',
   },
   {
     number: '05',
     title: 'Installation',
-    phase: 'Disciplined Site Execution',
-    summary:
-      'Non-penetrating or sealed industrial roof mounting, UV-rated DC cabling, ACDB/DCDB protection, and lightning arrestor integration.',
-    deliverable: 'Documented QC Site Checklists',
+    phase: 'Site Execution',
+    summary: 'Our crew installs the system following safety rules and stage checks.',
+    deliverable: 'Site Safety Checklists',
   },
   {
     number: '06',
     title: 'Commissioning',
-    phase: 'Grid Sync & Lifecycle O&M',
-    summary:
-      'DISCOM net-metering coordination, insulation & thermal testing, telemetry activation, and ongoing preventive O&M support.',
-    deliverable: 'Energization & Handover Dossier',
+    phase: 'Grid Sync & O&M',
+    summary: 'We test, connect net-metering, hand over docs and support upkeep.',
+    deliverable: 'Handover & Net-Metering',
   },
 ];

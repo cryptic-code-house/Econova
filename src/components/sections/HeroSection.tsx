@@ -150,9 +150,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               color: 'var(--color-primary-text)',
             }}
           >
-            Powering Progress.
+            Powering Maharashtra
             <br />
-            Sustainably.
+            with Smarter Solar Solutions.
           </h1>
 
           <div className="hero-reveal" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
@@ -194,7 +194,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             textShadow: '0 1px 12px rgba(0, 0, 0, 0.45)',
           }}
         >
-          End-to-end solar engineering solutions designed for industries, businesses and a cleaner energy future.
+          {BRAND.homepageDescription}
         </p>
 
         <button
