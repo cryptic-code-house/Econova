@@ -61,8 +61,17 @@
 - `npm audit --json`: **0 vulnerabilities** (`0` critical, `0` high, `0` moderate, `0` low).
 - `npm run lint` (`oxlint`): **0 errors** (4 pre-existing `react(set-state-in-effect)` warnings).
 - `npm run build` (`tsc -b && vite build`): **Passed** in `495ms`; verified `0` `.map` files in `dist/`.
-- **HTTP Response Headers (`http://127.0.0.1:4173/`):** Verified `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy` in the live HTTP response.
-- **Browser Verification (`openbot_browser` on `http://127.0.0.1:4173/`):** Confirmed zero CSP errors, zero console errors, and verified `AssessmentDrawer` input `maxLength` and `pattern` attributes in the DOM.
+- **HTTP Response Headers (Local Preview `http://127.0.0.1:4173/`):** Verified `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy`.
+- **Production Verification (`https://econova-1.vercel.app/`, commit `f77b8af`):**
+  - Verified all 6 security headers in live HTTP responses on both `/` and `/video/hero-poster.jpg`:
+    - `Content-Security-Policy`: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`
+    - `X-Content-Type-Options`: `nosniff`
+    - `X-Frame-Options`: `DENY`
+    - `Referrer-Policy`: `strict-origin-when-cross-origin`
+    - `Permissions-Policy`: `camera=(), microphone=(), geolocation=(), payment=()`
+    - `Strict-Transport-Security`: `max-age=63072000; includeSubDomains; preload`
+  - Confirmed `Access-Control-Allow-Origin: *` is Vercel's default static CDN header (not added by `vercel.json`) and poses no risk because the site serves public static assets with no cookies, authentication, or private endpoints.
+  - Opened `https://econova-1.vercel.app/` in `openbot_browser` and confirmed zero CSP violations and zero console errors.
 
 ---
 
