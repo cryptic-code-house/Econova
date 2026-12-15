@@ -6,6 +6,7 @@ import {
   calculateSolarEstimate,
   type CustomerSegment,
 } from '../../utils/solarCalculations';
+import { trackConversion } from '../../utils/analytics';
 import type { AssessmentPrefill } from '../../state/sceneStore';
 
 const SEGMENT_DEFAULTS: Record<CustomerSegment, { monthlyBillInr: number; roofAreaSqFt: number }> = {
@@ -29,6 +30,7 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
 
   const handleSegmentChange = (next: CustomerSegment) => {
     setSegment(next);
+    trackConversion('estimator_segment_change', { segment: next, source: 'estimator_tabs' });
     if (next === 'Residential') {
       setMonthlyBillInr(SEGMENT_DEFAULTS.Residential.monthlyBillInr);
       setRoofAreaSqFt(SEGMENT_DEFAULTS.Residential.roofAreaSqFt);
@@ -141,7 +143,7 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
         </div>
 
         <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--color-ink-dark-muted)', lineHeight: 1.45 }}>
-          Estimated using Maharashtra solar insolation baseline (~1,500 kWh/kW/year &amp; 100 sq.ft/kW). Exact engineering sizing follows our on-site structural &amp; load audit.
+          Indicative estimate at ~₹{result.tariffInrPerKwh}/kWh tariff, 1,500 kWh/kW/year, and 100 sq.ft/kW. Actual cost, savings, payback, and subsidy eligibility depend on site conditions, DISCOM tariffs, current policy, and final engineering specs.
         </p>
       </div>
 
@@ -165,6 +167,11 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
             <div style={{ fontSize: 'clamp(2.4rem, 4vw, 3.2rem)', fontWeight: 200, letterSpacing: '-0.05em', color: 'var(--color-accent)', lineHeight: 1 }}>
               {result.recommendedKw} kW
             </div>
+            {result.isRoofLimited && (
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-accent-bright)', marginTop: '0.25rem' }}>
+                Sized to fit available roof area (max {result.maxRoofKw} kW)
+              </div>
+            )}
           </div>
           <div style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--color-kpi-text)' }}>
             <div>Area Used: {result.requiredAreaSqFt.toLocaleString('en-IN')} sq.ft</div>
@@ -196,7 +203,8 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
           <button
             type="button"
-            onClick={() =>
+            onClick={() => {
+              trackConversion('estimator_book_click', { segment, source: 'ROI Estimator' });
               onLockSpecs({
                 segment,
                 recommendedKw: result.recommendedKw,
@@ -208,12 +216,12 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
                 estimatedPaybackYears: result.estimatedPaybackYears,
                 estimatedSubsidyInr: result.subsidyInr || undefined,
                 sourceLabel: 'ROI Estimator',
-              })
-            }
+              });
+            }}
             className="arch-btn arch-btn-accent"
             style={{ width: '100%' }}
           >
-            Lock Specs &amp; Book Site Assessment
+            Book Assessment with This Estimate
             <ArrowUpRight size={14} />
           </button>
 
@@ -221,11 +229,12 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackConversion('handoff_click', { channel: 'whatsapp', segment, source: 'ROI Estimator' })}
             className="arch-btn arch-btn-glass"
             style={{ width: '100%' }}
           >
             <MessageCircle size={14} />
-            Get Estimate on WhatsApp
+            Send Estimate on WhatsApp
           </a>
         </div>
       </div>

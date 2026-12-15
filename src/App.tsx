@@ -6,6 +6,7 @@ import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import type { AssessmentPrefill } from './state/sceneStore';
 import type { CustomerSegment } from './utils/solarCalculations';
+import { trackConversion } from './utils/analytics';
 
 const SolarVideoSection = lazy(() =>
   import('./components/sections/SolarVideoSection').then((m) => ({ default: m.SolarVideoSection }))
@@ -45,14 +46,16 @@ export function App() {
   const [drawerPrefill, setDrawerPrefill] = useState<AssessmentPrefill | null>(null);
   const [estimatorPreset, setEstimatorPreset] = useState<{ segment: CustomerSegment; version: number } | null>(null);
 
-  const handleOpenAssessment = (prefill: AssessmentPrefill | null = null) => {
+  const handleOpenAssessment = (prefill: AssessmentPrefill | null = null, source = 'direct') => {
     setDrawerPrefill(prefill);
     setDrawerOpen(true);
+    trackConversion('drawer_open', { segment: prefill?.segment, source });
   };
 
   const handleEstimateSegment = (segment: CustomerSegment) => {
     setDrawerPrefill({ segment });
     setEstimatorPreset((prev) => ({ segment, version: (prev?.version ?? 0) + 1 }));
+    trackConversion('service_estimate_click', { segment, source: 'services_grid' });
     scrollTo('#estimator', -40);
   };
 
@@ -60,15 +63,21 @@ export function App() {
     <div style={{ position: 'relative', minHeight: '100vh' }}>
       <FloatingNav
         onNavigate={(id) => scrollTo(id, id === '#hero' ? 0 : -12)}
-        onOpenAssessment={() => handleOpenAssessment(null)}
+        onOpenAssessment={() => handleOpenAssessment(null, 'floating_nav')}
       />
 
       <main>
         {/* VIDEO A: Contained Hero Autoplay Product Overview */}
         <HeroSection
           onExploreFilm={() => scrollTo('#solar-film')}
-          onExploreServices={() => scrollTo('#services', -12)}
-          onOpenAssessment={() => handleOpenAssessment(null)}
+          onExploreServices={() => {
+            trackConversion('cta_click', { source: 'hero_explore_solutions' });
+            scrollTo('#services', -12);
+          }}
+          onOpenAssessment={() => {
+            trackConversion('cta_click', { source: 'hero_request_assessment' });
+            handleOpenAssessment(null, 'hero');
+          }}
           isMobile={isMobile}
           reducedMotion={reducedMotion}
         />

@@ -8,7 +8,10 @@ export interface SolarEstimateInput {
 
 export interface SolarEstimateResult {
   recommendedKw: number;
+  billDrivenKw: number;
   maxRoofKw: number;
+  isRoofLimited: boolean;
+  tariffInrPerKwh: number;
   requiredAreaSqFt: number;
   annualUnitsKwh: number;
   estimatedAnnualSavingsInr: number;
@@ -58,7 +61,10 @@ export function calculateSolarEstimate(input: SolarEstimateInput): SolarEstimate
 
   return {
     recommendedKw,
+    billDrivenKw,
     maxRoofKw,
+    isRoofLimited: billDrivenKw > maxRoofKw,
+    tariffInrPerKwh: tariff,
     requiredAreaSqFt,
     annualUnitsKwh,
     estimatedAnnualSavingsInr,

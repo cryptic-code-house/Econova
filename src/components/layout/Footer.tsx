@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Phone, Mail, MapPin } from 'lucide-react';
 import { BRAND } from '../../data/brand';
+import { trackConversion } from '../../utils/analytics';
 
 interface FooterProps {
   onNavigate: (id: string) => void;
@@ -53,12 +54,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
                 {BRAND.footerDescription}
               </h2>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
-                <button type="button" onClick={onOpenAssessment} className="arch-btn arch-btn-dark">
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackConversion('cta_click', { source: 'footer_get_in_touch' });
+                    onOpenAssessment();
+                  }}
+                  className="arch-btn arch-btn-dark"
+                >
                   Get in touch
                   <ArrowUpRight size={14} />
                 </button>
                 <a
                   href={BRAND.phoneHref}
+                  onClick={() => trackConversion('handoff_click', { channel: 'phone', source: 'footer_cta' })}
                   className="arch-btn"
                   style={{
                     borderColor: 'rgba(0, 0, 0, 0.3)',
@@ -139,10 +148,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
                   Direct Desk
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 400 }}>
-                  <a href={BRAND.phoneHref} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', minHeight: '28px' }}>
+                  <a
+                    href={BRAND.phoneHref}
+                    onClick={() => trackConversion('handoff_click', { channel: 'phone', source: 'footer_desk' })}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', minHeight: '28px' }}
+                  >
                     <Phone size={13} /> {BRAND.phoneDisplay}
                   </a>
-                  <a href={BRAND.emailHref} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', minHeight: '28px' }}>
+                  <a
+                    href={BRAND.emailHref}
+                    onClick={() => trackConversion('handoff_click', { channel: 'email', source: 'footer_desk' })}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', minHeight: '28px' }}
+                  >
                     <Mail size={13} /> {BRAND.email}
                   </a>
                 </div>

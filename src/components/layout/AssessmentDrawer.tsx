@@ -3,6 +3,7 @@ import { Phone, Mail, CheckCircle2, X, MessageCircle } from 'lucide-react';
 import { BRAND } from '../../data/brand';
 import type { AssessmentPrefill } from '../../state/sceneStore';
 import { buildWhatsAppEstimateUrl, type CustomerSegment } from '../../utils/solarCalculations';
+import { trackConversion } from '../../utils/analytics';
 
 interface AssessmentDrawerProps {
   open: boolean;
@@ -131,6 +132,7 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
     setRoofArea(sanitizeSingleLine(roofArea, 40));
     setNotes(cleanNotes);
     setSubmitted(true);
+    trackConversion('drawer_prepare', { segment, source: prefill?.sourceLabel ?? 'direct_form' });
   };
 
   return (
@@ -242,22 +244,28 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
                 <strong style={{ fontSize: '1.05rem', fontWeight: 400, color: 'var(--color-primary-text)' }}>Assessment Request Prepared</strong>
               </div>
               <p style={{ color: 'var(--color-secondary-text)', fontSize: '0.9rem', lineHeight: 1.5, margin: '0 0 1.25rem' }}>
-                Thank you{name ? `, ${name}` : ''}. Your {segment} solar inquiry for <strong>{city}</strong>{capacity ? ` (${capacity})` : ''} is ready. Connect directly with our Ahilyanagar EPC desk:
+                Your {segment} solar inquiry for <strong>{city}</strong>{capacity ? ` (${capacity})` : ''} is ready. Choose a channel below to send it directly to our Ahilyanagar EPC desk:
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
-                <a href={BRAND.phoneHref} className="arch-btn arch-btn-accent">
+                <a
+                  href={BRAND.phoneHref}
+                  onClick={() => trackConversion('handoff_click', { channel: 'phone', segment, source: 'assessment_drawer' })}
+                  className="arch-btn arch-btn-accent"
+                >
                   <Phone size={13} /> Call {BRAND.phoneDisplay}
                 </a>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackConversion('handoff_click', { channel: 'whatsapp', segment, source: 'assessment_drawer' })}
                   className="arch-btn arch-btn-glass"
                 >
-                  <MessageCircle size={13} /> Get Estimate on WhatsApp
+                  <MessageCircle size={13} /> Send via WhatsApp
                 </a>
                 <a
                   href={`${BRAND.emailHref}?subject=${encodeURIComponent(sanitizeSingleLine(`Solar EPC Site Assessment — ${projectType} (${city})`, 140))}&body=${encodeURIComponent(`Name: ${sanitizeSingleLine(name, 80)}\nCompany: ${sanitizeSingleLine(company, 100)}\nPhone: ${sanitizeSingleLine(phone, 20)}\nEmail: ${sanitizeSingleLine(email, 120)}\nLocation: ${sanitizeSingleLine(city, 50)}\nProject Type: ${sanitizeSingleLine(projectType, 40)}\nApproximate Capacity: ${sanitizeSingleLine(capacity, 40)}\nRoof Area: ${sanitizeSingleLine(roofArea, 40)}\nMessage: ${notes.replace(/\0/g, '').trim().slice(0, 600)}`.slice(0, 1500))}`}
+                  onClick={() => trackConversion('handoff_click', { channel: 'email', segment, source: 'assessment_drawer' })}
                   className="arch-btn arch-btn-glass"
                 >
                   <Mail size={13} /> Send via Email
