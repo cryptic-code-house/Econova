@@ -218,10 +218,10 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
                 lineHeight: 1.05,
               }}
             >
-              <span style={{ fontSize: '0.76rem', fontWeight: 600, letterSpacing: '0.06em' }}>
+              <span style={{ fontSize: '0.74rem', fontWeight: 600, letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>
                 ECONOVA
               </span>
-              <span style={{ fontSize: '0.52rem', fontWeight: 400, letterSpacing: '0.09em', color: 'var(--color-accent-bright)' }}>
+              <span style={{ fontSize: '0.5rem', fontWeight: 400, letterSpacing: '0.07em', color: 'var(--color-accent-bright)', whiteSpace: 'nowrap' }}>
                 POWER SOLUTIONS
               </span>
             </span>

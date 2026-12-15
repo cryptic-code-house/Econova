@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 interface VideoStage {
   id: string;
   eyebrow: string;
+  shortLabel: string;
   title: string;
   caption: string;
   scrollStart: number;
@@ -21,6 +22,7 @@ const STAGES: VideoStage[] = [
   {
     id: 'complete-panel',
     eyebrow: '01 / Complete Solar Panel',
+    shortLabel: '01 · Full Array',
     title: 'Full industrial array geometry.',
     caption: 'Precision-aligned photovoltaic frame and hot-dip structural mounting base.',
     scrollStart: 0.0,
@@ -31,6 +33,7 @@ const STAGES: VideoStage[] = [
   {
     id: 'pv-cells',
     eyebrow: '02 / Photovoltaic Cells',
+    shortLabel: '02 · PV Cells',
     title: 'Monocrystalline cell grid & glass.',
     caption: 'Tight busbar architecture beneath anti-reflective tempered solar glass.',
     scrollStart: 0.2,
@@ -41,6 +44,7 @@ const STAGES: VideoStage[] = [
   {
     id: 'construction',
     eyebrow: '03 / Panel Construction',
+    shortLabel: '03 · Laminate',
     title: 'Multi-layer structural laminate.',
     caption: 'Anodized perimeter framing and sealed encapsulation engineered for weatherproofing.',
     scrollStart: 0.48,
@@ -51,6 +55,7 @@ const STAGES: VideoStage[] = [
   {
     id: 'exploded-view',
     eyebrow: '04 / Exploded View',
+    shortLabel: '04 · Exploded',
     title: 'Laminate & mechanical separation.',
     caption: 'Tempered glass, encapsulant layers, cell matrix, fasteners, and truss assembly.',
     scrollStart: 0.6,
@@ -61,6 +66,7 @@ const STAGES: VideoStage[] = [
   {
     id: 'internal-details',
     eyebrow: '05 / Internal Details',
+    shortLabel: '05 · Internal',
     title: 'Internal electrical architecture.',
     caption: 'DC bus routing, power-conditioning circuitry, and junction protection.',
     scrollStart: 0.78,
@@ -71,6 +77,7 @@ const STAGES: VideoStage[] = [
   {
     id: 'final-view',
     eyebrow: '06 / Final Product View',
+    shortLabel: '06 · Final View',
     title: 'Complete internal & structural clarity.',
     caption: 'Verified component layout before site deployment.',
     scrollStart: 0.92,
@@ -100,23 +107,28 @@ function mapScrollToVideoTime(progress: number, duration: number): { targetTime:
 interface SolarVideoSectionProps {
   isMobile: boolean;
   reducedMotion: boolean;
+  onScrollToY?: (y: number) => void;
 }
 
 export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
   isMobile,
   reducedMotion,
+  onScrollToY,
 }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
 
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
   const [isReady, setIsReady] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [activeStage, setActiveStage] = useState(0);
 
-  const useScrollScrub = !isMobile && !reducedMotion;
+  // Unified scroll-scrubbing on both desktop and mobile (disabled only for reduced-motion)
+  const useScrollScrub = !reducedMotion;
+  const videoSrc = isMobile ? '/video/econova-solar-reveal-mobile.mp4' : '/video/econova-solar-reveal.mp4';
 
   // Lazy-load VIDEO B only when user approaches Manifesto / Solar Film (prioritizes VIDEO A on initial load)
   useEffect(() => {
@@ -162,9 +174,9 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
       video.removeEventListener('canplay', handleCanPlay);
       video.removeEventListener('error', handleError);
     };
-  }, [shouldLoadVideo]);
+  }, [shouldLoadVideo, videoSrc]);
 
-  // GSAP ScrollTrigger Pin + Single rAF Seek Synchronization (zero React state updates per scroll frame)
+  // GSAP ScrollTrigger Pin + Single rAF Seek Synchronization (single source of truth for desktop & mobile)
   useEffect(() => {
     const triggerEl = sectionRef.current;
     const pinEl = pinRef.current;
@@ -205,13 +217,13 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
     gsap.ticker.add(tickSync);
 
     const ctx = gsap.context(() => {
-      ScrollTrigger.create({
+      scrollTriggerRef.current = ScrollTrigger.create({
         trigger: triggerEl,
         pin: pinEl,
         pinSpacing: true,
         anticipatePin: 1,
         start: 'top top',
-        end: '+=320%',
+        end: isMobile ? '+=200%' : '+=320%',
         scrub: 0.4,
         onEnter: (self) => {
           isPinActive = true;
@@ -270,13 +282,33 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
     }, triggerEl);
 
     return () => {
+      scrollTriggerRef.current = null;
       ctx.revert();
       gsap.ticker.remove(tickSync);
       video.removeEventListener('seeked', onSeeked);
     };
-  }, [useScrollScrub, shouldLoadVideo]);
+  }, [useScrollScrub, shouldLoadVideo, isMobile]);
 
+  // Stage selection moves the scroll position through the same ScrollTrigger progress system
   const jumpToStage = (idx: number) => {
+    const st = scrollTriggerRef.current;
+    if (st && useScrollScrub) {
+      const midProgress =
+        idx === 0
+          ? 0.02
+          : idx === STAGES.length - 1
+            ? 0.98
+            : (STAGES[idx].scrollStart + STAGES[idx].scrollEnd) / 2;
+      const targetY = st.start + (st.end - st.start) * midProgress;
+      if (onScrollToY) {
+        onScrollToY(targetY);
+      } else {
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+      return;
+    }
+
+    // Reduced-motion fallback (no ScrollTrigger active)
     setActiveStage(idx);
     const video = videoRef.current;
     if (video && video.duration && Number.isFinite(video.duration)) {
@@ -307,30 +339,69 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
         style={{
           position: 'relative',
           width: '100%',
-          height: useScrollScrub ? '100vh' : 'auto',
+          height: useScrollScrub ? '100dvh' : 'auto',
+          minHeight: useScrollScrub ? '100svh' : undefined,
           overflow: 'hidden',
           backgroundColor: '#d9dfe4',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          paddingBlock: useScrollScrub ? 0 : '3.5rem',
+          paddingTop: useScrollScrub && isMobile ? 'calc(env(safe-area-inset-top, 0px) + 4.25rem)' : useScrollScrub ? 0 : '3.5rem',
+          paddingBottom: useScrollScrub && isMobile ? 'calc(env(safe-area-inset-bottom, 0px) + 0.85rem)' : useScrollScrub ? 0 : '3.5rem',
         }}
       >
+        {/* Mobile Top Stage Copy (renders above video in dedicated mobile layout) */}
+        {isMobile && useScrollScrub && (
+          <div className="container-arch" style={{ position: 'relative', zIndex: 2, flexShrink: 0, color: '#000000' }}>
+            <div style={{ marginBottom: '0.28rem' }}>
+              <EyebrowLabel dotColor="#f58220">{currentStage.eyebrow}</EyebrowLabel>
+            </div>
+            <h2
+              style={{
+                fontSize: 'clamp(1.22rem, 5.2vw, 1.55rem)',
+                fontWeight: 400,
+                lineHeight: 1.15,
+                letterSpacing: '-0.03em',
+                margin: '0 0 0.25rem',
+                color: '#000000',
+              }}
+            >
+              {currentStage.title}
+            </h2>
+            <p
+              style={{
+                margin: 0,
+                fontSize: '0.84rem',
+                fontWeight: 300,
+                color: '#202020',
+                lineHeight: 1.36,
+                letterSpacing: '-0.015em',
+              }}
+            >
+              {currentStage.caption}
+            </p>
+          </div>
+        )}
+
         {/* Video Layer */}
         <div
           style={{
-            position: useScrollScrub ? 'absolute' : 'relative',
-            inset: useScrollScrub ? 0 : undefined,
+            position: !isMobile && useScrollScrub ? 'absolute' : 'relative',
+            inset: !isMobile && useScrollScrub ? 0 : undefined,
             width: '100%',
-            aspectRatio: useScrollScrub ? undefined : '16 / 9',
+            aspectRatio: !isMobile && useScrollScrub ? undefined : '16 / 9',
+            maxHeight: isMobile && useScrollScrub ? '40dvh' : undefined,
+            marginBlock: isMobile && useScrollScrub ? 'auto' : undefined,
             backgroundColor: '#d9dfe4',
             overflow: 'hidden',
+            flexShrink: 0,
           }}
         >
           {!hasError ? (
             <video
+              key={videoSrc}
               ref={videoRef}
-              src={shouldLoadVideo ? '/video/econova-solar-reveal.mp4' : undefined}
+              src={shouldLoadVideo ? videoSrc : undefined}
               poster="/video/reveal-poster.jpg"
               muted
               playsInline
@@ -339,7 +410,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
               style={{
                 width: '100%',
                 height: '100%',
-                objectFit: 'cover',
+                objectFit: !isMobile && useScrollScrub ? 'cover' : 'contain',
                 objectPosition: 'center center',
                 display: 'block',
                 opacity: isReady || !shouldLoadVideo ? 1 : 0.96,
@@ -362,8 +433,8 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
             </div>
           )}
 
-          {/* Ultra-light sky edge softeners only — zero dark slabs covering the solar panel */}
-          {useScrollScrub && (
+          {/* Ultra-light sky edge softeners only — desktop full-bleed */}
+          {!isMobile && useScrollScrub && (
             <div
               aria-hidden="true"
               style={{
@@ -377,8 +448,8 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
           )}
         </div>
 
-          {/* Desktop Minimal Editorial Overlay with Restrained Integrated Contrast Scrim */}
-        {useScrollScrub ? (
+        {/* Desktop Minimal Editorial Overlay with Restrained Integrated Contrast Scrim */}
+        {!isMobile && useScrollScrub ? (
           <div
             className="container-arch"
             style={{
@@ -483,8 +554,83 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
               </div>
             </div>
           </div>
+        ) : isMobile && useScrollScrub ? (
+          /* Mobile Bottom Controls: Progress Bar + Touch-Friendly 2x3 Stage Selector */
+          <div className="container-arch" style={{ position: 'relative', zIndex: 2, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.66rem',
+                  color: '#202020',
+                  letterSpacing: '0.04em',
+                }}
+              >
+                <span>SCROLL OR TAP STAGE</span>
+                <span>0{activeStage + 1} / 0{STAGES.length}</span>
+              </div>
+              <div
+                style={{
+                  width: '100%',
+                  height: '3px',
+                  borderRadius: '2px',
+                  backgroundColor: 'rgba(0, 0, 0, 0.14)',
+                  overflow: 'hidden',
+                }}
+              >
+                <div
+                  ref={progressBarRef}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    backgroundColor: 'var(--color-accent)',
+                    transformOrigin: 'left center',
+                    transform: 'scaleX(0)',
+                  }}
+                />
+              </div>
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                gap: '0.4rem',
+              }}
+            >
+              {STAGES.map((st, idx) => (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => jumpToStage(idx)}
+                  aria-pressed={activeStage === idx}
+                  style={{
+                    minHeight: '38px',
+                    padding: '0.4rem 0.55rem',
+                    borderRadius: '6px',
+                    border: '1px solid',
+                    borderColor: activeStage === idx ? '#000000' : 'rgba(0,0,0,0.2)',
+                    backgroundColor: activeStage === idx ? '#000000' : 'rgba(255,255,255,0.42)',
+                    color: activeStage === idx ? 'var(--color-accent)' : '#000000',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.66rem',
+                    fontWeight: activeStage === idx ? 500 : 400,
+                    textAlign: 'left',
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
+                  }}
+                >
+                  {st.shortLabel}
+                </button>
+              ))}
+            </div>
+          </div>
         ) : (
-          /* Mobile / Reduced-Motion Clean Chapter Stepper Fallback (zero heavy scrubbing) */
+          /* Reduced-Motion Clean Chapter Stepper Fallback */
           <div className="container-arch" style={{ paddingTop: '1.35rem', color: '#000000' }}>
             <div style={{ marginBottom: '0.45rem' }}>
               <EyebrowLabel dotColor="#f58220">{currentStage.eyebrow}</EyebrowLabel>
@@ -517,9 +663,11 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                   key={st.id}
                   type="button"
                   onClick={() => jumpToStage(idx)}
+                  aria-pressed={activeStage === idx}
                   style={{
-                    padding: '0.42rem 0.72rem',
-                    borderRadius: '4px',
+                    minHeight: '38px',
+                    padding: '0.45rem 0.75rem',
+                    borderRadius: '6px',
                     border: '1px solid',
                     borderColor: activeStage === idx ? '#000000' : 'rgba(0,0,0,0.22)',
                     backgroundColor: activeStage === idx ? '#000000' : 'transparent',
@@ -528,7 +676,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                     fontSize: '0.68rem',
                   }}
                 >
-                  {`0${idx + 1} · ${st.eyebrow.split('/ ')[1]}`}
+                  {st.shortLabel}
                 </button>
               ))}
             </div>

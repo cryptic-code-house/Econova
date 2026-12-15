@@ -135,8 +135,9 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ reducedMotion })
                   aria-label={`Jump to phase ${step.number} ${step.title}`}
                   onClick={() => scrollToPhase(idx)}
                   style={{
-                    height: '3px',
-                    padding: 0,
+                    height: '28px',
+                    padding: '12px 0',
+                    backgroundClip: 'content-box',
                     border: 'none',
                     borderRadius: '2px',
                     backgroundColor: idx <= activePhase ? 'var(--color-accent)' : 'rgba(0, 0, 0, 0.14)',

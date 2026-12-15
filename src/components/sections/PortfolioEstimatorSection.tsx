@@ -154,10 +154,9 @@ export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps>
                       className="eco-project-reveal"
                       style={{
                         paddingBottom: '1.75rem',
-                        paddingLeft: 'min(136px, 12vw)',
                         paddingRight: '0.75rem',
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))',
                         gap: '1.35rem',
                         alignItems: 'start',
                       }}
@@ -232,6 +231,12 @@ export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps>
         }
         .eco-project-reveal {
           animation: ecoFadeInRow 0.32s var(--ease-expo-out);
+          padding-left: 0.5rem;
+        }
+        @media (min-width: 640px) {
+          .eco-project-reveal {
+            padding-left: min(136px, 12vw);
+          }
         }
       `}</style>
     </section>

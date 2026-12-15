@@ -59,7 +59,7 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({ onLockSpecs }) =
         border: '1px solid var(--color-border-light)',
         padding: 'clamp(1.5rem, 3.5vw, 2.75rem)',
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
         gap: 'clamp(1.75rem, 3.5vw, 3rem)',
       }}
     >

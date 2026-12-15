@@ -48,13 +48,18 @@ export function App() {
           onExploreFilm={() => scrollTo('#solar-film')}
           onExploreServices={() => scrollTo('#services', -12)}
           onOpenAssessment={() => handleOpenAssessment(null)}
+          isMobile={isMobile}
           reducedMotion={reducedMotion}
         />
 
         <ManifestoSection reducedMotion={reducedMotion} />
 
         {/* VIDEO B: Sole Active Scroll-Controlled Product Animation */}
-        <SolarVideoSection isMobile={isMobile} reducedMotion={reducedMotion} />
+        <SolarVideoSection
+          isMobile={isMobile}
+          reducedMotion={reducedMotion}
+          onScrollToY={(y) => scrollTo(y)}
+        />
 
         <ProcessSection reducedMotion={reducedMotion} />
 

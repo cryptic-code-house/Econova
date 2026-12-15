@@ -8,6 +8,7 @@ interface HeroSectionProps {
   onExploreFilm: () => void;
   onExploreServices: () => void;
   onOpenAssessment: () => void;
+  isMobile: boolean;
   reducedMotion: boolean;
 }
 
@@ -15,6 +16,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onExploreFilm,
   onExploreServices,
   onOpenAssessment,
+  isMobile,
   reducedMotion,
 }) => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -72,22 +74,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       style={{
         position: 'relative',
         zIndex: 10,
-        minHeight: '100svh',
+        minHeight: isMobile ? 'min(100svh, 760px)' : '100svh',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        paddingTop: 'clamp(5.5rem, 11vh, 8rem)',
-        paddingBottom: 'clamp(1.5rem, 3.2vh, 2.5rem)',
+        paddingTop: isMobile ? 'clamp(4.75rem, 9vh, 6rem)' : 'clamp(5.5rem, 11vh, 8rem)',
+        paddingBottom: isMobile ? '1.35rem' : 'clamp(1.5rem, 3.2vh, 2.5rem)',
         overflow: 'hidden',
         isolation: 'isolate',
         backgroundColor: '#000000',
       }}
     >
-      {/* VIDEO A: Contained Background Product Overview (Autoplay, Muted, Loop, Priority Load) */}
+      {/* VIDEO A: Contained Background Product Overview (Responsive desktop 16:9 / mobile 4:5 crop) */}
       <video
+        key={isMobile ? 'hero-mobile' : 'hero-desktop'}
         ref={videoRef}
-        src="/video/econova-hero-bg.mp4"
-        poster="/video/hero-poster.jpg"
+        src={isMobile ? '/video/econova-hero-mobile.mp4' : '/video/econova-hero-bg.mp4'}
+        poster={isMobile ? '/video/hero-poster-mobile.jpg' : '/video/hero-poster.jpg'}
         autoPlay={!reducedMotion}
         muted
         loop
@@ -109,7 +112,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         }}
       />
 
-      {/* Restrained left-edge contrast scrim only — keeps solar product visually dominant */}
+      {/* Restrained contrast scrim — vertical readability on mobile, left-edge on desktop */}
       <div
         aria-hidden="true"
         style={{
@@ -117,8 +120,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           inset: 0,
           zIndex: 1,
           pointerEvents: 'none',
-          background:
-            'linear-gradient(90deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.34) 42%, rgba(0,0,0,0.04) 76%), linear-gradient(180deg, rgba(0,0,0,0.36) 0%, transparent 26%, transparent 74%, rgba(0,0,0,0.65) 100%)',
+          background: isMobile
+            ? 'linear-gradient(180deg, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.34) 44%, rgba(0,0,0,0.74) 100%)'
+            : 'linear-gradient(90deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.34) 42%, rgba(0,0,0,0.04) 76%), linear-gradient(180deg, rgba(0,0,0,0.36) 0%, transparent 26%, transparent 74%, rgba(0,0,0,0.65) 100%)',
         }}
       />
 
