@@ -399,20 +399,35 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackConversion('handoff_click', { channel: 'whatsapp', segment, source: 'assessment_drawer_form' })}
                   className="arch-btn arch-btn-glass"
                   style={{ width: '100%', height: '42px' }}
                 >
                   <MessageCircle size={14} />
                   Get Estimate on WhatsApp
                 </a>
+                <p style={{ margin: '0.25rem 0 0', fontSize: '0.72rem', lineHeight: 1.45, color: 'var(--color-muted-text)' }}>
+                  No enquiry data is stored on this website. Submitting prepares your details locally so you can send them via Phone, WhatsApp, or Email under that service&apos;s own privacy terms.
+                </p>
               </div>
             </form>
           )}
         </div>
 
         <div style={{ borderTop: '1px solid var(--color-border-dark)', paddingTop: '1.25rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.75rem', fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--color-muted-text)' }}>
-          <a href={BRAND.phoneHref} style={{ color: 'var(--color-primary-text)' }}>{BRAND.phoneDisplay}</a>
-          <a href={BRAND.emailHref}>{BRAND.email}</a>
+          <a
+            href={BRAND.phoneHref}
+            onClick={() => trackConversion('handoff_click', { channel: 'phone', segment, source: 'assessment_drawer_footer' })}
+            style={{ color: 'var(--color-primary-text)' }}
+          >
+            {BRAND.phoneDisplay}
+          </a>
+          <a
+            href={BRAND.emailHref}
+            onClick={() => trackConversion('handoff_click', { channel: 'email', segment, source: 'assessment_drawer_footer' })}
+          >
+            {BRAND.email}
+          </a>
         </div>
       </div>
     </div>

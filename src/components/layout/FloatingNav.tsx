@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { BRAND } from '../../data/brand';
+import { trackConversion } from '../../utils/analytics';
 
 export type NavSurfaceTheme = 'dark' | 'light' | 'accent';
 
@@ -493,7 +494,12 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
               <ArrowUpRight size={15} />
             </button>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--color-muted-text)' }}>
-              <a href={BRAND.phoneHref}>{BRAND.phoneDisplay}</a>
+              <a
+                href={BRAND.phoneHref}
+                onClick={() => trackConversion('handoff_click', { channel: 'phone', source: 'mobile_nav' })}
+              >
+                {BRAND.phoneDisplay}
+              </a>
               <span>{BRAND.headquarters}</span>
             </div>
           </div>
