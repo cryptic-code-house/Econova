@@ -9,14 +9,95 @@
       name="description"
       content="ECONOVA POWER SOLUTIONS PVT. LTD. delivers engineered industrial rooftop, commercial, ground-mounted, and residential solar EPC solutions across Ahilyanagar, Pune, Nashik, and Chhatrapati Sambhajinagar."
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://econova-1.vercel.app/" />
     <link rel="icon" type="image/png" href="/images/logo-mark.png" />
-    <meta property="og:image" content="/images/logo.jpg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://econova-1.vercel.app/" />
+    <meta property="og:site_name" content="ECONOVA POWER SOLUTIONS PVT. LTD." />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="ECONOVA POWER SOLUTIONS PVT. LTD. | Engineered Solar EPC · Maharashtra" />
+    <meta
+      property="og:description"
+      content="End-to-end solar EPC for businesses, factories, institutions and homes across Ahilyanagar, Pune, Nashik, and Chhatrapati Sambhajinagar."
+    />
+    <meta property="og:image" content="https://econova-1.vercel.app/images/logo.jpg" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ECONOVA POWER SOLUTIONS PVT. LTD. | Engineered Solar EPC · Maharashtra" />
+    <meta
+      name="twitter:description"
+      content="End-to-end solar EPC for businesses, factories, institutions and homes across Maharashtra."
+    />
+    <meta name="twitter:image" content="https://econova-1.vercel.app/images/logo.jpg" />
+
+    <!-- Non-blocking Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@200;300;400;500&display=swap"
+      id="google-fonts-css"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap"
       rel="stylesheet"
+      media="print"
     />
+
+    <!-- Verified Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://econova-1.vercel.app/#organization",
+            "name": "ECONOVA POWER SOLUTIONS PVT. LTD.",
+            "url": "https://econova-1.vercel.app/",
+            "logo": "https://econova-1.vercel.app/images/logo-full.png",
+            "telephone": "+918796257005",
+            "email": "contact.econova4@gmail.com",
+            "areaServed": [
+              { "@type": "City", "name": "Ahilyanagar" },
+              { "@type": "City", "name": "Pune" },
+              { "@type": "City", "name": "Nashik" },
+              { "@type": "City", "name": "Chhatrapati Sambhajinagar" }
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Ahilyanagar",
+              "addressRegion": "Maharashtra",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://econova-1.vercel.app/#website",
+            "url": "https://econova-1.vercel.app/",
+            "name": "ECONOVA POWER SOLUTIONS PVT. LTD.",
+            "publisher": { "@id": "https://econova-1.vercel.app/#organization" }
+          },
+          {
+            "@type": "Service",
+            "serviceType": "Solar EPC (Engineering, Procurement & Construction)",
+            "provider": { "@id": "https://econova-1.vercel.app/#organization" },
+            "areaServed": "Maharashtra, India",
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Solar EPC Services",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Residential Rooftop Solar" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Industrial Rooftop Solar" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Commercial Solar" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ground-Mounted Solar" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Solar O&M" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Solar Consultancy" } }
+              ]
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

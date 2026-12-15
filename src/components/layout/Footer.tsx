@@ -138,11 +138,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.06em', opacity: 0.72, marginBottom: '0.35rem' }}>
                   Direct Desk
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', fontWeight: 400 }}>
-                  <a href={BRAND.phoneHref} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 400 }}>
+                  <a href={BRAND.phoneHref} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', minHeight: '28px' }}>
                     <Phone size={13} /> {BRAND.phoneDisplay}
                   </a>
-                  <a href={BRAND.emailHref} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <a href={BRAND.emailHref} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', minHeight: '28px' }}>
                     <Mail size={13} /> {BRAND.email}
                   </a>
                 </div>

@@ -29,10 +29,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
     const ctx = gsap.context(() => {
       gsap.from('.hero-reveal', {
-        y: 20,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.08,
+        y: 12,
+        duration: 0.75,
+        stagger: 0.06,
         ease: 'power3.out',
         clearProps: 'transform',
       });

@@ -1,20 +1,39 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { FloatingNav } from './components/layout/FloatingNav';
-import { Footer } from './components/layout/Footer';
-import { AssessmentDrawer } from './components/layout/AssessmentDrawer';
 import { HeroSection } from './components/sections/HeroSection';
 import { ManifestoSection } from './components/sections/ManifestoSection';
-import { SolarVideoSection } from './components/sections/SolarVideoSection';
-import { ProcessSection } from './components/sections/ProcessSection';
-import { ServicesSection } from './components/sections/ServicesSection';
-import { AuthorityStrip } from './components/ui/AuthorityStrip';
-import { FluxBannerSection } from './components/sections/FluxBannerSection';
-import { BentoMetricsSection } from './components/sections/BentoMetricsSection';
-import { PortfolioEstimatorSection } from './components/sections/PortfolioEstimatorSection';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import type { AssessmentPrefill } from './state/sceneStore';
 import type { CustomerSegment } from './utils/solarCalculations';
+
+const SolarVideoSection = lazy(() =>
+  import('./components/sections/SolarVideoSection').then((m) => ({ default: m.SolarVideoSection }))
+);
+const ProcessSection = lazy(() =>
+  import('./components/sections/ProcessSection').then((m) => ({ default: m.ProcessSection }))
+);
+const ServicesSection = lazy(() =>
+  import('./components/sections/ServicesSection').then((m) => ({ default: m.ServicesSection }))
+);
+const AuthorityStrip = lazy(() =>
+  import('./components/ui/AuthorityStrip').then((m) => ({ default: m.AuthorityStrip }))
+);
+const FluxBannerSection = lazy(() =>
+  import('./components/sections/FluxBannerSection').then((m) => ({ default: m.FluxBannerSection }))
+);
+const BentoMetricsSection = lazy(() =>
+  import('./components/sections/BentoMetricsSection').then((m) => ({ default: m.BentoMetricsSection }))
+);
+const PortfolioEstimatorSection = lazy(() =>
+  import('./components/sections/PortfolioEstimatorSection').then((m) => ({ default: m.PortfolioEstimatorSection }))
+);
+const Footer = lazy(() =>
+  import('./components/layout/Footer').then((m) => ({ default: m.Footer }))
+);
+const AssessmentDrawer = lazy(() =>
+  import('./components/layout/AssessmentDrawer').then((m) => ({ default: m.AssessmentDrawer }))
+);
 
 export function App() {
   const isMobile = useMediaQuery('(max-width: 767px)');
@@ -56,46 +75,50 @@ export function App() {
 
         <ManifestoSection reducedMotion={reducedMotion} />
 
-        {/* VIDEO B: Sole Active Scroll-Controlled Product Animation */}
-        <SolarVideoSection
-          isMobile={isMobile}
-          reducedMotion={reducedMotion}
-          onScrollToY={(y) => scrollTo(y)}
-        />
+        <Suspense fallback={null}>
+          {/* VIDEO B: Sole Active Scroll-Controlled Product Animation */}
+          <SolarVideoSection
+            isMobile={isMobile}
+            reducedMotion={reducedMotion}
+            onScrollToY={(y) => scrollTo(y)}
+          />
 
-        <ProcessSection reducedMotion={reducedMotion} />
+          <ProcessSection reducedMotion={reducedMotion} />
 
-        <ServicesSection
-          onEstimateSegment={handleEstimateSegment}
-          reducedMotion={reducedMotion}
-        />
+          <ServicesSection
+            onEstimateSegment={handleEstimateSegment}
+            reducedMotion={reducedMotion}
+          />
 
-        <AuthorityStrip />
+          <AuthorityStrip />
 
-        <FluxBannerSection
-          onNavigateProjects={() => scrollTo('#projects', -20)}
-          reducedMotion={reducedMotion}
-        />
+          <FluxBannerSection
+            onNavigateProjects={() => scrollTo('#projects', -20)}
+            reducedMotion={reducedMotion}
+          />
 
-        <BentoMetricsSection reducedMotion={reducedMotion} />
+          <BentoMetricsSection reducedMotion={reducedMotion} />
 
-        <PortfolioEstimatorSection
-          onLockSpecs={(prefill) => handleOpenAssessment(prefill)}
-          estimatorPreset={estimatorPreset}
-          reducedMotion={reducedMotion}
-        />
+          <PortfolioEstimatorSection
+            onLockSpecs={(prefill) => handleOpenAssessment(prefill)}
+            estimatorPreset={estimatorPreset}
+            reducedMotion={reducedMotion}
+          />
+        </Suspense>
       </main>
 
-      <Footer
-        onNavigate={(id) => scrollTo(id, -20)}
-        onOpenAssessment={() => handleOpenAssessment(null)}
-      />
+      <Suspense fallback={null}>
+        <Footer
+          onNavigate={(id) => scrollTo(id, -20)}
+          onOpenAssessment={() => handleOpenAssessment(null)}
+        />
 
-      <AssessmentDrawer
-        open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-        prefill={drawerPrefill}
-      />
+        <AssessmentDrawer
+          open={drawerOpen}
+          onClose={() => setDrawerOpen(false)}
+          prefill={drawerPrefill}
+        />
+      </Suspense>
     </div>
   );
 }

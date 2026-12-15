@@ -188,7 +188,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
           <button
             type="button"
             onClick={() => handleLink('#hero')}
-            aria-label="Econova Home"
+            aria-label="Econova Power Solutions Home"
             className="lg-accent-pill"
             style={{
               pointerEvents: 'auto',

@@ -23,7 +23,7 @@ export const ManifestoSection: React.FC<ManifestoSectionProps> = ({ reducedMotio
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.manifesto-word',
-        { color: '#9E4E0B', opacity: 0.55 },
+        { color: '#542300', opacity: 0.85 },
         {
           color: '#000000',
           opacity: 1,
@@ -76,8 +76,8 @@ export const ManifestoSection: React.FC<ManifestoSectionProps> = ({ reducedMotio
               style={{
                 display: 'inline-block',
                 marginRight: '0.26em',
-                color: reducedMotion ? '#000000' : '#9E4E0B',
-                opacity: reducedMotion ? 1 : 0.55,
+                color: reducedMotion ? '#000000' : '#542300',
+                opacity: reducedMotion ? 1 : 0.85,
               }}
             >
               {word}
