@@ -1,0 +1,31 @@
+export const BRAND = {
+  legalName: 'ECONOVA POWER SOLUTIONS PVT. LTD.',
+  shortName: 'ECONOVA',
+  subName: 'POWER SOLUTIONS PVT. LTD.',
+  tagline: 'Solar EPC · Maharashtra, India',
+  phoneDisplay: '+91 87962 57005',
+  phoneHref: 'tel:+918796257005',
+  whatsappDigits: '918796257005',
+  email: 'contact.econova4@gmail.com',
+  emailHref: 'mailto:contact.econova4@gmail.com',
+  headquarters: 'Ahilyanagar, Maharashtra, India',
+  regions: [
+    'Ahilyanagar',
+    'Pune',
+    'Nashik',
+    'Chhatrapati Sambhajinagar',
+  ],
+  capabilities: [
+    'Engineering',
+    'Procurement',
+    'Installation',
+    'Commissioning',
+    'Project Planning',
+    'Long-Term Maintenance',
+  ],
+  stats: [
+    { value: '80+', target: 80, suffix: '+', durationMs: 1450, label: 'Completed Solar Projects', detail: 'Industrial, commercial, residential & institutional installations across Maharashtra.' },
+    { value: '600 kW', target: 600, suffix: ' kW', durationMs: 1650, label: 'Installed Solar Capacity', detail: 'Verified industrial, commercial, and residential solar EPC deployments across Maharashtra.' },
+    { value: '3+ yrs', target: 3, suffix: '+ yrs', durationMs: 1150, label: 'EPC Execution Track Record', detail: 'Practical engineering, disciplined execution, and lifecycle maintenance beyond commissioning.' },
+  ],
+} as const;

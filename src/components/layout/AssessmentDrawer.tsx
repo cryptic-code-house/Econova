@@ -1,0 +1,337 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Phone, Mail, CheckCircle2, X, MessageCircle } from 'lucide-react';
+import { BRAND } from '../../data/brand';
+import type { AssessmentPrefill } from '../../state/sceneStore';
+import { buildWhatsAppEstimateUrl, type CustomerSegment } from '../../utils/solarCalculations';
+
+interface AssessmentDrawerProps {
+  open: boolean;
+  onClose: () => void;
+  prefill: AssessmentPrefill | null;
+}
+
+export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
+  open,
+  onClose,
+  prefill,
+}) => {
+  const [segment, setSegment] = useState<CustomerSegment>('Industrial');
+  const [city, setCity] = useState('Ahilyanagar');
+  const [name, setName] = useState('');
+  const [company, setCompany] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [capacity, setCapacity] = useState('');
+  const [roofArea, setRoofArea] = useState('');
+  const [notes, setNotes] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  // Sync only when a new prefill payload arrives (preserves user edits while drawer stays open)
+  useEffect(() => {
+    if (!prefill) return;
+    setSegment(prefill.segment);
+    if (prefill.recommendedKw) {
+      setCapacity(`${prefill.recommendedKw} kW`);
+    }
+    if (prefill.roofAreaSqFt) {
+      setRoofArea(`${prefill.roofAreaSqFt.toLocaleString('en-IN')} sq.ft`);
+    }
+    if (prefill.sourceLabel === 'ROI Estimator' && prefill.recommendedKw) {
+      const parts = [
+        `Monthly bill: ₹${(prefill.monthlyBillInr ?? 0).toLocaleString('en-IN')}`,
+        prefill.annualUnitsKwh ? `Est. generation: ${prefill.annualUnitsKwh.toLocaleString('en-IN')} kWh/yr` : null,
+        prefill.estimatedAnnualSavingsInr ? `Est. savings: ₹${prefill.estimatedAnnualSavingsInr.toLocaleString('en-IN')}/yr` : null,
+        prefill.estimatedPaybackYears ? `Est. payback: ~${prefill.estimatedPaybackYears} yrs` : null,
+      ].filter(Boolean);
+      setNotes(parts.join(' · '));
+    }
+    setSubmitted(false);
+  }, [prefill]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && open) onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  const whatsappUrl = useMemo(() => {
+    const numericKw = parseFloat(capacity) || prefill?.recommendedKw || '';
+    const numericArea = roofArea || prefill?.roofAreaSqFt || '';
+    return buildWhatsAppEstimateUrl(BRAND.whatsappDigits, {
+      segment,
+      recommendedKw: numericKw || 'To be assessed',
+      roofAreaSqFt: numericArea || undefined,
+      monthlyBillInr: prefill?.monthlyBillInr,
+      annualUnitsKwh: prefill?.annualUnitsKwh,
+      estimatedAnnualSavingsInr: prefill?.estimatedAnnualSavingsInr,
+      estimatedSubsidyInr: prefill?.estimatedSubsidyInr,
+      location: city,
+    });
+  }, [capacity, roofArea, segment, city, prefill]);
+
+  if (!open) return null;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Request Solar Site Assessment"
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 60,
+        display: 'flex',
+        justifyContent: 'flex-end',
+        backgroundColor: 'rgba(0, 0, 0, 0.72)',
+        backdropFilter: 'blur(8px)',
+      }}
+      onClick={onClose}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          width: 'min(100%, 540px)',
+          height: '100%',
+          overflowY: 'auto',
+          backgroundColor: 'var(--color-secondary-background)',
+          borderLeft: '1px solid var(--color-border-dark)',
+          padding: 'clamp(1.5rem, 3vw, 2.5rem)',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          gap: '2rem',
+        }}
+      >
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.75rem' }}>
+            <span className="eyebrow-label" style={{ color: 'var(--color-accent-bright)' }}>
+              Site Assessment Request
+            </span>
+            <button
+              type="button"
+              aria-label="Close assessment drawer"
+              onClick={onClose}
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 'var(--radius-button)',
+                border: 'none',
+                backgroundColor: 'var(--color-accent)',
+                color: '#000000',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <X size={17} />
+            </button>
+          </div>
+
+          <h2 style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.15, margin: '0 0 0.65rem' }}>
+            Engineer your solar plant.
+          </h2>
+          <p style={{ color: 'var(--color-secondary-text)', fontSize: 'var(--text-body)', fontWeight: 300, margin: '0 0 1.4rem' }}>
+            Share your facility details for a structural roof audit, irradiance modeling, and EPC proposal from {BRAND.legalName}
+          </p>
+
+          {prefill?.recommendedKw && (
+            <div
+              style={{
+                padding: '0.9rem 1.05rem',
+                borderRadius: 'var(--radius-button)',
+                backgroundColor: 'rgba(245, 130, 32, 0.12)',
+                border: '1px solid rgba(245, 130, 32, 0.35)',
+                marginBottom: '1.4rem',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.72rem',
+                lineHeight: 1.5,
+                color: 'var(--color-primary-text)',
+              }}
+            >
+              <div style={{ color: 'var(--color-accent-bright)', marginBottom: '0.2rem' }}>
+                PREFILLED FROM ROI CALCULATOR
+              </div>
+              <strong>{prefill.recommendedKw} kW</strong> · {prefill.segment}
+              {prefill.roofAreaSqFt ? ` · ${prefill.roofAreaSqFt.toLocaleString('en-IN')} sq.ft` : ''}
+              {prefill.estimatedAnnualSavingsInr
+                ? ` · Est. ₹${prefill.estimatedAnnualSavingsInr.toLocaleString('en-IN')}/yr savings`
+                : ''}
+              {prefill.estimatedSubsidyInr
+                ? ` · PM Surya Ghar Est. ₹${prefill.estimatedSubsidyInr.toLocaleString('en-IN')}`
+                : ''}
+            </div>
+          )}
+
+          {submitted ? (
+            <div
+              style={{
+                padding: '1.75rem 1.4rem',
+                borderRadius: 'var(--radius-card-sm)',
+                backgroundColor: 'var(--color-surface-elevated)',
+                border: '1px solid var(--color-border-dark)',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', marginBottom: '0.85rem', color: 'var(--color-accent-bright)' }}>
+                <CheckCircle2 size={22} />
+                <strong style={{ fontSize: '1.05rem', fontWeight: 400, color: 'var(--color-primary-text)' }}>Assessment Request Prepared</strong>
+              </div>
+              <p style={{ color: 'var(--color-secondary-text)', fontSize: '0.9rem', lineHeight: 1.5, margin: '0 0 1.25rem' }}>
+                Thank you{name ? `, ${name}` : ''}. Your {segment} solar inquiry for <strong>{city}</strong>{capacity ? ` (${capacity})` : ''} is ready. Connect directly with our Ahilyanagar EPC desk:
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+                <a href={BRAND.phoneHref} className="arch-btn arch-btn-accent">
+                  <Phone size={13} /> Call {BRAND.phoneDisplay}
+                </a>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="arch-btn arch-btn-glass"
+                >
+                  <MessageCircle size={13} /> Get Estimate on WhatsApp
+                </a>
+                <a
+                  href={`${BRAND.emailHref}?subject=${encodeURIComponent(`Solar EPC Site Assessment — ${segment} (${city})`)}&body=${encodeURIComponent(`Name: ${name}\nCompany: ${company}\nPhone: ${phone}\nLocation: ${city}\nEstimated Capacity: ${capacity}\nRoof Area: ${roofArea}\nNotes: ${notes}`)}`}
+                  className="arch-btn arch-btn-glass"
+                >
+                  <Mail size={13} /> Send via Email
+                </a>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem' }}>
+              <div>
+                <span style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-muted-text)', marginBottom: '0.5rem' }}>
+                  Project Segment
+                </span>
+                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+                  {(['Industrial', 'Commercial', 'Residential'] as CustomerSegment[]).map((seg) => (
+                    <button
+                      key={seg}
+                      type="button"
+                      onClick={() => setSegment(seg)}
+                      style={{
+                        padding: '0.45rem 0.9rem',
+                        borderRadius: 'var(--radius-button)',
+                        border: '1px solid',
+                        borderColor: segment === seg ? 'var(--color-accent)' : 'var(--color-border-dark)',
+                        backgroundColor: segment === seg ? 'var(--color-accent)' : 'transparent',
+                        color: segment === seg ? '#000000' : 'var(--color-primary-text)',
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.72rem',
+                      }}
+                    >
+                      {seg}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <label style={labelStyle}>
+                  Full Name *
+                  <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" style={inputStyle} />
+                </label>
+                <label style={labelStyle}>
+                  Phone Number *
+                  <input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 ..." style={inputStyle} />
+                </label>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <label style={labelStyle}>
+                  Company / Facility
+                  <input value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Optional" style={inputStyle} />
+                </label>
+                <label style={labelStyle}>
+                  Maharashtra Location *
+                  <select value={city} onChange={(e) => setCity(e.target.value)} style={inputStyle}>
+                    <option value="Ahilyanagar">Ahilyanagar</option>
+                    <option value="Pune">Pune</option>
+                    <option value="Nashik">Nashik</option>
+                    <option value="Chhatrapati Sambhajinagar">Chhatrapati Sambhajinagar</option>
+                    <option value="Other Maharashtra">Other Maharashtra</option>
+                  </select>
+                </label>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <label style={labelStyle}>
+                  Target Capacity (Editable)
+                  <input value={capacity} onChange={(e) => setCapacity(e.target.value)} placeholder="e.g. 50 kW – 200 kW" style={inputStyle} />
+                </label>
+                <label style={labelStyle}>
+                  Roof / Land Area (Editable)
+                  <input value={roofArea} onChange={(e) => setRoofArea(e.target.value)} placeholder="e.g. 5,000 sq.ft" style={inputStyle} />
+                </label>
+              </div>
+
+              <label style={labelStyle}>
+                Email Address
+                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" style={inputStyle} />
+              </label>
+
+              <label style={labelStyle}>
+                Calculated Specs &amp; Roof Notes
+                <textarea
+                  rows={3}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Industrial tin shed, RCC terrace, ground-mounted land, or hybrid BESS requirement..."
+                  style={{ ...inputStyle, resize: 'vertical' }}
+                />
+              </label>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', marginTop: '0.25rem' }}>
+                <button type="submit" className="arch-btn arch-btn-accent" style={{ width: '100%', height: '44px' }}>
+                  Submit Assessment Request
+                </button>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="arch-btn arch-btn-glass"
+                  style={{ width: '100%', height: '42px' }}
+                >
+                  <MessageCircle size={14} />
+                  Get Estimate on WhatsApp
+                </a>
+              </div>
+            </form>
+          )}
+        </div>
+
+        <div style={{ borderTop: '1px solid var(--color-border-dark)', paddingTop: '1.25rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.75rem', fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--color-muted-text)' }}>
+          <a href={BRAND.phoneHref} style={{ color: 'var(--color-primary-text)' }}>{BRAND.phoneDisplay}</a>
+          <a href={BRAND.emailHref}>{BRAND.email}</a>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const labelStyle: React.CSSProperties = {
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '0.35rem',
+  fontSize: '0.78rem',
+  color: 'var(--color-secondary-text)',
+};
+
+const inputStyle: React.CSSProperties = {
+  width: '100%',
+  padding: '0.68rem 0.85rem',
+  borderRadius: 'var(--radius-button)',
+  border: '1px solid var(--color-border-dark)',
+  backgroundColor: 'rgba(0, 0, 0, 0.55)',
+  color: 'var(--color-primary-text)',
+  fontFamily: 'var(--font-display)',
+  fontSize: '0.86rem',
+};

@@ -1,0 +1,224 @@
+import React, { useMemo, useState } from 'react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { BRAND } from '../../data/brand';
+import {
+  buildWhatsAppEstimateUrl,
+  calculateSolarEstimate,
+  type CustomerSegment,
+} from '../../utils/solarCalculations';
+import type { AssessmentPrefill } from '../../state/sceneStore';
+
+interface SolarEstimatorProps {
+  onLockSpecs: (prefill: AssessmentPrefill) => void;
+}
+
+export const SolarEstimator: React.FC<SolarEstimatorProps> = ({ onLockSpecs }) => {
+  const [segment, setSegment] = useState<CustomerSegment>('Industrial');
+  const [monthlyBillInr, setMonthlyBillInr] = useState<number>(125000);
+  const [roofAreaSqFt, setRoofAreaSqFt] = useState<number>(15000);
+
+  const handleSegmentChange = (next: CustomerSegment) => {
+    setSegment(next);
+    if (next === 'Residential') {
+      setMonthlyBillInr(6500);
+      setRoofAreaSqFt(600);
+    } else if (next === 'Commercial') {
+      setMonthlyBillInr(65000);
+      setRoofAreaSqFt(6000);
+    } else {
+      setMonthlyBillInr(180000);
+      setRoofAreaSqFt(18000);
+    }
+  };
+
+  const result = useMemo(
+    () => calculateSolarEstimate({ segment, monthlyBillInr, roofAreaSqFt }),
+    [segment, monthlyBillInr, roofAreaSqFt]
+  );
+
+  const whatsappUrl = useMemo(
+    () =>
+      buildWhatsAppEstimateUrl(BRAND.whatsappDigits, {
+        segment,
+        recommendedKw: result.recommendedKw,
+        roofAreaSqFt,
+        monthlyBillInr,
+        annualUnitsKwh: result.annualUnitsKwh,
+        estimatedAnnualSavingsInr: result.estimatedAnnualSavingsInr,
+        estimatedSubsidyInr: result.subsidyInr || undefined,
+      }),
+    [segment, result, roofAreaSqFt, monthlyBillInr]
+  );
+
+  return (
+    <div
+      style={{
+        backgroundColor: '#FFFFFF',
+        color: 'var(--color-ink-dark)',
+        borderRadius: 'var(--radius-card-lg)',
+        border: '1px solid var(--color-border-light)',
+        padding: 'clamp(1.5rem, 3.5vw, 2.75rem)',
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+        gap: 'clamp(1.75rem, 3.5vw, 3rem)',
+      }}
+    >
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+        <div>
+          <span className="eyebrow-label" style={{ color: 'var(--color-ink-dark-muted)', marginBottom: '0.65rem' }}>
+            Capacity &amp; ROI Estimator
+          </span>
+          <h3 style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.15, margin: 0 }}>
+            Size your solar plant in seconds.
+          </h3>
+        </div>
+
+        <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+          {(['Industrial', 'Commercial', 'Residential'] as CustomerSegment[]).map((seg) => (
+            <button
+              key={seg}
+              type="button"
+              onClick={() => handleSegmentChange(seg)}
+              style={{
+                padding: '0.5rem 0.95rem',
+                borderRadius: 'var(--radius-button)',
+                border: '1px solid',
+                borderColor: segment === seg ? '#000000' : 'var(--color-border-light)',
+                backgroundColor: segment === seg ? '#000000' : 'transparent',
+                color: segment === seg ? '#FFFFFF' : 'var(--color-ink-dark)',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.72rem',
+                fontWeight: 400,
+              }}
+            >
+              {seg}
+            </button>
+          ))}
+        </div>
+
+        <div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.88rem', marginBottom: '0.5rem' }}>
+            <span style={{ color: 'var(--color-ink-dark-muted)' }}>Monthly Electricity Bill</span>
+            <strong style={{ fontFamily: 'var(--font-mono)', fontWeight: 500 }}>₹{monthlyBillInr.toLocaleString('en-IN')}</strong>
+          </div>
+          <input
+            type="range"
+            aria-label="Monthly electricity bill in INR"
+            className="solar-range solar-range-light"
+            min={segment === 'Residential' ? 2000 : 15000}
+            max={segment === 'Residential' ? 35000 : 500000}
+            step={segment === 'Residential' ? 500 : 5000}
+            value={monthlyBillInr}
+            onChange={(e) => setMonthlyBillInr(Number(e.target.value))}
+          />
+        </div>
+
+        <div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.88rem', marginBottom: '0.5rem' }}>
+            <span style={{ color: 'var(--color-ink-dark-muted)' }}>Shadow-Free Roof / Land Area</span>
+            <strong style={{ fontFamily: 'var(--font-mono)', fontWeight: 500 }}>{roofAreaSqFt.toLocaleString('en-IN')} sq.ft</strong>
+          </div>
+          <input
+            type="range"
+            aria-label="Shadow-free roof or land area in square feet"
+            className="solar-range solar-range-light"
+            min={segment === 'Residential' ? 200 : 1000}
+            max={segment === 'Residential' ? 4000 : 35000}
+            step={segment === 'Residential' ? 100 : 500}
+            value={roofAreaSqFt}
+            onChange={(e) => setRoofAreaSqFt(Number(e.target.value))}
+          />
+        </div>
+
+        <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--color-ink-dark-muted)', lineHeight: 1.45 }}>
+          Estimated using Maharashtra solar insolation baseline (~1,500 kWh/kW/year &amp; 100 sq.ft/kW). Exact engineering sizing follows our on-site structural &amp; load audit.
+        </p>
+      </div>
+
+      <div
+        style={{
+          backgroundColor: 'var(--color-secondary-background)',
+          color: 'var(--color-primary-text)',
+          borderRadius: 'var(--radius-card-sm)',
+          padding: 'clamp(1.35rem, 2.5vw, 2rem)',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          gap: '1.5rem',
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: '1px solid var(--color-border-dark)', paddingBottom: '1rem' }}>
+          <div>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-kpi-text)' }}>
+              Recommended Plant Size
+            </span>
+            <div style={{ fontSize: 'clamp(2.4rem, 4vw, 3.2rem)', fontWeight: 200, letterSpacing: '-0.05em', color: 'var(--color-accent)', lineHeight: 1 }}>
+              {result.recommendedKw} kW
+            </div>
+          </div>
+          <div style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--color-kpi-text)' }}>
+            <div>Area Used: {result.requiredAreaSqFt.toLocaleString('en-IN')} sq.ft</div>
+            <div>Payback: ~{result.estimatedPaybackYears} yrs</div>
+          </div>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-kpi-text)' }}>EST. ANNUAL SAVINGS</div>
+            <div style={{ fontSize: '1.25rem', fontWeight: 400 }}>₹{result.estimatedAnnualSavingsInr.toLocaleString('en-IN')}</div>
+          </div>
+          <div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-kpi-text)' }}>ANNUAL GENERATION</div>
+            <div style={{ fontSize: '1.25rem', fontWeight: 400 }}>{result.annualUnitsKwh.toLocaleString('en-IN')} kWh</div>
+          </div>
+          <div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-kpi-text)' }}>CO₂ OFFSET / YEAR</div>
+            <div style={{ fontSize: '1.15rem', fontWeight: 400 }}>{result.co2OffsetTonsPerYear} tons</div>
+          </div>
+          <div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-kpi-text)' }}>PM SURYA GHAR SUBSIDY</div>
+            <div style={{ fontSize: '1.15rem', fontWeight: 400, color: result.subsidyInr > 0 ? 'var(--color-accent-bright)' : 'var(--color-kpi-text)' }}>
+              {result.subsidyInr > 0 ? `₹${result.subsidyInr.toLocaleString('en-IN')}` : 'N/A (C&I)'}
+            </div>
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+          <button
+            type="button"
+            onClick={() =>
+              onLockSpecs({
+                segment,
+                recommendedKw: result.recommendedKw,
+                monthlyBillInr,
+                roofAreaSqFt,
+                requiredAreaSqFt: result.requiredAreaSqFt,
+                annualUnitsKwh: result.annualUnitsKwh,
+                estimatedAnnualSavingsInr: result.estimatedAnnualSavingsInr,
+                estimatedPaybackYears: result.estimatedPaybackYears,
+                estimatedSubsidyInr: result.subsidyInr || undefined,
+                sourceLabel: 'ROI Estimator',
+              })
+            }
+            className="arch-btn arch-btn-accent"
+            style={{ width: '100%' }}
+          >
+            Lock Specs &amp; Book Site Assessment
+            <ArrowUpRight size={14} />
+          </button>
+
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="arch-btn arch-btn-glass"
+            style={{ width: '100%' }}
+          >
+            <MessageCircle size={14} />
+            Get Estimate on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+};
