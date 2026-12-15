@@ -50,6 +50,14 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
   const sanitizeSingleLine = (val: string, maxLen: number) =>
     val.replace(/[\r\n\0]+/g, ' ').trim().slice(0, maxLen);
 
+  // Reset confirmation/error state whenever the drawer opens fresh
+  useEffect(() => {
+    if (open) {
+      setSubmitted(false);
+      setFormError('');
+    }
+  }, [open]);
+
   // Sync only when a new prefill payload arrives (preserves user edits while drawer stays open)
   useEffect(() => {
     if (!prefill) return;
@@ -255,6 +263,23 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
                   <Mail size={13} /> Send via Email
                 </a>
               </div>
+              <button
+                type="button"
+                onClick={() => setSubmitted(false)}
+                style={{
+                  marginTop: '1rem',
+                  background: 'none',
+                  border: 'none',
+                  padding: 0,
+                  color: 'var(--color-muted-text)',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.7rem',
+                  textDecoration: 'underline',
+                  cursor: 'pointer',
+                }}
+              >
+                Edit or submit another request
+              </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem' }}>
@@ -290,18 +315,18 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '0.75rem' }}>
                 <label style={labelStyle}>
                   Full Name *
                   <input required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" style={inputStyle} />
                 </label>
                 <label style={labelStyle}>
                   Phone Number *
-                  <input required type="tel" maxLength={20} pattern="[+0-9\s\-()]{7,20}" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 ..." style={inputStyle} />
+                  <input required type="tel" maxLength={20} pattern="[+0-9\s\-\(\)]{7,20}" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 ..." style={inputStyle} />
                 </label>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '0.75rem' }}>
                 <label style={labelStyle}>
                   Company / Facility
                   <input maxLength={100} value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Optional" style={inputStyle} />
@@ -318,7 +343,7 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
                 </label>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '0.75rem' }}>
                 <label style={labelStyle}>
                   Approximate Capacity
                   <select value={CAPACITY_RANGES.includes(capacity as (typeof CAPACITY_RANGES)[number]) ? capacity : ''} onChange={(e) => setCapacity(e.target.value)} style={inputStyle}>

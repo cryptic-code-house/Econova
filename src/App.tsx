@@ -24,6 +24,7 @@ export function App() {
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerPrefill, setDrawerPrefill] = useState<AssessmentPrefill | null>(null);
+  const [estimatorPreset, setEstimatorPreset] = useState<{ segment: CustomerSegment; version: number } | null>(null);
 
   const handleOpenAssessment = (prefill: AssessmentPrefill | null = null) => {
     setDrawerPrefill(prefill);
@@ -32,6 +33,7 @@ export function App() {
 
   const handleEstimateSegment = (segment: CustomerSegment) => {
     setDrawerPrefill({ segment });
+    setEstimatorPreset((prev) => ({ segment, version: (prev?.version ?? 0) + 1 }));
     scrollTo('#estimator', -40);
   };
 
@@ -79,6 +81,7 @@ export function App() {
 
         <PortfolioEstimatorSection
           onLockSpecs={(prefill) => handleOpenAssessment(prefill)}
+          estimatorPreset={estimatorPreset}
           reducedMotion={reducedMotion}
         />
       </main>

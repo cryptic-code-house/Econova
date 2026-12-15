@@ -71,6 +71,15 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
     };
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
+
   const activeIdx = NAV_ITEMS.findIndex((item) => item.id === activeId);
   const targetIdx = hoveredIdx !== null ? hoveredIdx : activeIdx >= 0 ? activeIdx : null;
 
@@ -421,6 +430,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
+          data-lenis-prevent
           style={{
             position: 'fixed',
             inset: 0,
@@ -431,6 +441,9 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
+            gap: '1.5rem',
+            overflowY: 'auto',
+            overscrollBehavior: 'contain',
             padding: '5rem var(--gutter) 2rem',
           }}
         >

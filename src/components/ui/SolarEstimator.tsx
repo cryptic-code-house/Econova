@@ -8,23 +8,33 @@ import {
 } from '../../utils/solarCalculations';
 import type { AssessmentPrefill } from '../../state/sceneStore';
 
+const SEGMENT_DEFAULTS: Record<CustomerSegment, { monthlyBillInr: number; roofAreaSqFt: number }> = {
+  Residential: { monthlyBillInr: 6500, roofAreaSqFt: 600 },
+  Commercial: { monthlyBillInr: 65000, roofAreaSqFt: 6000 },
+  Industrial: { monthlyBillInr: 125000, roofAreaSqFt: 15000 },
+};
+
 interface SolarEstimatorProps {
   onLockSpecs: (prefill: AssessmentPrefill) => void;
+  initialSegment?: CustomerSegment;
 }
 
-export const SolarEstimator: React.FC<SolarEstimatorProps> = ({ onLockSpecs }) => {
-  const [segment, setSegment] = useState<CustomerSegment>('Industrial');
-  const [monthlyBillInr, setMonthlyBillInr] = useState<number>(125000);
-  const [roofAreaSqFt, setRoofAreaSqFt] = useState<number>(15000);
+export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
+  onLockSpecs,
+  initialSegment = 'Industrial',
+}) => {
+  const [segment, setSegment] = useState<CustomerSegment>(initialSegment);
+  const [monthlyBillInr, setMonthlyBillInr] = useState<number>(SEGMENT_DEFAULTS[initialSegment].monthlyBillInr);
+  const [roofAreaSqFt, setRoofAreaSqFt] = useState<number>(SEGMENT_DEFAULTS[initialSegment].roofAreaSqFt);
 
   const handleSegmentChange = (next: CustomerSegment) => {
     setSegment(next);
     if (next === 'Residential') {
-      setMonthlyBillInr(6500);
-      setRoofAreaSqFt(600);
+      setMonthlyBillInr(SEGMENT_DEFAULTS.Residential.monthlyBillInr);
+      setRoofAreaSqFt(SEGMENT_DEFAULTS.Residential.roofAreaSqFt);
     } else if (next === 'Commercial') {
-      setMonthlyBillInr(65000);
-      setRoofAreaSqFt(6000);
+      setMonthlyBillInr(SEGMENT_DEFAULTS.Commercial.monthlyBillInr);
+      setRoofAreaSqFt(SEGMENT_DEFAULTS.Commercial.roofAreaSqFt);
     } else {
       setMonthlyBillInr(180000);
       setRoofAreaSqFt(18000);

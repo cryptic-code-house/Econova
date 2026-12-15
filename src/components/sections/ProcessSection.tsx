@@ -129,11 +129,12 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ reducedMotion })
             {/* Subtle segmented progress bar */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: '4px', marginBottom: '0.9rem' }}>
               {EPC_PROCESS_STEPS.map((step, idx) => (
-                <button
-                  key={step.number}
-                  type="button"
-                  aria-label={`Jump to phase ${step.number} ${step.title}`}
-                  onClick={() => scrollToPhase(idx)}
+                  <button
+                    key={step.number}
+                    type="button"
+                    aria-label={`Jump to phase ${step.number} ${step.title}`}
+                    aria-current={idx === activePhase ? 'step' : undefined}
+                    onClick={() => scrollToPhase(idx)}
                   style={{
                     height: '28px',
                     padding: '12px 0',
@@ -154,6 +155,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ reducedMotion })
                   <button
                     key={step.number}
                     type="button"
+                    aria-current={isCurrent ? 'step' : undefined}
                     onClick={() => scrollToPhase(idx)}
                     style={{
                       display: 'flex',
@@ -161,7 +163,8 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ reducedMotion })
                       gap: '0.65rem',
                       background: 'none',
                       border: 'none',
-                      padding: '0.18rem 0',
+                      minHeight: '32px',
+                      padding: '0.35rem 0',
                       textAlign: 'left',
                       fontFamily: 'var(--font-mono)',
                       fontSize: '0.7rem',

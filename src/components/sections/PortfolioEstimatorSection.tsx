@@ -5,6 +5,7 @@ import { SolarEstimator } from '../ui/SolarEstimator';
 import { EyebrowLabel } from '../ui/EyebrowLabel';
 import { CursorDotGrid } from '../ui/CursorDotGrid';
 import type { AssessmentPrefill } from '../../state/sceneStore';
+import type { CustomerSegment } from '../../utils/solarCalculations';
 
 const ProjectPhotoSlot: React.FC<{ project: PortfolioProject }> = ({ project }) => {
   const [imgFailed, setImgFailed] = useState(false);
@@ -45,16 +46,16 @@ const ProjectPhotoSlot: React.FC<{ project: PortfolioProject }> = ({ project }) 
         justifyContent: 'space-between',
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: '0.64rem', color: 'var(--color-ink-dark-muted)' }}>
-        <span>SITE PHOTO SLOT</span>
-        <Camera size={14} />
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: '0.64rem', letterSpacing: '0.04em', color: 'var(--color-ink-dark-muted)' }}>
+        <span>INSTALLATION DOCUMENTATION</span>
+        <Camera size={14} aria-hidden="true" />
       </div>
       <div>
         <div style={{ fontSize: '0.84rem', fontWeight: 500, color: 'var(--color-ink-dark)', marginBottom: '0.2rem' }}>
           {project.capacityKw} kW · {project.category} Installation
         </div>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-ink-dark-muted)', lineHeight: 1.4 }}>
-          {project.location} — Verified site photograph pending upload (`photoPath`)
+          {project.location} — Verified site photography pending client upload
         </div>
       </div>
     </div>
@@ -63,11 +64,13 @@ const ProjectPhotoSlot: React.FC<{ project: PortfolioProject }> = ({ project }) 
 
 interface PortfolioEstimatorSectionProps {
   onLockSpecs: (prefill: AssessmentPrefill) => void;
+  estimatorPreset?: { segment: CustomerSegment; version: number } | null;
   reducedMotion?: boolean;
 }
 
 export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps> = ({
   onLockSpecs,
+  estimatorPreset,
   reducedMotion = false,
 }) => {
   const [expandedId, setExpandedId] = useState<string>(PORTFOLIO_PROJECTS[0].id);
@@ -204,7 +207,11 @@ export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps>
         </div>
 
         <div id="estimator">
-          <SolarEstimator onLockSpecs={onLockSpecs} />
+          <SolarEstimator
+            key={estimatorPreset?.version ?? 0}
+            initialSegment={estimatorPreset?.segment}
+            onLockSpecs={onLockSpecs}
+          />
         </div>
       </div>
 

@@ -181,7 +181,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           color: var(--color-accent);
           font-family: var(--font-mono);
           font-size: 0.72rem;
-          padding: 0.35rem 0.6rem;
+          padding: 0.5rem 0.75rem;
+          min-height: 36px;
           border-radius: 4px;
           transition: background-color 0.25s ease, color 0.25s ease;
         }
