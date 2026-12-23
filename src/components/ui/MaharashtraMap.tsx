@@ -27,10 +27,10 @@ export const MaharashtraMap: React.FC = () => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%', gap: '1rem' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
-        <span className="eyebrow-label" style={{ color: 'var(--color-kpi-text)' }}>
+        <span className="eyebrow-label" style={{ color: 'var(--color-cobalt)' }}>
           Maharashtra Operational Reach
         </span>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-accent-bright)' }}>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', fontWeight: 500, color: 'var(--color-accent-muted)' }}>
           SELECT PIN
         </span>
       </div>
@@ -38,7 +38,7 @@ export const MaharashtraMap: React.FC = () => {
       <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', minHeight: 165 }}>
         <svg viewBox="0 0 100 92" style={{ width: '100%', height: '100%', overflow: 'visible' }}>
           {dots.map((pt, i) => (
-            <circle key={i} cx={pt.x} cy={pt.y} r="0.65" fill="rgba(238, 238, 238, 0.16)" />
+            <circle key={i} cx={pt.x} cy={pt.y} r="0.65" fill="rgba(15, 43, 91, 0.16)" />
           ))}
 
           {MAHARASHTRA_NODES.filter((n) => !n.isHq).map((node) => (
@@ -48,8 +48,8 @@ export const MaharashtraMap: React.FC = () => {
               y1={48}
               x2={node.x}
               y2={node.y}
-              stroke="rgba(245, 130, 32, 0.35)"
-              strokeWidth="0.45"
+              stroke="rgba(245, 130, 32, 0.55)"
+              strokeWidth="0.5"
               strokeDasharray="1.5 1.5"
             />
           ))}
@@ -67,22 +67,22 @@ export const MaharashtraMap: React.FC = () => {
                   cx={node.x}
                   cy={node.y}
                   r={active ? 4.4 : 3}
-                  fill={active ? 'rgba(245, 130, 32, 0.28)' : 'rgba(238, 238, 238, 0.14)'}
+                  fill={active ? 'rgba(245, 130, 32, 0.25)' : 'rgba(15, 43, 91, 0.12)'}
                 />
                 <circle
                   cx={node.x}
                   cy={node.y}
                   r={active ? 1.9 : 1.4}
-                  fill={active ? '#f58220' : '#afafaf'}
+                  fill={active ? '#f58220' : '#1f3e7a'}
                 />
                 <text
                   x={node.x}
                   y={node.y - 3.6}
                   textAnchor="middle"
-                  fill={active ? '#ff942e' : 'rgba(238,238,238,0.72)'}
+                  fill={active ? '#9e4e0b' : '#0f2b5b'}
                   fontSize="3.2"
                   fontFamily="IBM Plex Mono, monospace"
-                  fontWeight={active ? 500 : 400}
+                  fontWeight={active ? 600 : 500}
                 >
                   {node.city === 'Chhatrapati Sambhajinagar' ? 'Chh. Sambhajinagar' : node.city}
                 </text>
@@ -96,17 +96,17 @@ export const MaharashtraMap: React.FC = () => {
         style={{
           padding: '0.85rem 1rem',
           borderRadius: '8px',
-          backgroundColor: 'rgba(0, 0, 0, 0.45)',
-          border: '1px solid var(--color-border-dark)',
+          backgroundColor: 'var(--color-secondary-background)',
+          border: '1px solid var(--color-border)',
         }}
       >
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.45rem', marginBottom: '0.3rem' }}>
-          <strong style={{ fontSize: '0.94rem', fontWeight: 400, color: 'var(--color-accent-bright)' }}>{selected.city}</strong>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-kpi-text)' }}>
+          <strong style={{ fontSize: '0.94rem', fontWeight: 500, color: 'var(--color-brand-navy)' }}>{selected.city}</strong>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-accent-muted)', fontWeight: 500 }}>
             {selected.role}
           </span>
         </div>
-        <p style={{ margin: 0, fontSize: '0.82rem', fontWeight: 300, color: 'var(--color-kpi-text)', lineHeight: 1.4 }}>
+        <p style={{ margin: 0, fontSize: '0.82rem', fontWeight: 400, color: 'var(--color-secondary-text)', lineHeight: 1.42 }}>
           {selected.highlights}
         </p>
       </div>

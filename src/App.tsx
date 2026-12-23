@@ -103,7 +103,6 @@ export function App() {
 
           <FluxBannerSection
             onNavigateProjects={() => scrollTo('#projects', -20)}
-            reducedMotion={reducedMotion}
           />
 
           <BentoMetricsSection reducedMotion={reducedMotion} />

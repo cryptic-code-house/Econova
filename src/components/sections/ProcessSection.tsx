@@ -1,18 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { EPC_PROCESS_STEPS } from '../../data/epcProcess';
 import { EyebrowLabel } from '../ui/EyebrowLabel';
-import { CursorDotGrid } from '../ui/CursorDotGrid';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface ProcessSectionProps {
   reducedMotion: boolean;
 }
 
 export const ProcessSection: React.FC<ProcessSectionProps> = ({ reducedMotion }) => {
-  const sectionRef = useRef<HTMLElement>(null);
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [activePhase, setActivePhase] = useState<number>(0);
 
@@ -35,29 +29,6 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ reducedMotion })
     return () => observers.forEach((o) => o.disconnect());
   }, []);
 
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || reducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from('.process-row', {
-        y: 22,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.07,
-        ease: 'power3.out',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 74%',
-          once: true,
-        },
-      });
-    }, el);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
   const scrollToPhase = (idx: number) => {
     const target = rowRefs.current[idx];
     if (target) {
@@ -68,29 +39,18 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ reducedMotion })
   return (
     <section
       id="epc-process"
-      ref={sectionRef}
       data-nav-surface="light"
       style={{
         position: 'relative',
         zIndex: 10,
         backgroundColor: 'var(--color-light-background)',
-        color: 'var(--color-ink-dark)',
-        paddingBlock: 'clamp(5.5rem, 8.333vw, 8.5rem)',
-        overflowX: 'clip', // Preserves position: sticky on left column while keeping dot-grid clipped
+        color: 'var(--color-brand-navy)',
+        paddingBlock: 'clamp(4.5rem, 7.5vw, 7rem)',
+        overflowX: 'clip',
       }}
     >
-      <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 0 }}>
-        <CursorDotGrid variant="light" reducedMotion={reducedMotion} />
-      </div>
-
-      <div
-        className="container-arch eco-process-grid"
-        style={{
-          position: 'relative',
-          zIndex: 1,
-        }}
-      >
-        {/* Sticky Left Column (disabled on narrow mobile via CSS so scrolling is never trapped) */}
+      <div className="container-arch eco-process-grid" style={{ position: 'relative', zIndex: 1 }}>
+        {/* Sticky Left Column */}
         <div className="eco-process-sticky">
           <div style={{ marginBottom: '1rem' }}>
             <EyebrowLabel>The EPC Lifecycle</EyebrowLabel>
@@ -102,15 +62,16 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ reducedMotion })
               lineHeight: 1.167,
               letterSpacing: '-0.04em',
               margin: '0 0 1.25rem',
+              color: 'var(--color-brand-navy)',
             }}
           >
             Six engineered phases from roof audit to grid sync.
           </h2>
-          <p style={{ fontSize: 'var(--text-body)', fontWeight: 300, color: 'var(--color-ink-dark-muted)', lineHeight: 1.45, letterSpacing: '-0.02em', maxWidth: '390px', margin: '0 0 2rem' }}>
-            Every project across Ahilyanagar, Pune, Nashik, and Chhatrapati Sambhajinagar follows documented engineering gates—never guesswork.
+          <p style={{ fontSize: 'var(--text-body)', fontWeight: 400, color: 'var(--color-secondary-text)', lineHeight: 1.5, maxWidth: '390px', margin: '0 0 2rem' }}>
+            Every project across Ahilyanagar, Pune, Nashik, and Chhatrapati Sambhajinagar follows documented engineering gates, never guesswork.
           </p>
 
-          {/* Minimal Blueprint-Inspired 01 -> 06 Progress Tracker */}
+          {/* Minimal 01 -> 06 Progress Tracker */}
           <div
             aria-label="EPC Lifecycle Progress"
             style={{
@@ -119,30 +80,29 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ reducedMotion })
               borderTop: '1px solid var(--color-border-light)',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--color-ink-dark-muted)', marginBottom: '0.75rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--color-muted-text)', marginBottom: '0.75rem' }}>
               <span>PHASE TRACKER</span>
-              <span style={{ color: 'var(--color-ink-dark)', fontWeight: 500 }}>
+              <span style={{ color: 'var(--color-brand-navy)', fontWeight: 500 }}>
                 {EPC_PROCESS_STEPS[activePhase].number} / 06
               </span>
             </div>
 
-            {/* Subtle segmented progress bar */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: '4px', marginBottom: '0.9rem' }}>
               {EPC_PROCESS_STEPS.map((step, idx) => (
-                  <button
-                    key={step.number}
-                    type="button"
-                    aria-label={`Jump to phase ${step.number} ${step.title}`}
-                    aria-current={idx === activePhase ? 'step' : undefined}
-                    onClick={() => scrollToPhase(idx)}
+                <button
+                  key={step.number}
+                  type="button"
+                  aria-label={`Jump to phase ${step.number} ${step.title}`}
+                  aria-current={idx === activePhase ? 'step' : undefined}
+                  onClick={() => scrollToPhase(idx)}
                   style={{
                     height: '28px',
                     padding: '12px 0',
                     backgroundClip: 'content-box',
                     border: 'none',
                     borderRadius: '2px',
-                    backgroundColor: idx <= activePhase ? 'var(--color-accent)' : 'rgba(0, 0, 0, 0.14)',
-                    transition: 'background-color 0.3s ease',
+                    backgroundColor: idx <= activePhase ? 'var(--color-accent)' : 'rgba(15, 43, 91, 0.14)',
+                    transition: 'background-color 0.25s ease',
                   }}
                 />
               ))}
@@ -168,13 +128,12 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ reducedMotion })
                       textAlign: 'left',
                       fontFamily: 'var(--font-mono)',
                       fontSize: '0.7rem',
-                      color: isCurrent ? '#000000' : 'rgba(0, 0, 0, 0.44)',
+                      color: isCurrent ? 'var(--color-brand-navy)' : 'var(--color-muted-text)',
                       fontWeight: isCurrent ? 500 : 400,
-                      transition: 'color 0.25s ease, transform 0.25s ease',
-                      transform: isCurrent ? 'translateX(4px)' : 'none',
+                      transition: 'color 0.2s ease',
                     }}
                   >
-                    <span style={{ color: isCurrent ? 'var(--color-accent)' : 'inherit' }}>{step.number}</span>
+                    <span style={{ color: isCurrent ? 'var(--color-accent-muted)' : 'inherit' }}>{step.number}</span>
                     <span>{step.title}</span>
                   </button>
                 );
@@ -192,42 +151,40 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ reducedMotion })
                 ref={(el) => {
                   rowRefs.current[idx] = el;
                 }}
-                className="process-row"
                 style={{
                   paddingBlock: '1.65rem',
                   borderTop: '1px solid var(--color-border-light)',
                   display: 'grid',
                   gridTemplateColumns: '52px 1fr',
                   gap: '1rem',
-                  transition: 'opacity 0.3s ease',
-                  opacity: isCurrent ? 1 : 0.86,
+                  transition: 'opacity 0.25s ease',
+                  opacity: isCurrent ? 1 : 0.88,
                 }}
               >
                 <div
                   style={{
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '0.82rem',
+                    fontSize: '0.84rem',
                     fontWeight: 500,
-                    color: isCurrent ? 'var(--color-accent)' : 'var(--color-ink-dark-muted)',
+                    color: isCurrent ? 'var(--color-accent-muted)' : 'var(--color-muted-text)',
                     paddingTop: '0.15rem',
-                    transition: 'color 0.25s ease',
                   }}
                 >
                   {step.number}
                 </div>
                 <div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', marginBottom: '0.5rem' }}>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--color-cobalt)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--color-cobalt)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 500 }}>
                       {step.phase}
                     </span>
-                    <h3 style={{ fontSize: 'var(--text-h3)', fontWeight: 400, letterSpacing: '-0.03em', lineHeight: 1.2, margin: 0 }}>
+                    <h3 style={{ fontSize: 'var(--text-h3)', fontWeight: 500, letterSpacing: '-0.025em', lineHeight: 1.2, margin: 0, color: 'var(--color-brand-navy)' }}>
                       {step.title}
                     </h3>
                   </div>
-                  <p style={{ margin: '0 0 0.55rem', fontSize: 'var(--text-body)', fontWeight: 300, color: 'var(--color-ink-dark-muted)', lineHeight: 1.45, letterSpacing: '-0.02em' }}>
+                  <p style={{ margin: '0 0 0.55rem', fontSize: 'var(--text-body)', fontWeight: 400, color: 'var(--color-secondary-text)', lineHeight: 1.5 }}>
                     {step.summary}
                   </p>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-ink-dark)' }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-brand-navy)' }}>
                     Deliverable: {step.deliverable}
                   </div>
                 </div>

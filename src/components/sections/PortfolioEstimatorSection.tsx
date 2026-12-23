@@ -3,7 +3,6 @@ import { Camera, ChevronDown, ChevronUp } from 'lucide-react';
 import { PORTFOLIO_PROJECTS, type PortfolioProject } from '../../data/portfolio';
 import { SolarEstimator } from '../ui/SolarEstimator';
 import { EyebrowLabel } from '../ui/EyebrowLabel';
-import { CursorDotGrid } from '../ui/CursorDotGrid';
 import type { AssessmentPrefill } from '../../state/sceneStore';
 import type { CustomerSegment } from '../../utils/solarCalculations';
 
@@ -37,8 +36,8 @@ const ProjectPhotoSlot: React.FC<{ project: PortfolioProject }> = ({ project }) 
       aria-label={`Installation photo placeholder for ${project.title}`}
       style={{
         borderRadius: '10px',
-        border: '1px dashed rgba(0, 0, 0, 0.28)',
-        backgroundColor: 'rgba(0, 0, 0, 0.035)',
+        border: '1px dashed rgba(15, 43, 91, 0.25)',
+        backgroundColor: 'var(--color-secondary-background)',
         aspectRatio: '16 / 10',
         padding: '1rem',
         display: 'flex',
@@ -46,15 +45,15 @@ const ProjectPhotoSlot: React.FC<{ project: PortfolioProject }> = ({ project }) 
         justifyContent: 'space-between',
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: '0.64rem', letterSpacing: '0.04em', color: 'var(--color-ink-dark-muted)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: '0.64rem', letterSpacing: '0.04em', color: 'var(--color-cobalt)' }}>
         <span>INSTALLATION DOCUMENTATION</span>
         <Camera size={14} aria-hidden="true" />
       </div>
       <div>
-        <div style={{ fontSize: '0.84rem', fontWeight: 500, color: 'var(--color-ink-dark)', marginBottom: '0.2rem' }}>
+        <div style={{ fontSize: '0.84rem', fontWeight: 500, color: 'var(--color-brand-navy)', marginBottom: '0.2rem' }}>
           {project.capacityKw} kW · {project.category} Installation
         </div>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-ink-dark-muted)', lineHeight: 1.4 }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-muted-text)', lineHeight: 1.4 }}>
           {project.location} — Verified site photography pending client upload
         </div>
       </div>
@@ -71,7 +70,6 @@ interface PortfolioEstimatorSectionProps {
 export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps> = ({
   onLockSpecs,
   estimatorPreset,
-  reducedMotion = false,
 }) => {
   const [expandedId, setExpandedId] = useState<string>(PORTFOLIO_PROJECTS[0].id);
 
@@ -83,13 +81,12 @@ export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps>
         position: 'relative',
         zIndex: 10,
         backgroundColor: 'var(--color-light-background)',
-        color: 'var(--color-ink-dark)',
-        paddingBlock: 'clamp(5.5rem, 8.333vw, 9rem)',
+        color: 'var(--color-brand-navy)',
+        paddingBlock: 'clamp(4.5rem, 7.5vw, 7rem)',
         overflow: 'hidden',
       }}
     >
-      <CursorDotGrid variant="light" reducedMotion={reducedMotion} />
-      <div className="container-arch" style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', gap: 'clamp(3.5rem, 7vw, 6rem)' }}>
+      <div className="container-arch" style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', gap: 'clamp(3.5rem, 6.5vw, 5.5rem)' }}>
         {/* Verified Featured Deployments */}
         <div>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1.25rem', marginBottom: '2.5rem' }}>
@@ -136,7 +133,7 @@ export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps>
                       color: 'var(--color-ink-dark)',
                     }}
                   >
-                    <span className="eco-row-shift" style={{ fontFamily: 'var(--font-mono)', fontSize: '1rem', fontWeight: 500, color: 'var(--color-accent)' }}>
+                    <span className="eco-row-shift" style={{ fontFamily: 'var(--font-mono)', fontSize: '1rem', fontWeight: 500, color: 'var(--color-accent-muted)' }}>
                       {project.capacityKw} kW
                     </span>
                     <div className="eco-row-shift">
@@ -224,7 +221,7 @@ export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps>
           transition: transform 0.35s var(--ease-expo-out);
         }
         .eco-portfolio-row:hover {
-          background-color: var(--color-light-surface);
+          background-color: var(--color-secondary-background);
         }
         .eco-portfolio-row:hover .eco-row-shift {
           transform: translateX(8px);

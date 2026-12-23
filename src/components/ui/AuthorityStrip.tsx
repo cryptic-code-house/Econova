@@ -6,14 +6,14 @@ export const AuthorityStrip: React.FC = () => {
   return (
     <section
       aria-label="Why Choose Econova"
-      data-nav-surface="dark"
+      data-nav-surface="light"
       style={{
         position: 'relative',
         zIndex: 10,
-        backgroundColor: '#121214',
-        borderTop: '1px solid var(--color-border-dark)',
-        borderBottom: '1px solid var(--color-border-dark)',
-        paddingBlock: 'clamp(2.5rem, 4.5vw, 3.75rem)',
+        backgroundColor: 'var(--color-light-background)',
+        borderTop: '1px solid var(--color-border)',
+        borderBottom: '1px solid var(--color-border)',
+        paddingBlock: 'clamp(3rem, 5vw, 4.5rem)',
       }}
     >
       <div className="container-arch">
@@ -50,17 +50,18 @@ export const AuthorityStrip: React.FC = () => {
             <div
               key={item.title}
               style={{
-                padding: '1.1rem 1.2rem',
+                padding: '1.2rem 1.25rem',
                 borderRadius: '10px',
-                backgroundColor: 'rgba(255, 255, 255, 0.03)',
-                border: '1px solid rgba(238, 238, 238, 0.1)',
+                backgroundColor: 'var(--color-secondary-background)',
+                border: '1px solid var(--color-border)',
               }}
             >
               <div
                 style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.64rem',
-                  color: 'var(--color-accent-bright)',
+                  fontSize: '0.66rem',
+                  fontWeight: 500,
+                  color: 'var(--color-cobalt)',
                   letterSpacing: '0.06em',
                   marginBottom: '0.35rem',
                 }}
@@ -69,21 +70,21 @@ export const AuthorityStrip: React.FC = () => {
               </div>
               <div
                 style={{
-                  fontSize: '0.95rem',
-                  fontWeight: 400,
+                  fontSize: '0.98rem',
+                  fontWeight: 500,
                   letterSpacing: '-0.02em',
-                  color: 'var(--color-primary-text)',
-                  marginBottom: '0.25rem',
+                  color: 'var(--color-brand-navy)',
+                  marginBottom: '0.3rem',
                 }}
               >
                 {item.title}
               </div>
               <div
                 style={{
-                  fontSize: '0.8rem',
-                  fontWeight: 300,
-                  color: 'var(--color-muted-text)',
-                  lineHeight: 1.45,
+                  fontSize: '0.84rem',
+                  fontWeight: 400,
+                  color: 'var(--color-secondary-text)',
+                  lineHeight: 1.48,
                 }}
               >
                 {item.note}

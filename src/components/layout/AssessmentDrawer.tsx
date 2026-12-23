@@ -147,8 +147,8 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
         zIndex: 60,
         display: 'flex',
         justifyContent: 'flex-end',
-        backgroundColor: 'rgba(0, 0, 0, 0.72)',
-        backdropFilter: 'blur(8px)',
+        backgroundColor: 'rgba(11, 30, 61, 0.56)',
+        backdropFilter: 'blur(6px)',
         overscrollBehavior: 'contain',
       }}
       onClick={onClose}
@@ -161,8 +161,9 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
           height: '100%',
           overflowY: 'auto',
           overscrollBehavior: 'contain',
-          backgroundColor: 'var(--color-secondary-background)',
-          borderLeft: '1px solid var(--color-border-dark)',
+          backgroundColor: '#ffffff',
+          color: 'var(--color-brand-navy)',
+          borderLeft: '1px solid var(--color-border)',
           padding: 'clamp(1.5rem, 3vw, 2.5rem)',
           display: 'flex',
           flexDirection: 'column',
@@ -172,7 +173,7 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
       >
         <div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.75rem' }}>
-            <span className="eyebrow-label" style={{ color: 'var(--color-accent-bright)' }}>
+            <span className="eyebrow-label" style={{ color: 'var(--color-cobalt)' }}>
               Site Assessment Request
             </span>
             <button
@@ -183,9 +184,9 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
                 width: 36,
                 height: 36,
                 borderRadius: 'var(--radius-button)',
-                border: 'none',
-                backgroundColor: 'var(--color-accent)',
-                color: '#000000',
+                border: '1px solid var(--color-border)',
+                backgroundColor: 'var(--color-secondary-background)',
+                color: 'var(--color-brand-navy)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -195,10 +196,10 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
             </button>
           </div>
 
-          <h2 style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.15, margin: '0 0 0.65rem' }}>
+          <h2 style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.15, margin: '0 0 0.65rem', color: 'var(--color-brand-navy)' }}>
             Engineer your solar plant.
           </h2>
-          <p style={{ color: 'var(--color-secondary-text)', fontSize: 'var(--text-body)', fontWeight: 300, margin: '0 0 1.4rem' }}>
+          <p style={{ color: 'var(--color-secondary-text)', fontSize: 'var(--text-body)', fontWeight: 400, margin: '0 0 1.4rem' }}>
             Share your facility details for a structural roof audit, irradiance modeling, and EPC proposal from {BRAND.legalName}
           </p>
 
@@ -207,16 +208,16 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
               style={{
                 padding: '0.9rem 1.05rem',
                 borderRadius: 'var(--radius-button)',
-                backgroundColor: 'rgba(245, 130, 32, 0.12)',
+                backgroundColor: 'rgba(245, 130, 32, 0.1)',
                 border: '1px solid rgba(245, 130, 32, 0.35)',
                 marginBottom: '1.4rem',
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.72rem',
                 lineHeight: 1.5,
-                color: 'var(--color-primary-text)',
+                color: 'var(--color-brand-navy)',
               }}
             >
-              <div style={{ color: 'var(--color-accent-bright)', marginBottom: '0.2rem' }}>
+              <div style={{ color: 'var(--color-accent-muted)', fontWeight: 500, marginBottom: '0.2rem' }}>
                 PREFILLED FROM ROI CALCULATOR
               </div>
               <strong>{prefill.recommendedKw} kW</strong> · {prefill.segment}
@@ -235,13 +236,13 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
               style={{
                 padding: '1.75rem 1.4rem',
                 borderRadius: 'var(--radius-card-sm)',
-                backgroundColor: 'var(--color-surface-elevated)',
-                border: '1px solid var(--color-border-dark)',
+                backgroundColor: 'var(--color-secondary-background)',
+                border: '1px solid var(--color-border)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', marginBottom: '0.85rem', color: 'var(--color-accent-bright)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', marginBottom: '0.85rem', color: 'var(--color-accent-muted)' }}>
                 <CheckCircle2 size={22} />
-                <strong style={{ fontSize: '1.05rem', fontWeight: 400, color: 'var(--color-primary-text)' }}>Assessment Request Prepared</strong>
+                <strong style={{ fontSize: '1.05rem', fontWeight: 500, color: 'var(--color-brand-navy)' }}>Assessment Request Prepared</strong>
               </div>
               <p style={{ color: 'var(--color-secondary-text)', fontSize: '0.9rem', lineHeight: 1.5, margin: '0 0 1.25rem' }}>
                 Your {segment} solar inquiry for <strong>{city}</strong>{capacity ? ` (${capacity})` : ''} is ready. Choose a channel below to send it directly to our Ahilyanagar EPC desk:
@@ -259,14 +260,14 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackConversion('handoff_click', { channel: 'whatsapp', segment, source: 'assessment_drawer' })}
-                  className="arch-btn arch-btn-glass"
+                  className="arch-btn arch-btn-outline-navy"
                 >
                   <MessageCircle size={13} /> Send via WhatsApp
                 </a>
                 <a
                   href={`${BRAND.emailHref}?subject=${encodeURIComponent(sanitizeSingleLine(`Solar EPC Site Assessment — ${projectType} (${city})`, 140))}&body=${encodeURIComponent(`Name: ${sanitizeSingleLine(name, 80)}\nCompany: ${sanitizeSingleLine(company, 100)}\nPhone: ${sanitizeSingleLine(phone, 20)}\nEmail: ${sanitizeSingleLine(email, 120)}\nLocation: ${sanitizeSingleLine(city, 50)}\nProject Type: ${sanitizeSingleLine(projectType, 40)}\nApproximate Capacity: ${sanitizeSingleLine(capacity, 40)}\nRoof Area: ${sanitizeSingleLine(roofArea, 40)}\nMessage: ${notes.replace(/\0/g, '').trim().slice(0, 600)}`.slice(0, 1500))}`}
                   onClick={() => trackConversion('handoff_click', { channel: 'email', segment, source: 'assessment_drawer' })}
-                  className="arch-btn arch-btn-glass"
+                  className="arch-btn arch-btn-outline-navy"
                 >
                   <Mail size={13} /> Send via Email
                 </a>
@@ -310,11 +311,12 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
                         padding: '0.42rem 0.78rem',
                         borderRadius: 'var(--radius-button)',
                         border: '1px solid',
-                        borderColor: projectType === type ? 'var(--color-accent)' : 'var(--color-border-dark)',
-                        backgroundColor: projectType === type ? 'var(--color-accent)' : 'transparent',
-                        color: projectType === type ? '#000000' : 'var(--color-primary-text)',
+                        borderColor: projectType === type ? 'var(--color-brand-navy)' : 'var(--color-border)',
+                        backgroundColor: projectType === type ? 'var(--color-brand-navy)' : 'var(--color-secondary-background)',
+                        color: projectType === type ? '#ffffff' : 'var(--color-brand-navy)',
                         fontFamily: 'var(--font-mono)',
                         fontSize: '0.68rem',
+                        fontWeight: projectType === type ? 500 : 400,
                       }}
                     >
                       {type}
@@ -386,7 +388,7 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
               </label>
 
               {formError && (
-                <div role="alert" style={{ fontSize: '0.78rem', color: 'var(--color-accent-bright)', fontFamily: 'var(--font-mono)' }}>
+                <div role="alert" style={{ fontSize: '0.78rem', color: 'var(--color-accent-muted)', fontFamily: 'var(--font-mono)', fontWeight: 500 }}>
                   {formError}
                 </div>
               )}
@@ -400,7 +402,7 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackConversion('handoff_click', { channel: 'whatsapp', segment, source: 'assessment_drawer_form' })}
-                  className="arch-btn arch-btn-glass"
+                  className="arch-btn arch-btn-outline-navy"
                   style={{ width: '100%', height: '42px' }}
                 >
                   <MessageCircle size={14} />
@@ -414,17 +416,18 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
           )}
         </div>
 
-        <div style={{ borderTop: '1px solid var(--color-border-dark)', paddingTop: '1.25rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.75rem', fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--color-muted-text)' }}>
+        <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: '1.25rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.75rem', fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--color-muted-text)' }}>
           <a
             href={BRAND.phoneHref}
             onClick={() => trackConversion('handoff_click', { channel: 'phone', segment, source: 'assessment_drawer_footer' })}
-            style={{ color: 'var(--color-primary-text)' }}
+            style={{ color: 'var(--color-brand-navy)', fontWeight: 500 }}
           >
             {BRAND.phoneDisplay}
           </a>
           <a
             href={BRAND.emailHref}
             onClick={() => trackConversion('handoff_click', { channel: 'email', segment, source: 'assessment_drawer_footer' })}
+            style={{ color: 'var(--color-cobalt)' }}
           >
             {BRAND.email}
           </a>
@@ -439,16 +442,17 @@ const labelStyle: React.CSSProperties = {
   flexDirection: 'column',
   gap: '0.35rem',
   fontSize: '0.78rem',
-  color: 'var(--color-secondary-text)',
+  fontWeight: 500,
+  color: 'var(--color-brand-navy)',
 };
 
 const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '0.68rem 0.85rem',
   borderRadius: 'var(--radius-button)',
-  border: '1px solid var(--color-border-dark)',
-  backgroundColor: 'rgba(0, 0, 0, 0.55)',
-  color: 'var(--color-primary-text)',
+  border: '1px solid var(--color-border)',
+  backgroundColor: 'var(--color-secondary-background)',
+  color: 'var(--color-brand-navy)',
   fontFamily: 'var(--font-display)',
   fontSize: '0.86rem',
 };

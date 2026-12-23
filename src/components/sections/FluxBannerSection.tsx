@@ -1,16 +1,13 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { SolarFluxShader } from '../three/SolarFluxShader';
 import { EyebrowLabel } from '../ui/EyebrowLabel';
 
 interface FluxBannerSectionProps {
   onNavigateProjects: () => void;
-  reducedMotion: boolean;
 }
 
 export const FluxBannerSection: React.FC<FluxBannerSectionProps> = ({
   onNavigateProjects,
-  reducedMotion,
 }) => {
   return (
     <section
@@ -18,39 +15,55 @@ export const FluxBannerSection: React.FC<FluxBannerSectionProps> = ({
       style={{
         position: 'relative',
         zIndex: 10,
-        minHeight: '85vh',
-        backgroundColor: 'var(--color-primary-background)',
+        minHeight: 'clamp(460px, 68vh, 640px)',
+        backgroundColor: 'var(--color-brand-navy-deep)',
         display: 'flex',
         alignItems: 'center',
         overflow: 'hidden',
-        paddingBlock: 'clamp(5rem, 10vw, 8.5rem)',
+        paddingBlock: 'clamp(4.5rem, 8vw, 7rem)',
       }}
     >
-      <SolarFluxShader reducedMotion={reducedMotion} />
+      {/* Static High-Resolution Solar Array Photography */}
+      <img
+        src="/video/reveal-poster.jpg"
+        alt="Engineered solar photovoltaic array on structural steel mounting frame"
+        loading="lazy"
+        decoding="async"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          objectPosition: 'left center',
+          pointerEvents: 'none',
+        }}
+      />
 
+      {/* Brand Navy Scrim for Crisp Headline & CTA Legibility */}
       <div
         aria-hidden="true"
+        className="eco-resilience-scrim"
         style={{
           position: 'absolute',
           inset: 0,
           pointerEvents: 'none',
-          background: 'linear-gradient(180deg, transparent 70%, #000000 100%)',
         }}
       />
 
       <div className="container-arch" style={{ position: 'relative', zIndex: 2, display: 'flex', justifyContent: 'flex-end' }}>
         <div style={{ maxWidth: '520px' }}>
-          <div style={{ marginBottom: '1rem' }}>
+          <div style={{ marginBottom: '1rem', color: '#ffffff' }}>
             <EyebrowLabel>Our Performance</EyebrowLabel>
           </div>
           <h2
             style={{
               fontSize: 'var(--text-h2-compact)',
-              fontWeight: 300,
-              lineHeight: 1.167,
-              letterSpacing: '-0.04em',
-              margin: '0 0 1.25rem',
-              color: 'var(--color-primary-text)',
+              fontWeight: 400,
+              lineHeight: 1.18,
+              letterSpacing: '-0.03em',
+              margin: '0 0 1.15rem',
+              color: '#ffffff',
             }}
           >
             Built for 25-year thermal resilience and maximum kWh yield.
@@ -59,20 +72,31 @@ export const FluxBannerSection: React.FC<FluxBannerSectionProps> = ({
             style={{
               fontSize: 'var(--text-body)',
               fontWeight: 300,
-              color: 'rgba(238, 238, 238, 0.56)',
-              lineHeight: 1.375,
-              letterSpacing: '-0.02em',
+              color: 'rgba(248, 250, 252, 0.86)',
+              lineHeight: 1.5,
+              letterSpacing: '-0.01em',
               margin: '0 0 1.75rem',
             }}
           >
-            From industrial rooftops in Ahilyanagar to commercial and manufacturing belts in Pune, Nashik, and Chhatrapati Sambhajinagar—every system is engineered for real-world grid stability.
+            From industrial rooftops in Ahilyanagar to commercial and manufacturing belts in Pune, Nashik, and Chhatrapati Sambhajinagar, every system is engineered for real-world grid stability.
           </p>
-          <button type="button" onClick={onNavigateProjects} className="arch-btn arch-btn-glass">
+          <button type="button" onClick={onNavigateProjects} className="arch-btn arch-btn-accent">
             See our projects
             <ArrowUpRight size={14} />
           </button>
         </div>
       </div>
+
+      <style>{`
+        .eco-resilience-scrim {
+          background: linear-gradient(180deg, rgba(11, 30, 61, 0.52) 0%, rgba(11, 30, 61, 0.88) 58%, rgba(11, 30, 61, 0.94) 100%);
+        }
+        @media (min-width: 768px) {
+          .eco-resilience-scrim {
+            background: linear-gradient(90deg, rgba(11, 30, 61, 0.16) 0%, rgba(11, 30, 61, 0.74) 46%, rgba(11, 30, 61, 0.95) 100%);
+          }
+        }
+      `}</style>
     </section>
   );
 };

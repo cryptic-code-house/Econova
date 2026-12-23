@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { BRAND } from '../../data/brand';
 import { EyebrowLabel } from '../ui/EyebrowLabel';
@@ -23,24 +22,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoReady, setVideoReady] = useState(false);
 
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || reducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from('.hero-reveal', {
-        y: 12,
-        duration: 0.75,
-        stagger: 0.06,
-        ease: 'power3.out',
-        clearProps: 'transform',
-      });
-    }, el);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
-  // Autoplay VIDEO A while Hero is visible; pause cleanly when scrolled past to preserve decoder headroom for VIDEO B
+  // Autoplay VIDEO A while Hero is visible; pause cleanly when scrolled past
   useEffect(() => {
     const el = sectionRef.current;
     const video = videoRef.current;
@@ -81,10 +63,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         paddingBottom: isMobile ? '1.35rem' : 'clamp(1.5rem, 3.2vh, 2.5rem)',
         overflow: 'hidden',
         isolation: 'isolate',
-        backgroundColor: '#000000',
+        backgroundColor: 'var(--color-brand-navy-deep)',
       }}
     >
-      {/* VIDEO A: Contained Background Product Overview (Responsive desktop 16:9 / mobile 4:5 crop) */}
+      {/* VIDEO A: Contained Background Product Overview */}
       <video
         key={isMobile ? 'hero-mobile' : 'hero-desktop'}
         ref={videoRef}
@@ -107,11 +89,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           zIndex: 0,
           pointerEvents: 'none',
           opacity: videoReady ? 1 : 0.92,
-          transition: 'opacity 0.6s var(--ease-expo-out)',
+          transition: 'opacity 0.5s ease',
         }}
       />
 
-      {/* Restrained contrast scrim — vertical readability on mobile, left-edge on desktop */}
+      {/* Deep Brand Navy contrast scrim */}
       <div
         aria-hidden="true"
         style={{
@@ -120,8 +102,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           zIndex: 1,
           pointerEvents: 'none',
           background: isMobile
-            ? 'linear-gradient(180deg, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.34) 44%, rgba(0,0,0,0.74) 100%)'
-            : 'linear-gradient(90deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.34) 42%, rgba(0,0,0,0.04) 76%), linear-gradient(180deg, rgba(0,0,0,0.36) 0%, transparent 26%, transparent 74%, rgba(0,0,0,0.65) 100%)',
+            ? 'linear-gradient(180deg, rgba(11, 30, 61, 0.62) 0%, rgba(11, 30, 61, 0.44) 44%, rgba(11, 30, 61, 0.84) 100%)'
+            : 'linear-gradient(90deg, rgba(11, 30, 61, 0.84) 0%, rgba(11, 30, 61, 0.46) 44%, rgba(11, 30, 61, 0.14) 78%), linear-gradient(180deg, rgba(11, 30, 61, 0.42) 0%, transparent 26%, transparent 74%, rgba(11, 30, 61, 0.72) 100%)',
         }}
       />
 
@@ -138,19 +120,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         }}
       >
         <div style={{ maxWidth: '580px' }}>
-          <div className="hero-reveal" style={{ marginBottom: '1.15rem' }}>
+          <div style={{ marginBottom: '1.15rem', color: 'var(--color-on-dark-text)' }}>
             <EyebrowLabel>{BRAND.tagline}</EyebrowLabel>
           </div>
 
           <h1
-            className="hero-reveal"
             style={{
               fontSize: 'var(--text-hero)',
               fontWeight: 300,
               lineHeight: 1.125,
               letterSpacing: '-0.04em',
               margin: '0 0 1.45rem',
-              color: 'var(--color-primary-text)',
+              color: '#ffffff',
             }}
           >
             Powering Maharashtra
@@ -158,7 +139,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             with Smarter Solar Solutions.
           </h1>
 
-          <div className="hero-reveal" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
             <button type="button" onClick={onOpenAssessment} className="arch-btn arch-btn-accent">
               Request Assessment
               <ArrowUpRight size={14} />
@@ -185,16 +166,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         }}
       >
         <p
-          className="hero-reveal"
           style={{
             fontSize: 'var(--text-body)',
             fontWeight: 300,
-            color: 'var(--color-primary-text)',
-            lineHeight: 1.375,
-            letterSpacing: '-0.02em',
+            color: 'rgba(248, 250, 252, 0.92)',
+            lineHeight: 1.4,
+            letterSpacing: '-0.015em',
             maxWidth: '370px',
             margin: 0,
-            textShadow: '0 1px 12px rgba(0, 0, 0, 0.45)',
+            textShadow: '0 1px 10px rgba(11, 30, 61, 0.5)',
           }}
         >
           {BRAND.homepageDescription}
@@ -203,7 +183,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <button
           type="button"
           onClick={onExploreFilm}
-          className="hero-reveal"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -211,30 +190,30 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             gap: '1.5rem',
             minWidth: 'min(100%, 290px)',
             padding: '1rem 1.2rem',
-            borderRadius: '16px',
+            borderRadius: '14px',
             border: 'none',
             backgroundColor: 'var(--color-accent)',
-            color: '#000000',
+            color: 'var(--color-brand-navy-deep)',
             textAlign: 'left',
-            transition: 'filter 0.25s ease, transform 0.35s var(--ease-expo-out)',
+            transition: 'background-color 0.22s ease, transform 0.22s ease',
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.filter = 'brightness(0.95)';
+            e.currentTarget.style.backgroundColor = 'var(--color-accent-bright)';
             e.currentTarget.style.transform = 'translateY(-2px)';
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.filter = 'none';
+            e.currentTarget.style.backgroundColor = 'var(--color-accent)';
             e.currentTarget.style.transform = 'translateY(0)';
           }}
         >
           <div>
             <span
               className="eyebrow-label"
-              style={{ '--dot-color': '#000000', color: '#000000', fontSize: '0.68rem', marginBottom: '0.25rem' } as React.CSSProperties}
+              style={{ '--dot-color': 'var(--color-brand-navy-deep)', color: 'var(--color-brand-navy-deep)', fontSize: '0.68rem', marginBottom: '0.25rem' } as React.CSSProperties}
             >
               Product Breakdown
             </span>
-            <div style={{ fontSize: '0.96rem', fontWeight: 400, letterSpacing: '-0.02em' }}>
+            <div style={{ fontSize: '0.96rem', fontWeight: 500, letterSpacing: '-0.02em' }}>
               Scroll Solar Architecture
             </div>
           </div>
@@ -243,7 +222,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               width: 34,
               height: 34,
               borderRadius: '8px',
-              backgroundColor: 'rgba(0, 0, 0, 0.1)',
+              backgroundColor: 'rgba(11, 30, 61, 0.12)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',

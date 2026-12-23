@@ -1,121 +1,75 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React from 'react';
 import { EyebrowLabel } from '../ui/EyebrowLabel';
 import { BRAND } from '../../data/brand';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const STATEMENT = BRAND.whoWeAre;
-
 interface ManifestoSectionProps {
-  reducedMotion: boolean;
+  reducedMotion?: boolean;
 }
 
-export const ManifestoSection: React.FC<ManifestoSectionProps> = ({ reducedMotion }) => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const words = STATEMENT.split(' ');
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || reducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.manifesto-word',
-        { color: '#542300', opacity: 0.85 },
-        {
-          color: '#000000',
-          opacity: 1,
-          stagger: 0.05,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 72%',
-            end: 'bottom 58%',
-            scrub: 0.45,
-          },
-        }
-      );
-    }, el);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
+export const ManifestoSection: React.FC<ManifestoSectionProps> = () => {
   return (
     <section
-      ref={sectionRef}
-      data-nav-surface="accent"
+      data-nav-surface="light"
       style={{
         position: 'relative',
         zIndex: 10,
-        backgroundColor: 'var(--color-accent)',
-        color: '#000000',
-        paddingBlock: 'clamp(5.5rem, 15vw, 13rem)',
+        backgroundColor: 'var(--color-secondary-background)',
+        color: 'var(--color-primary-text)',
+        borderTop: '3px solid var(--color-accent)',
+        borderBottom: '1px solid var(--color-border)',
+        paddingBlock: 'clamp(4.5rem, 8vw, 7.5rem)',
       }}
     >
       <div className="container-arch">
-        <div style={{ marginBottom: '2rem' }}>
-          <EyebrowLabel dotColor="#000000">Who We Are</EyebrowLabel>
+        <div style={{ marginBottom: '1.5rem' }}>
+          <EyebrowLabel dotColor="var(--color-accent)">Who We Are</EyebrowLabel>
         </div>
 
         <p
           style={{
             fontSize: 'var(--text-manifesto)',
             fontWeight: 300,
-            lineHeight: 1.167,
-            letterSpacing: '-0.04em',
+            lineHeight: 1.2,
+            letterSpacing: '-0.03em',
             margin: 0,
-            maxWidth: '1080px',
+            maxWidth: '1040px',
+            color: 'var(--color-brand-navy)',
           }}
         >
-          {words.map((word, idx) => (
-            <span
-              key={idx}
-              className="manifesto-word"
-              style={{
-                display: 'inline-block',
-                marginRight: '0.26em',
-                color: reducedMotion ? '#000000' : '#542300',
-                opacity: reducedMotion ? 1 : 0.85,
-              }}
-            >
-              {word}
-            </span>
-          ))}
+          {BRAND.whoWeAre}
         </p>
 
         <div
           style={{
-            marginTop: 'clamp(2.5rem, 5vw, 4rem)',
-            paddingTop: 'clamp(1.75rem, 3vw, 2.5rem)',
-            borderTop: '1px solid rgba(0, 0, 0, 0.2)',
+            marginTop: 'clamp(2.25rem, 4.5vw, 3.5rem)',
+            paddingTop: 'clamp(1.5rem, 3vw, 2.25rem)',
+            borderTop: '1px solid var(--color-border)',
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
             gap: 'clamp(1.25rem, 2.5vw, 2.25rem)',
           }}
         >
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem', opacity: 0.78 }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem', color: 'var(--color-cobalt)', fontWeight: 500 }}>
               Approach · {BRAND.approach.title}
             </div>
-            <p style={{ margin: 0, fontSize: '0.92rem', fontWeight: 400, lineHeight: 1.48, color: '#000000' }}>
+            <p style={{ margin: 0, fontSize: '0.94rem', fontWeight: 400, lineHeight: 1.5, color: 'var(--color-secondary-text)' }}>
               {BRAND.approach.description}
             </p>
           </div>
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem', opacity: 0.78 }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem', color: 'var(--color-cobalt)', fontWeight: 500 }}>
               Our Mission
             </div>
-            <p style={{ margin: 0, fontSize: '0.92rem', fontWeight: 400, lineHeight: 1.48, color: '#000000' }}>
+            <p style={{ margin: 0, fontSize: '0.94rem', fontWeight: 400, lineHeight: 1.5, color: 'var(--color-secondary-text)' }}>
               {BRAND.mission}
             </p>
           </div>
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem', opacity: 0.78 }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem', color: 'var(--color-cobalt)', fontWeight: 500 }}>
               Our Vision
             </div>
-            <p style={{ margin: 0, fontSize: '0.92rem', fontWeight: 400, lineHeight: 1.48, color: '#000000' }}>
+            <p style={{ margin: 0, fontSize: '0.94rem', fontWeight: 400, lineHeight: 1.5, color: 'var(--color-secondary-text)' }}>
               {BRAND.vision}
             </p>
           </div>

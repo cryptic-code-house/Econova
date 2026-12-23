@@ -1,69 +1,74 @@
 :root {
   /* ==========================================================================
-     ON.energy-Derived Colour System + Econova Solar Identity
+     Econova Brand Colour System (Derived Directly from Logo: Navy, White & Solar Orange)
      ========================================================================== */
-  --color-primary-background: #000000;
-  --color-secondary-background: #202020;
-  --color-surface-elevated: #323232;
-  --color-light-background: #eeeeee;
-  --color-light-surface: #e2e2e2;
+  --color-brand-navy: #0f2b5b;
+  --color-brand-navy-deep: #0b1e3d;
+  --color-cobalt: #1f3e7a;
+  --color-cobalt-bright: #2d59ad;
 
-  --color-primary-text: #eeeeee;
-  --color-secondary-text: #cdcdcd;
-  --color-muted-text: #7d7d7d;
-  --color-kpi-text: #afafaf;
-  --color-ink-dark: #000000;
-  --color-ink-dark-secondary: #202020;
-  --color-ink-dark-muted: #4b4b4b;
-
-  /* Econova Solar Brand Accents (replacing reference #fff313) */
   --color-accent: #f58220;
   --color-accent-bright: #ff942e;
   --color-accent-muted: #9e4e0b;
-  --color-cobalt: #1f3e7a;
-  --color-cobalt-bright: #3b6fd8;
+
+  /* Unified Clean Light Architectural Surfaces */
+  --color-primary-background: #ffffff;
+  --color-secondary-background: #f4f6f9;
+  --color-surface-elevated: #ffffff;
+  --color-light-background: #ffffff;
+  --color-light-surface: #e9eef5;
+
+  /* Typography Ink Tokens */
+  --color-primary-text: #0f2b5b;
+  --color-secondary-text: #334155;
+  --color-muted-text: #5a6a82;
+  --color-kpi-text: #475569;
+  --color-ink-dark: #0f2b5b;
+  --color-ink-dark-secondary: #1e3a6d;
+  --color-ink-dark-muted: #475569;
+  --color-on-dark-text: #f8fafc;
+  --color-on-dark-muted: rgba(248, 250, 252, 0.8);
 
   /* Borders & Hairlines */
-  --color-border: #4b4b4b;
-  --color-border-dark: rgba(238, 238, 238, 0.14);
-  --color-border-light: rgba(0, 0, 0, 0.22);
+  --color-border: rgba(15, 43, 91, 0.14);
+  --color-border-dark: rgba(248, 250, 252, 0.18);
+  --color-border-light: rgba(15, 43, 91, 0.14);
 
   /* Adaptive Liquid-Glass Navigation Tokens */
-  --color-navigation: rgba(238, 238, 238, 0.14);
-  --color-navigation-dark: rgba(0, 0, 0, 0.16);
+  --color-navigation: rgba(248, 250, 252, 0.16);
+  --color-navigation-dark: rgba(15, 43, 91, 0.14);
   --color-button: var(--color-accent);
   --color-interactive: var(--color-accent-bright);
 
   /* ==========================================================================
-     Typography System (Closest Legitimate Open Alternatives:
-     Inter 200/300/400 for Univers Next Pro; IBM Plex Mono 400 for ABC Monument)
+     Typography System
      ========================================================================== */
   --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Reference-calibrated fluid proportions (1rem = 16px base, clamped to 1440px vw) */
-  --text-hero: clamp(2.45rem, 4.444vw, 4.1rem);       /* ~64px @1440, 38px @390 */
-  --text-manifesto: clamp(1.85rem, 3.333vw, 3.1rem);  /* ~48px @1440 */
-  --text-h2: clamp(1.85rem, 3.333vw, 3rem);           /* ~48px @1440 */
-  --text-h2-compact: clamp(1.65rem, 2.5vw, 2.35rem);  /* ~36px @1440 */
-  --text-h3: clamp(1.18rem, 1.667vw, 1.5rem);         /* ~24px @1440 */
-  --text-h4: clamp(1rem, 1.389vw, 1.25rem);           /* ~20px @1440 */
-  --text-kpi: clamp(3.2rem, 7.2vw, 6.75rem);          /* ~108px @1440 */
-  --text-body: clamp(0.92rem, 1.111vw, 1.05rem);      /* ~16px @1440 */
-  --text-label: 0.75rem;                              /* 12px mono */
-  --text-nav: 0.75rem;                                /* 12px */
-  --text-micro: 0.6875rem;                            /* 11px */
+  /* Fluid Proportions */
+  --text-hero: clamp(2.45rem, 4.444vw, 4.1rem);
+  --text-manifesto: clamp(1.85rem, 3.1vw, 2.85rem);
+  --text-h2: clamp(1.85rem, 3.2vw, 2.9rem);
+  --text-h2-compact: clamp(1.65rem, 2.5vw, 2.35rem);
+  --text-h3: clamp(1.18rem, 1.667vw, 1.5rem);
+  --text-h4: clamp(1rem, 1.389vw, 1.25rem);
+  --text-kpi: clamp(3.2rem, 7.2vw, 6.75rem);
+  --text-body: clamp(0.94rem, 1.111vw, 1.05rem);
+  --text-label: 0.75rem;
+  --text-nav: 0.75rem;
+  --text-micro: 0.6875rem;
 
   /* Architectural Geometry & Spacing */
   --gutter: clamp(1.15rem, 2.5vw, 2.25rem);
   --container-max: 1440px;
   --radius-button: 4px;
   --radius-nav: 8px;
-  --radius-card-sm: 16px;
-  --radius-card-lg: 24px;
-  --radius-bento: clamp(24px, 3.6vw, 48px);
+  --radius-card-sm: 14px;
+  --radius-card-lg: 20px;
+  --radius-bento: clamp(18px, 2.4vw, 28px);
 
-  /* Motion & Easing Curves (extracted from ON.energy) */
+  /* Subtle UI Transition Curves */
   --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-expo-in-out: cubic-bezier(0.87, 0, 0.13, 1);
   --ease-taut: cubic-bezier(0.22, 1, 0.36, 1);

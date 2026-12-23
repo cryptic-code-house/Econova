@@ -11,34 +11,34 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) => {
   return (
     <footer
-      data-nav-surface="dark"
-      className="blueprint-dots-dark"
+      data-nav-surface="light"
       style={{
         position: 'relative',
         zIndex: 10,
-        backgroundColor: 'var(--color-primary-background)',
-        paddingTop: 'clamp(3.5rem, 6vw, 5.5rem)',
-        paddingBottom: 'clamp(2.5rem, 5vw, 4rem)',
+        backgroundColor: 'var(--color-secondary-background)',
+        borderTop: '1px solid var(--color-border)',
+        paddingTop: 'clamp(3rem, 5.5vw, 4.75rem)',
+        paddingBottom: 'clamp(2.25rem, 4vw, 3.5rem)',
       }}
     >
       <div className="container-arch">
-        {/* ON.energy-inspired Rounded Accent Card inside radial-dot grid */}
+        {/* Unified Brand Navy Card with Logo Badge & Solar Orange CTAs */}
         <div
           style={{
-            backgroundColor: 'var(--color-accent)',
-            color: '#000000',
-            borderRadius: '24px',
-            padding: 'clamp(2rem, 3.5vw, 3.75rem)',
+            backgroundColor: 'var(--color-brand-navy)',
+            color: '#ffffff',
+            borderRadius: '20px',
+            padding: 'clamp(2rem, 3.5vw, 3.5rem)',
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: 'clamp(2rem, 4vw, 4rem)',
           }}
         >
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '3rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '2.75rem' }}>
             <div>
               <span
                 className="eyebrow-label"
-                style={{ '--dot-color': '#000000', color: '#000000', marginBottom: '1rem' } as React.CSSProperties}
+                style={{ '--dot-color': 'var(--color-accent)', color: 'var(--color-accent-bright)', marginBottom: '1rem' } as React.CSSProperties}
               >
                 {BRAND.tagline}
               </span>
@@ -46,9 +46,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
                 style={{
                   fontSize: 'clamp(1.6rem, 2.5vw, 2.35rem)',
                   fontWeight: 300,
-                  lineHeight: 1.167,
-                  letterSpacing: '-0.04em',
+                  lineHeight: 1.18,
+                  letterSpacing: '-0.03em',
                   margin: '0 0 1.5rem',
+                  color: '#ffffff',
                 }}
               >
                 {BRAND.footerDescription}
@@ -60,7 +61,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
                     trackConversion('cta_click', { source: 'footer_get_in_touch' });
                     onOpenAssessment();
                   }}
-                  className="arch-btn arch-btn-dark"
+                  className="arch-btn arch-btn-accent"
                 >
                   Get in touch
                   <ArrowUpRight size={14} />
@@ -68,12 +69,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
                 <a
                   href={BRAND.phoneHref}
                   onClick={() => trackConversion('handoff_click', { channel: 'phone', source: 'footer_cta' })}
-                  className="arch-btn"
-                  style={{
-                    borderColor: 'rgba(0, 0, 0, 0.3)',
-                    backgroundColor: 'rgba(0, 0, 0, 0.08)',
-                    color: '#000000',
-                  }}
+                  className="arch-btn arch-btn-glass"
                 >
                   <Phone size={13} />
                   {BRAND.phoneDisplay}
@@ -84,10 +80,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
             <div style={{ display: 'flex', alignItems: 'center', gap: '1.15rem', flexWrap: 'wrap' }}>
               <div
                 style={{
-                  backgroundColor: '#0A0A0C',
-                  borderRadius: '14px',
-                  padding: '0.75rem 1rem',
-                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.22)',
+                  backgroundColor: '#ffffff',
+                  borderRadius: '12px',
+                  padding: '0.65rem 0.9rem',
+                  boxShadow: '0 6px 20px rgba(0, 0, 0, 0.16)',
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -106,15 +102,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
               <div>
                 <div
                   style={{
-                    fontSize: 'clamp(1.65rem, 3.2vw, 2.5rem)',
+                    fontSize: 'clamp(1.5rem, 2.8vw, 2.15rem)',
                     fontWeight: 500,
                     letterSpacing: '-0.03em',
-                    lineHeight: 1.05,
+                    lineHeight: 1.08,
+                    color: '#ffffff',
                   }}
                 >
                   Econova Power
                 </div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', letterSpacing: '0.12em', marginTop: '0.35rem', fontWeight: 500 }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', letterSpacing: '0.12em', marginTop: '0.3rem', fontWeight: 500, color: 'var(--color-accent-bright)' }}>
                   SOLUTIONS PVT. LTD.
                 </div>
               </div>
@@ -144,32 +141,32 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1.25rem', fontSize: '0.88rem' }}>
               <div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.06em', opacity: 0.72, marginBottom: '0.35rem' }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-on-dark-muted)', marginBottom: '0.35rem' }}>
                   Direct Desk
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 400 }}>
                   <a
                     href={BRAND.phoneHref}
                     onClick={() => trackConversion('handoff_click', { channel: 'phone', source: 'footer_desk' })}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', minHeight: '28px' }}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', minHeight: '28px', color: '#ffffff' }}
                   >
                     <Phone size={13} /> {BRAND.phoneDisplay}
                   </a>
                   <a
                     href={BRAND.emailHref}
                     onClick={() => trackConversion('handoff_click', { channel: 'email', source: 'footer_desk' })}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', minHeight: '28px' }}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', minHeight: '28px', color: '#ffffff' }}
                   >
                     <Mail size={13} /> {BRAND.email}
                   </a>
                 </div>
               </div>
               <div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.06em', opacity: 0.72, marginBottom: '0.35rem' }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-on-dark-muted)', marginBottom: '0.35rem' }}>
                   Primary Reach
                 </div>
-                <div style={{ display: 'inline-flex', alignItems: 'flex-start', gap: '0.4rem', fontWeight: 400 }}>
-                  <MapPin size={14} style={{ flexShrink: 0, marginTop: 3 }} />
+                <div style={{ display: 'inline-flex', alignItems: 'flex-start', gap: '0.4rem', fontWeight: 400, color: '#ffffff' }}>
+                  <MapPin size={14} style={{ flexShrink: 0, marginTop: 3, color: 'var(--color-accent-bright)' }} />
                   <span>{BRAND.regions.join(' · ')}</span>
                 </div>
               </div>
@@ -179,7 +176,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
 
         <div
           style={{
-            marginTop: '1.6rem',
+            marginTop: '1.5rem',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
@@ -204,16 +201,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
           padding: 0.9rem 0;
           background: none;
           border: none;
-          border-bottom: 1px solid rgba(0, 0, 0, 0.35);
-          color: #000000;
+          border-bottom: 1px solid rgba(248, 250, 252, 0.2);
+          color: #ffffff;
           font-size: 1rem;
           font-weight: 400;
           letter-spacing: -0.02em;
           text-align: left;
-          transition: padding-left 0.3s var(--ease-expo-out);
+          transition: padding-left 0.25s ease, color 0.2s ease;
         }
         .eco-footer-link:hover {
           padding-left: 8px;
+          color: var(--color-accent-bright);
         }
       `}</style>
     </footer>

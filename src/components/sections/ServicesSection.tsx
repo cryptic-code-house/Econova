@@ -1,84 +1,51 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { SOLAR_SERVICES, type SolarService } from '../../data/services';
 import { EyebrowLabel } from '../ui/EyebrowLabel';
-import { CursorDotGrid } from '../ui/CursorDotGrid';
 import type { CustomerSegment } from '../../utils/solarCalculations';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface ServicesSectionProps {
   onEstimateSegment: (segment: CustomerSegment) => void;
-  reducedMotion: boolean;
+  reducedMotion?: boolean;
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({
   onEstimateSegment,
-  reducedMotion,
 }) => {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || reducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from('.service-card', {
-        y: 24,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.07,
-        ease: 'power3.out',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 74%',
-          once: true,
-        },
-      });
-    }, el);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
   return (
     <section
       id="services"
-      ref={sectionRef}
-      data-nav-surface="dark"
+      data-nav-surface="light"
       style={{
         position: 'relative',
         zIndex: 10,
         backgroundColor: 'var(--color-secondary-background)',
         color: 'var(--color-primary-text)',
-        paddingBlock: 'clamp(5.5rem, 8.333vw, 9rem)',
-        overflow: 'hidden',
+        borderTop: '1px solid var(--color-border)',
+        paddingBlock: 'clamp(4.5rem, 7.5vw, 7rem)',
       }}
     >
-      <CursorDotGrid variant="dark" reducedMotion={reducedMotion} />
-      <div className="container-arch" style={{ position: 'relative', zIndex: 1 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1.5rem', marginBottom: 'clamp(2.5rem, 4.5vw, 4rem)' }}>
+      <div className="container-arch">
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1.5rem', marginBottom: 'clamp(2.25rem, 4vw, 3.5rem)' }}>
           <div>
-            <div style={{ marginBottom: '0.9rem' }}>
+            <div style={{ marginBottom: '0.85rem' }}>
               <EyebrowLabel>Our Expertise</EyebrowLabel>
             </div>
-            <h2 style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, lineHeight: 1.167, letterSpacing: '-0.04em', margin: 0, maxWidth: '640px' }}>
+            <h2 style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, lineHeight: 1.167, letterSpacing: '-0.04em', margin: 0, maxWidth: '640px', color: 'var(--color-brand-navy)' }}>
               Engineered solar architectures across every load profile.
             </h2>
           </div>
-          <p style={{ margin: 0, maxWidth: '370px', color: 'var(--color-secondary-text)', fontSize: 'var(--text-body)', fontWeight: 300, lineHeight: 1.375, letterSpacing: '-0.02em' }}>
+          <p style={{ margin: 0, maxWidth: '370px', color: 'var(--color-secondary-text)', fontSize: 'var(--text-body)', fontWeight: 400, lineHeight: 1.45 }}>
             From multi-hundred kW industrial sheds to subsidy-backed residential rooftops under PM Surya Ghar: Muft Bijli Yojana.
           </p>
         </div>
 
         <div className="eco-services-grid">
           {SOLAR_SERVICES.map((svc: SolarService) => (
-            <article key={svc.id} className="service-card eco-service-card">
+            <article key={svc.id} className="eco-service-card">
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.1rem' }}>
-                  <span className="eco-svc-code" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                  <span className="eco-svc-code" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', fontWeight: 500 }}>
                     {svc.code} · {svc.tagline}
                   </span>
                   {svc.badge && (
@@ -88,14 +55,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   )}
                 </div>
 
-                <h3 style={{ fontSize: 'var(--text-h3)', fontWeight: 300, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.7rem' }}>
+                <h3 className="eco-svc-title" style={{ fontSize: 'var(--text-h3)', fontWeight: 500, letterSpacing: '-0.025em', lineHeight: 1.22, margin: '0 0 0.65rem' }}>
                   {svc.title}
                 </h3>
-                <p className="eco-svc-copy" style={{ margin: '0 0 1.1rem', fontSize: 'var(--text-body)', fontWeight: 300, lineHeight: 1.4, letterSpacing: '-0.02em' }}>
+                <p className="eco-svc-copy" style={{ margin: '0 0 1.05rem', fontSize: 'var(--text-body)', fontWeight: 400, lineHeight: 1.45 }}>
                   {svc.description}
                 </p>
 
-                <ul style={{ margin: 0, padding: '0 0 0 1rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.84rem' }}>
+                <ul style={{ margin: 0, padding: '0 0 0 1rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.86rem' }}>
                   {svc.highlights.map((h) => (
                     <li key={h} className="eco-svc-list">
                       {h}
@@ -122,12 +89,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         </div>
       </div>
 
-      {/* 3x2 Responsive Grid + High-Contrast #0A0A0A Hover (Option A) */}
       <style>{`
         .eco-services-grid {
           display: grid;
           grid-template-columns: 1fr;
-          gap: clamp(0.85rem, 1.5vw, 1.25rem);
+          gap: clamp(0.9rem, 1.5vw, 1.25rem);
         }
         @media (min-width: 640px) {
           .eco-services-grid {
@@ -142,73 +108,83 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         .eco-service-card {
           height: 100%;
           background-color: var(--color-surface-elevated);
-          color: var(--color-primary-text);
+          color: var(--color-brand-navy);
+          border: 1px solid var(--color-border);
           border-radius: var(--radius-card-sm);
-          padding: clamp(1.5rem, 2.4vw, 2rem);
+          padding: clamp(1.45rem, 2.2vw, 1.9rem);
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          gap: 1.4rem;
-          transition: background-color 0.28s var(--ease-expo-out), color 0.28s var(--ease-expo-out);
+          gap: 1.35rem;
+          transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
         }
-        .eco-svc-code { color: var(--color-accent); transition: color 0.25s ease; }
-        .eco-svc-copy { color: var(--color-secondary-text); transition: color 0.25s ease; }
-        .eco-svc-list { color: var(--color-secondary-text); transition: color 0.25s ease; }
-        .eco-svc-app { color: var(--color-muted-text); transition: color 0.25s ease; }
+        .eco-svc-code { color: var(--color-cobalt); transition: color 0.2s ease; }
+        .eco-svc-title { color: var(--color-brand-navy); transition: color 0.2s ease; }
+        .eco-svc-copy { color: var(--color-secondary-text); transition: color 0.2s ease; }
+        .eco-svc-list { color: var(--color-secondary-text); transition: color 0.2s ease; }
+        .eco-svc-app { color: var(--color-muted-text); transition: color 0.2s ease; }
         .eco-svc-badge {
           padding: 0.22rem 0.6rem;
           border-radius: 4px;
-          background-color: rgba(245, 130, 32, 0.16);
-          color: var(--color-accent-bright);
+          background-color: rgba(245, 130, 32, 0.14);
+          color: var(--color-accent-muted);
           font-family: var(--font-mono);
           font-size: 0.64rem;
-          transition: background-color 0.25s ease, color 0.25s ease;
+          font-weight: 500;
+          transition: background-color 0.2s ease, color 0.2s ease;
         }
         .eco-svc-footer {
           padding-top: 1rem;
-          border-top: 1px solid rgba(238, 238, 238, 0.12);
+          border-top: 1px solid var(--color-border);
           display: flex;
           justify-content: space-between;
           align-items: center;
-          transition: border-color 0.25s ease;
+          transition: border-color 0.2s ease;
         }
         .eco-svc-arrow {
           display: inline-flex;
           align-items: center;
           gap: 0.35rem;
-          background: none;
-          border: none;
-          color: var(--color-accent);
+          background: rgba(245, 130, 32, 0.12);
+          border: 1px solid rgba(245, 130, 32, 0.35);
+          color: var(--color-brand-navy);
           font-family: var(--font-mono);
           font-size: 0.72rem;
-          padding: 0.5rem 0.75rem;
+          font-weight: 500;
+          padding: 0.45rem 0.75rem;
           min-height: 36px;
           border-radius: 4px;
-          transition: background-color 0.25s ease, color 0.25s ease;
+          transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
         .eco-service-card:hover {
-          background-color: var(--color-accent);
-          color: #0A0A0A;
+          background-color: var(--color-brand-navy);
+          border-color: var(--color-brand-navy);
+          color: #ffffff;
         }
-        .eco-service-card:hover .eco-svc-code,
+        .eco-service-card:hover .eco-svc-title {
+          color: #ffffff;
+        }
+        .eco-service-card:hover .eco-svc-code {
+          color: var(--color-accent-bright);
+        }
         .eco-service-card:hover .eco-svc-copy,
-        .eco-service-card:hover .eco-svc-list,
-        .eco-service-card:hover .eco-svc-app {
-          color: #0A0A0A;
+        .eco-service-card:hover .eco-svc-list {
+          color: rgba(248, 250, 252, 0.88);
         }
-        .eco-service-card:hover .eco-svc-copy {
-          font-weight: 400;
+        .eco-service-card:hover .eco-svc-app {
+          color: rgba(248, 250, 252, 0.7);
         }
         .eco-service-card:hover .eco-svc-badge {
-          background-color: #0A0A0A;
-          color: var(--color-accent);
+          background-color: var(--color-accent);
+          color: var(--color-brand-navy-deep);
         }
         .eco-service-card:hover .eco-svc-footer {
-          border-top-color: rgba(10, 10, 10, 0.24);
+          border-top-color: rgba(248, 250, 252, 0.18);
         }
         .eco-service-card:hover .eco-svc-arrow {
-          background-color: #0A0A0A;
-          color: var(--color-accent);
+          background-color: var(--color-accent);
+          border-color: var(--color-accent);
+          color: var(--color-brand-navy-deep);
         }
       `}</style>
     </section>

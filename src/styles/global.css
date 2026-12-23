@@ -8,34 +8,18 @@ html {
   font-size: 16px;
   background-color: var(--color-primary-background);
   color: var(--color-primary-text);
+  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
 body {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 300;
-  line-height: 1.375;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
   overflow-x: clip;
   background-color: var(--color-primary-background);
   color: var(--color-primary-text);
@@ -43,7 +27,7 @@ body {
 
 ::selection {
   background-color: var(--color-accent);
-  color: var(--color-ink-dark);
+  color: #ffffff;
 }
 
 a {
@@ -63,33 +47,25 @@ button {
   padding-inline: var(--gutter);
 }
 
-/* ON.energy Footer Grid Pattern (--pattern-size ~ 96px) */
-.blueprint-dots-dark {
+/* Subtle Architectural Section Grid (Light Theme) */
+.blueprint-hairline-light {
   background-image:
-    radial-gradient(circle at 0 0, rgba(238, 238, 238, 0.22) 1px, transparent 1.5px),
-    linear-gradient(to right, #1c1c1c 1px, transparent 1px),
-    linear-gradient(to bottom, #1c1c1c 1px, transparent 1px);
-  background-size: clamp(56px, 6.666vw, 96px) clamp(56px, 6.666vw, 96px);
-}
-
-.blueprint-hairline-dark {
-  background-image:
-    linear-gradient(to right, rgba(238, 238, 238, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(238, 238, 238, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 43, 91, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 43, 91, 0.04) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
-/* Reference-accurate .label eyebrow (12px mono uppercase, 6px dot) */
+/* Eyebrow Label */
 .eyebrow-label {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  line-height: 1.67;
+  line-height: 1.5;
 }
 
 .eyebrow-label::before {
@@ -101,81 +77,77 @@ button {
   flex-shrink: 0;
 }
 
-/* ON.energy-inspired .base-button (4px sharp architectural radius + fill sweep) */
+/* Clean Architectural Button */
 .arch-btn {
   position: relative;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
-  height: 40px;
-  padding: 0 24px;
+  gap: 0.6rem;
+  height: 42px;
+  padding: 0 22px;
   border-radius: var(--radius-button);
   border: 1px solid transparent;
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   line-height: 1;
   transition:
-    color 0.4s var(--ease-expo-in-out),
-    border-color 0.4s var(--ease-expo-in-out),
-    box-shadow 0.5s var(--ease-expo-out);
-  z-index: 1;
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s ease;
 }
 
-.arch-btn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  transform: translateX(-102%);
-  transition: transform 0.42s var(--ease-expo-in-out);
-  z-index: -1;
-}
-
-.arch-btn:hover::before {
-  transform: translateX(0);
+.arch-btn:hover {
+  transform: translateY(-1px);
 }
 
 .arch-btn-accent {
   background-color: var(--color-accent);
-  color: var(--color-ink-dark);
-}
-
-.arch-btn-accent::before {
-  background-color: var(--color-primary-text);
+  color: #0b1e3d;
 }
 
 .arch-btn-accent:hover {
-  color: var(--color-ink-dark);
-  box-shadow: 0 0 22px rgba(245, 130, 32, 0.28);
+  background-color: var(--color-accent-bright);
+  color: #0b1e3d;
 }
 
 .arch-btn-glass {
-  background-color: rgba(238, 238, 238, 0.1);
-  color: var(--color-primary-text);
-  border-color: rgba(238, 238, 238, 0.18);
-  backdrop-filter: blur(14px);
-}
-
-.arch-btn-glass::before {
-  background-color: var(--color-accent);
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(10px);
 }
 
 .arch-btn-glass:hover {
-  color: var(--color-ink-dark);
+  background-color: var(--color-accent);
+  color: #0b1e3d;
   border-color: var(--color-accent);
 }
 
-.arch-btn-dark {
-  background-color: var(--color-ink-dark);
-  color: var(--color-primary-text);
+.arch-btn-outline-navy {
+  background-color: transparent;
+  color: var(--color-brand-navy);
+  border-color: rgba(15, 43, 91, 0.26);
 }
 
-.arch-btn-dark::before {
-  background-color: var(--color-secondary-background);
+.arch-btn-outline-navy:hover {
+  background-color: var(--color-brand-navy);
+  color: #ffffff;
+  border-color: var(--color-brand-navy);
+}
+
+.arch-btn-dark {
+  background-color: var(--color-brand-navy);
+  color: #ffffff;
+}
+
+.arch-btn-dark:hover {
+  background-color: var(--color-cobalt);
+  color: #ffffff;
 }
 
 .arch-btn:focus-visible,
@@ -184,7 +156,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 1px dashed var(--color-accent);
+  outline: 2px dashed var(--color-accent);
   outline-offset: 3px;
 }
 
@@ -193,30 +165,26 @@ input[type='range'].solar-range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 3px;
+  height: 4px;
   border-radius: 999px;
-  background: rgba(238, 238, 238, 0.2);
+  background: rgba(15, 43, 91, 0.16);
   outline: none;
-}
-
-input[type='range'].solar-range.solar-range-light {
-  background: rgba(0, 0, 0, 0.16);
 }
 
 input[type='range'].solar-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: var(--color-accent);
-  border: 2px solid var(--color-primary-background);
+  border: 2px solid var(--color-brand-navy);
   cursor: pointer;
   transition: transform 0.2s var(--ease-taut);
 }
 
 input[type='range'].solar-range::-webkit-slider-thumb:hover {
-  transform: scale(1.18);
+  transform: scale(1.15);
 }
 
 @media (prefers-reduced-motion: reduce) {
