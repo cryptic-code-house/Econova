@@ -169,12 +169,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           style={{
             fontSize: 'var(--text-body)',
             fontWeight: 300,
-            color: 'rgba(247, 247, 244, 0.92)',
+            color: 'rgba(255, 255, 255, 0.92)',
             lineHeight: 1.4,
             letterSpacing: '-0.015em',
             maxWidth: '370px',
             margin: 0,
-            textShadow: '0 1px 10px rgba(24, 35, 45, 0.5)',
+            textShadow: '0 1px 10px rgba(11, 31, 51, 0.5)',
           }}
         >
           {BRAND.homepageDescription}
@@ -222,7 +222,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               width: 34,
               height: 34,
               borderRadius: '8px',
-              backgroundColor: 'rgba(24, 35, 45, 0.14)',
+              backgroundColor: 'rgba(11, 31, 51, 0.14)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',

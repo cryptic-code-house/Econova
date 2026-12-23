@@ -208,8 +208,8 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
               style={{
                 padding: '0.9rem 1.05rem',
                 borderRadius: 'var(--radius-button)',
-                backgroundColor: 'var(--color-soft-stone)',
-                border: '1px solid rgba(177, 138, 86, 0.45)',
+                backgroundColor: 'rgba(242, 140, 40, 0.09)',
+                border: '1px solid rgba(242, 140, 40, 0.36)',
                 marginBottom: '1.4rem',
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.72rem',

@@ -133,21 +133,21 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
 
   const navBarShadow =
     surface === 'dark'
-      ? 'inset 0 1px 0 0 rgba(247, 247, 244, 0.14), 0 6px 20px rgba(24, 35, 45, 0.28)'
-      : 'inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 0 0 1px var(--color-border), 0 6px 18px rgba(32, 45, 58, 0.07)';
+      ? 'inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 6px 20px rgba(11, 31, 51, 0.3)'
+      : 'inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 0 0 1px var(--color-border), 0 6px 18px rgba(16, 42, 67, 0.08)';
 
   const lensBackground =
     hoveredIdx !== null
       ? surface === 'dark'
-        ? 'rgba(247, 247, 244, 0.14)'
-        : 'rgba(32, 45, 58, 0.08)'
+        ? 'rgba(255, 255, 255, 0.15)'
+        : 'rgba(16, 42, 67, 0.08)'
       : surface === 'dark'
-        ? 'rgba(247, 247, 244, 0.09)'
-        : 'rgba(32, 45, 58, 0.05)';
+        ? 'rgba(255, 255, 255, 0.1)'
+        : 'rgba(16, 42, 67, 0.05)';
 
   const lensShadow =
     surface === 'dark'
-      ? 'inset 0 1px 0 0 rgba(247, 247, 244, 0.18)'
+      ? 'inset 0 1px 0 0 rgba(255, 255, 255, 0.2)'
       : 'inset 0 1px 0 0 rgba(255, 255, 255, 0.6)';
 
   const brandBg = isInverted ? 'var(--color-navy)' : 'var(--color-amber)';
@@ -196,7 +196,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
               WebkitBackdropFilter: 'blur(14px) saturate(150%)',
               color: 'var(--color-navy)',
               fontFamily: 'var(--font-display)',
-              boxShadow: '0 4px 12px rgba(24, 35, 45, 0.1)',
+              boxShadow: '0 4px 12px rgba(11, 31, 51, 0.12)',
               transition:
                 'background-color 0.35s var(--ease-expo-out), color 0.35s var(--ease-expo-out), filter 0.25s ease',
             }}
@@ -222,7 +222,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
               <span style={{ fontSize: '0.74rem', fontWeight: 600, letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>
                 ECONOVA
               </span>
-              <span style={{ fontSize: '0.5rem', fontWeight: 500, letterSpacing: '0.07em', color: 'var(--color-slate-grey)', whiteSpace: 'nowrap' }}>
+              <span style={{ fontSize: '0.5rem', fontWeight: 500, letterSpacing: '0.07em', color: 'var(--color-amber-ink)', whiteSpace: 'nowrap' }}>
                 POWER SOLUTIONS
               </span>
             </span>
@@ -414,7 +414,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
             position: 'fixed',
             inset: 0,
             zIndex: 45,
-            backgroundColor: 'rgba(24, 35, 45, 0.97)',
+            backgroundColor: 'rgba(11, 31, 51, 0.97)',
             backdropFilter: 'blur(18px)',
             WebkitBackdropFilter: 'blur(18px)',
             display: 'flex',
@@ -440,7 +440,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
                   padding: '1rem 1.15rem',
                   borderRadius: '10px',
                   border: 'none',
-                  background: 'rgba(247, 247, 244, 0.08)',
+                  background: 'rgba(255, 255, 255, 0.08)',
                   boxShadow: 'inset 0 0 0 1px var(--color-border-dark)',
                   color: 'var(--color-on-dark-text)',
                   fontSize: '1.15rem',

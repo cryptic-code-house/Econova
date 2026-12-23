@@ -442,7 +442,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                 inset: 0,
                 pointerEvents: 'none',
                 background:
-                  'linear-gradient(180deg, rgba(247, 247, 244, 0.52) 0%, transparent 24%, transparent 82%, rgba(24, 35, 45, 0.22) 100%)',
+                  'linear-gradient(180deg, rgba(244, 246, 248, 0.52) 0%, transparent 24%, transparent 82%, rgba(11, 31, 51, 0.22) 100%)',
               }}
             />
           )}
@@ -469,10 +469,10 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                 maxWidth: '410px',
                 padding: '0.95rem 1.2rem',
                 borderRadius: '10px',
-                background: 'rgba(24, 35, 45, 0.9)',
+                background: 'rgba(16, 42, 67, 0.9)',
                 backdropFilter: 'blur(10px)',
                 WebkitBackdropFilter: 'blur(10px)',
-                boxShadow: 'inset 0 1px 0 rgba(247, 247, 244, 0.14), 0 8px 24px rgba(24, 35, 45, 0.22)',
+                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px rgba(11, 31, 51, 0.24)',
                 color: 'var(--color-on-dark-text)',
               }}
             >
@@ -498,7 +498,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                   fontWeight: 300,
                   lineHeight: 1.4,
                   letterSpacing: '-0.015em',
-                  color: 'rgba(247, 247, 244, 0.86)',
+                  color: 'rgba(255, 255, 255, 0.88)',
                 }}
               >
                 {currentStage.caption}
@@ -514,10 +514,10 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                 maxWidth: '380px',
                 padding: '0.65rem 0.95rem',
                 borderRadius: '8px',
-                backgroundColor: 'rgba(24, 35, 45, 0.88)',
+                backgroundColor: 'rgba(16, 42, 67, 0.88)',
                 backdropFilter: 'blur(8px)',
                 WebkitBackdropFilter: 'blur(8px)',
-                boxShadow: 'inset 0 1px 0 rgba(247, 247, 244, 0.12)',
+                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.14)',
               }}
             >
               <div
