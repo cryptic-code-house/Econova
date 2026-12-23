@@ -116,10 +116,9 @@ button {
 }
 
 .arch-btn-glass {
-  background-color: rgba(248, 249, 250, 0.12);
+  background-color: rgba(247, 247, 244, 0.1);
   color: var(--color-on-dark-text);
-  border-color: rgba(248, 249, 250, 0.34);
-  backdrop-filter: blur(10px);
+  border-color: rgba(247, 247, 244, 0.3);
 }
 
 .arch-btn-glass:hover {

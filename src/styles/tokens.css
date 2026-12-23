@@ -1,15 +1,16 @@
 :root {
   /* ==========================================================================
-     Econova Solar EPC Corporate Colour System
+     Econova Restrained Solar EPC Corporate Colour System
      ========================================================================== */
-  --color-navy: #14283F;
-  --color-navy-deep: #0E1D2E;
-  --color-charcoal: #202B38;
-  --color-amber: #F5A623;
-  --color-amber-hover: #E09416;
-  --color-amber-ink: #9A6106;
-  --color-warm-white: #F8F9FA;
-  --color-slate-grey: #64748B;
+  --color-navy: #202D3A;
+  --color-navy-deep: #18232D;
+  --color-charcoal: #252B30;
+  --color-amber: #B18A56;
+  --color-amber-hover: #9C7746;
+  --color-amber-ink: #7D5D33;
+  --color-warm-white: #F7F7F4;
+  --color-soft-stone: #ECEDE9;
+  --color-slate-grey: #737B80;
 
   /* Semantic Brand Aliases */
   --color-brand-navy: var(--color-navy);
@@ -19,40 +20,40 @@
   --color-accent-bright: var(--color-amber);
   --color-accent-muted: var(--color-amber-ink);
 
-  /* Unified Warm White Surfaces */
+  /* Unified Warm Ivory & White Surfaces */
   --color-primary-background: var(--color-warm-white);
   --color-secondary-background: var(--color-warm-white);
   --color-surface-elevated: #FFFFFF;
-  --color-surface-subtle: #EEF1F4;
+  --color-surface-subtle: var(--color-soft-stone);
   --color-light-background: var(--color-warm-white);
-  --color-light-surface: #EEF1F4;
+  --color-light-surface: var(--color-soft-stone);
 
   /* Typography Ink Tokens */
-  --color-primary-text: var(--color-navy);
+  --color-primary-text: var(--color-charcoal);
   --color-secondary-text: var(--color-charcoal);
   --color-muted-text: var(--color-slate-grey);
   --color-kpi-text: var(--color-slate-grey);
-  --color-ink-dark: var(--color-navy);
-  --color-ink-dark-secondary: var(--color-charcoal);
+  --color-ink-dark: var(--color-charcoal);
+  --color-ink-dark-secondary: var(--color-navy);
   --color-ink-dark-muted: var(--color-slate-grey);
   --color-on-dark-text: var(--color-warm-white);
-  --color-on-dark-muted: rgba(248, 249, 250, 0.78);
-  --color-on-amber-text: var(--color-navy);
+  --color-on-dark-muted: rgba(247, 247, 244, 0.76);
+  --color-on-amber-text: var(--color-navy-deep);
 
   /* Borders & Hairlines */
-  --color-border: rgba(20, 40, 63, 0.12);
-  --color-border-strong: rgba(20, 40, 63, 0.24);
-  --color-border-dark: rgba(248, 249, 250, 0.16);
-  --color-border-light: rgba(20, 40, 63, 0.12);
+  --color-border: rgba(32, 45, 58, 0.12);
+  --color-border-strong: rgba(32, 45, 58, 0.24);
+  --color-border-dark: rgba(247, 247, 244, 0.16);
+  --color-border-light: rgba(32, 45, 58, 0.12);
 
   /* Scrims & Overlays */
-  --color-scrim-mobile: linear-gradient(180deg, rgba(20, 40, 63, 0.68) 0%, rgba(20, 40, 63, 0.5) 44%, rgba(20, 40, 63, 0.88) 100%);
-  --color-scrim-desktop: linear-gradient(90deg, rgba(20, 40, 63, 0.88) 0%, rgba(20, 40, 63, 0.52) 45%, rgba(20, 40, 63, 0.16) 78%), linear-gradient(180deg, rgba(20, 40, 63, 0.45) 0%, transparent 26%, transparent 74%, rgba(20, 40, 63, 0.74) 100%);
-  --color-backdrop: rgba(20, 40, 63, 0.62);
+  --color-scrim-mobile: linear-gradient(180deg, rgba(24, 35, 45, 0.66) 0%, rgba(24, 35, 45, 0.5) 44%, rgba(24, 35, 45, 0.88) 100%);
+  --color-scrim-desktop: linear-gradient(90deg, rgba(24, 35, 45, 0.86) 0%, rgba(24, 35, 45, 0.5) 45%, rgba(24, 35, 45, 0.14) 78%), linear-gradient(180deg, rgba(24, 35, 45, 0.42) 0%, transparent 26%, transparent 74%, rgba(24, 35, 45, 0.72) 100%);
+  --color-backdrop: rgba(24, 35, 45, 0.64);
 
   /* Navigation Surface Tokens */
-  --color-nav-dark-bg: rgba(20, 40, 63, 0.82);
-  --color-nav-light-bg: rgba(248, 249, 250, 0.92);
+  --color-nav-dark-bg: rgba(24, 35, 45, 0.88);
+  --color-nav-light-bg: rgba(247, 247, 244, 0.94);
   --color-nav-brand-pill: rgba(255, 255, 255, 0.96);
   --color-button: var(--color-accent);
   --color-interactive: var(--color-amber-hover);

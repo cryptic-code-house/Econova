@@ -133,21 +133,21 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
 
   const navBarShadow =
     surface === 'dark'
-      ? 'inset 0 1px 0 0 rgba(248, 249, 250, 0.16), 0 6px 24px rgba(14, 29, 46, 0.28)'
-      : 'inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 0 0 1px var(--color-border), 0 6px 20px rgba(20, 40, 63, 0.08)';
+      ? 'inset 0 1px 0 0 rgba(247, 247, 244, 0.14), 0 6px 20px rgba(24, 35, 45, 0.28)'
+      : 'inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 0 0 1px var(--color-border), 0 6px 18px rgba(32, 45, 58, 0.07)';
 
   const lensBackground =
     hoveredIdx !== null
       ? surface === 'dark'
-        ? 'rgba(248, 249, 250, 0.16)'
-        : 'rgba(20, 40, 63, 0.08)'
+        ? 'rgba(247, 247, 244, 0.14)'
+        : 'rgba(32, 45, 58, 0.08)'
       : surface === 'dark'
-        ? 'rgba(248, 249, 250, 0.1)'
-        : 'rgba(20, 40, 63, 0.05)';
+        ? 'rgba(247, 247, 244, 0.09)'
+        : 'rgba(32, 45, 58, 0.05)';
 
   const lensShadow =
     surface === 'dark'
-      ? 'inset 0 1px 0 0 rgba(248, 249, 250, 0.2)'
+      ? 'inset 0 1px 0 0 rgba(247, 247, 244, 0.18)'
       : 'inset 0 1px 0 0 rgba(255, 255, 255, 0.6)';
 
   const brandBg = isInverted ? 'var(--color-navy)' : 'var(--color-amber)';
@@ -196,7 +196,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
               WebkitBackdropFilter: 'blur(14px) saturate(150%)',
               color: 'var(--color-navy)',
               fontFamily: 'var(--font-display)',
-              boxShadow: '0 4px 14px rgba(20, 40, 63, 0.12)',
+              boxShadow: '0 4px 12px rgba(24, 35, 45, 0.1)',
               transition:
                 'background-color 0.35s var(--ease-expo-out), color 0.35s var(--ease-expo-out), filter 0.25s ease',
             }}
@@ -255,20 +255,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
               transition: 'background 0.35s var(--ease-expo-out), box-shadow 0.35s var(--ease-expo-out)',
             }}
           >
-            {/* Subtle cursor-tracked glass sheen */}
-            <span
-              aria-hidden="true"
-              style={{
-                position: 'absolute',
-                inset: 0,
-                pointerEvents: 'none',
-                background:
-                  'radial-gradient(110px circle at var(--mx) var(--my), rgba(255,255,255,0.12), transparent 70%)',
-                opacity: 0.65,
-              }}
-            />
-
-            {/* Tightly Tailored Shared Sliding Liquid-Glass Lens */}
+            {/* Tightly Tailored Shared Sliding Lens */}
             <span
               aria-hidden="true"
               style={{
@@ -427,7 +414,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
             position: 'fixed',
             inset: 0,
             zIndex: 45,
-            backgroundColor: 'rgba(20, 40, 63, 0.97)',
+            backgroundColor: 'rgba(24, 35, 45, 0.97)',
             backdropFilter: 'blur(18px)',
             WebkitBackdropFilter: 'blur(18px)',
             display: 'flex',
@@ -453,7 +440,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
                   padding: '1rem 1.15rem',
                   borderRadius: '10px',
                   border: 'none',
-                  background: 'rgba(248, 249, 250, 0.08)',
+                  background: 'rgba(247, 247, 244, 0.08)',
                   boxShadow: 'inset 0 0 0 1px var(--color-border-dark)',
                   color: 'var(--color-on-dark-text)',
                   fontSize: '1.15rem',

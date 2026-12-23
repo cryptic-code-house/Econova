@@ -16,7 +16,7 @@ export const FluxBannerSection: React.FC<FluxBannerSectionProps> = ({
         position: 'relative',
         zIndex: 10,
         minHeight: 'clamp(460px, 68vh, 640px)',
-        backgroundColor: 'var(--color-navy)',
+        backgroundColor: 'var(--color-navy-deep)',
         display: 'flex',
         alignItems: 'center',
         overflow: 'hidden',
@@ -72,7 +72,7 @@ export const FluxBannerSection: React.FC<FluxBannerSectionProps> = ({
             style={{
               fontSize: 'var(--text-body)',
               fontWeight: 300,
-              color: 'rgba(248, 249, 250, 0.86)',
+              color: 'rgba(247, 247, 244, 0.86)',
               lineHeight: 1.5,
               letterSpacing: '-0.01em',
               margin: '0 0 1.75rem',
@@ -89,11 +89,11 @@ export const FluxBannerSection: React.FC<FluxBannerSectionProps> = ({
 
       <style>{`
         .eco-resilience-scrim {
-          background: linear-gradient(180deg, rgba(20, 40, 63, 0.54) 0%, rgba(20, 40, 63, 0.88) 58%, rgba(20, 40, 63, 0.95) 100%);
+          background: linear-gradient(180deg, rgba(24, 35, 45, 0.56) 0%, rgba(24, 35, 45, 0.88) 58%, rgba(24, 35, 45, 0.95) 100%);
         }
         @media (min-width: 768px) {
           .eco-resilience-scrim {
-            background: linear-gradient(90deg, rgba(20, 40, 63, 0.18) 0%, rgba(20, 40, 63, 0.76) 46%, rgba(20, 40, 63, 0.95) 100%);
+            background: linear-gradient(90deg, rgba(24, 35, 45, 0.2) 0%, rgba(24, 35, 45, 0.78) 46%, rgba(24, 35, 45, 0.95) 100%);
           }
         }
       `}</style>
