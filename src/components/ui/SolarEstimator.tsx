@@ -164,11 +164,11 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-on-dark-muted)' }}>
               Recommended Plant Size
             </span>
-            <div style={{ fontSize: 'clamp(2.4rem, 4vw, 3.2rem)', fontWeight: 300, letterSpacing: '-0.04em', color: 'var(--color-accent-bright)', lineHeight: 1.05 }}>
+            <div style={{ fontSize: 'clamp(2.4rem, 4vw, 3.2rem)', fontWeight: 300, letterSpacing: '-0.04em', color: 'var(--color-on-dark-text)', lineHeight: 1.05 }}>
               {result.recommendedKw} kW
             </div>
             {result.isRoofLimited && (
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-accent-bright)', marginTop: '0.25rem' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-on-dark-muted)', marginTop: '0.25rem' }}>
                 Sized to fit available roof area (max {result.maxRoofKw} kW)
               </div>
             )}
@@ -194,7 +194,7 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
           </div>
           <div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-on-dark-muted)' }}>PM SURYA GHAR SUBSIDY</div>
-            <div style={{ fontSize: '1.15rem', fontWeight: 500, color: result.subsidyInr > 0 ? 'var(--color-accent-bright)' : 'var(--color-on-dark-muted)' }}>
+            <div style={{ fontSize: '1.15rem', fontWeight: 500, color: result.subsidyInr > 0 ? 'var(--color-on-dark-text)' : 'var(--color-on-dark-muted)' }}>
               {result.subsidyInr > 0 ? `₹${result.subsidyInr.toLocaleString('en-IN')}` : 'N/A (C&I)'}
             </div>
           </div>

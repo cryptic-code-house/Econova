@@ -27,7 +27,7 @@ body {
 
 ::selection {
   background-color: var(--color-amber);
-  color: var(--color-navy);
+  color: var(--color-charcoal);
 }
 
 a {

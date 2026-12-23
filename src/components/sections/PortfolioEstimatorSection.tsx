@@ -142,7 +142,7 @@ export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps>
                         padding: '0.32rem 0.65rem',
                         borderRadius: '4px',
                         backgroundColor: isOpen ? 'var(--color-navy)' : 'rgba(242, 140, 40, 0.12)',
-                        color: isOpen ? 'var(--color-amber)' : 'var(--color-amber-ink)',
+                        color: isOpen ? 'var(--color-on-dark-text)' : 'var(--color-amber-ink)',
                         fontFamily: 'var(--font-mono)',
                         fontSize: '0.88rem',
                         fontWeight: 500,

@@ -121,7 +121,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       >
         <div style={{ maxWidth: '580px' }}>
           <div style={{ marginBottom: '1.15rem', color: 'var(--color-on-dark-text)' }}>
-            <EyebrowLabel>{BRAND.tagline}</EyebrowLabel>
+            <EyebrowLabel dotColor="var(--color-on-dark-text)">{BRAND.tagline}</EyebrowLabel>
           </div>
 
           <h1
@@ -222,7 +222,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               width: 34,
               height: 34,
               borderRadius: '8px',
-              backgroundColor: 'rgba(11, 31, 51, 0.14)',
+              backgroundColor: 'rgba(32, 43, 54, 0.14)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',

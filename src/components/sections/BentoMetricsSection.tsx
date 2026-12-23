@@ -168,7 +168,7 @@ export const BentoMetricsSection: React.FC<BentoMetricsSectionProps> = ({ reduce
                     letterSpacing: '-0.045em',
                     lineHeight: 1,
                     whiteSpace: 'nowrap',
-                    color: 'var(--color-amber)',
+                    color: 'var(--color-on-dark-text)',
                   }}
                 >
                   <AnimatedStatValue

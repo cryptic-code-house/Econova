@@ -54,7 +54,7 @@ export const FluxBannerSection: React.FC<FluxBannerSectionProps> = ({
       <div className="container-arch" style={{ position: 'relative', zIndex: 2, display: 'flex', justifyContent: 'flex-end' }}>
         <div style={{ maxWidth: '520px' }}>
           <div style={{ marginBottom: '1rem', color: 'var(--color-on-dark-text)' }}>
-            <EyebrowLabel>Our Performance</EyebrowLabel>
+            <EyebrowLabel dotColor="var(--color-on-dark-text)">Our Performance</EyebrowLabel>
           </div>
           <h2
             style={{

@@ -38,7 +38,7 @@
   --color-ink-dark-muted: var(--color-slate-grey);
   --color-on-dark-text: #FFFFFF;
   --color-on-dark-muted: rgba(255, 255, 255, 0.78);
-  --color-on-amber-text: var(--color-navy-deep);
+  --color-on-amber-text: var(--color-charcoal);
 
   /* Borders & Hairlines */
   --color-border: rgba(16, 42, 67, 0.13);

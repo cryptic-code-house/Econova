@@ -450,7 +450,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
                 }}
               >
                 <span>{item.label}</span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--color-accent)' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--color-on-dark-muted)' }}>
                   0{idx + 1}
                 </span>
               </button>

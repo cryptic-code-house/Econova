@@ -38,7 +38,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
             <div>
               <span
                 className="eyebrow-label"
-                style={{ '--dot-color': 'var(--color-accent)', color: 'var(--color-accent-bright)', marginBottom: '1rem' } as React.CSSProperties}
+                style={{ '--dot-color': 'var(--color-on-dark-text)', color: 'var(--color-on-dark-muted)', marginBottom: '1rem' } as React.CSSProperties}
               >
                 {BRAND.tagline}
               </span>
@@ -111,7 +111,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
                 >
                   Econova Power
                 </div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', letterSpacing: '0.12em', marginTop: '0.3rem', fontWeight: 500, color: 'var(--color-accent-bright)' }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', letterSpacing: '0.12em', marginTop: '0.3rem', fontWeight: 500, color: 'var(--color-on-dark-muted)' }}>
                   SOLUTIONS PVT. LTD.
                 </div>
               </div>
@@ -166,7 +166,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
                   Primary Reach
                 </div>
                 <div style={{ display: 'inline-flex', alignItems: 'flex-start', gap: '0.4rem', fontWeight: 400, color: 'var(--color-on-dark-text)' }}>
-                  <MapPin size={14} style={{ flexShrink: 0, marginTop: 3, color: 'var(--color-accent-bright)' }} />
+                  <MapPin size={14} style={{ flexShrink: 0, marginTop: 3, color: 'var(--color-on-dark-muted)' }} />
                   <span>{BRAND.regions.join(' · ')}</span>
                 </div>
               </div>
@@ -211,7 +211,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
         }
         .eco-footer-link:hover {
           padding-left: 8px;
-          color: var(--color-accent-bright);
+          color: var(--color-on-dark-muted);
         }
       `}</style>
     </footer>

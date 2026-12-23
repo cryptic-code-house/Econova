@@ -160,14 +160,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         .eco-service-card:hover {
           background-color: var(--color-navy);
           border-color: var(--color-navy);
-          border-top-color: var(--color-amber);
+          border-top-color: var(--color-navy);
           color: var(--color-on-dark-text);
         }
         .eco-service-card:hover .eco-svc-title {
           color: var(--color-on-dark-text);
         }
         .eco-service-card:hover .eco-svc-code {
-          color: var(--color-amber);
+          color: var(--color-on-dark-muted);
         }
         .eco-service-card:hover .eco-svc-copy,
         .eco-service-card:hover .eco-svc-list {
