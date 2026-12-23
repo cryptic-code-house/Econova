@@ -129,23 +129,23 @@ button {
 
 .arch-btn-outline-navy {
   background-color: transparent;
-  color: var(--color-navy);
+  color: var(--color-charcoal);
   border-color: var(--color-border-strong);
 }
 
 .arch-btn-outline-navy:hover {
-  background-color: var(--color-navy);
+  background-color: var(--color-charcoal);
   color: var(--color-on-dark-text);
-  border-color: var(--color-navy);
+  border-color: var(--color-charcoal);
 }
 
 .arch-btn-dark {
-  background-color: var(--color-navy);
+  background-color: var(--color-charcoal);
   color: var(--color-on-dark-text);
 }
 
 .arch-btn-dark:hover {
-  background-color: var(--color-charcoal);
+  background-color: #161E26;
   color: var(--color-on-dark-text);
 }
 
@@ -177,7 +177,7 @@ input[type='range'].solar-range::-webkit-slider-thumb {
   height: 16px;
   border-radius: 50%;
   background: var(--color-amber);
-  border: 2px solid var(--color-navy);
+  border: 2px solid var(--color-charcoal);
   cursor: pointer;
   transition: transform 0.2s var(--ease-taut);
 }

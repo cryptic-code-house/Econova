@@ -130,7 +130,7 @@ export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps>
                       alignItems: 'center',
                       gap: '1rem',
                       textAlign: 'left',
-                      color: 'var(--color-ink-dark)',
+                      color: 'var(--color-charcoal)',
                     }}
                   >
                     <span
@@ -141,8 +141,8 @@ export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps>
                         justifyContent: 'center',
                         padding: '0.32rem 0.65rem',
                         borderRadius: '4px',
-                        backgroundColor: isOpen ? 'var(--color-navy)' : 'rgba(242, 140, 40, 0.12)',
-                        color: isOpen ? 'var(--color-on-dark-text)' : 'var(--color-amber-ink)',
+                        backgroundColor: isOpen ? 'var(--color-amber)' : 'rgba(255, 115, 0, 0.12)',
+                        color: isOpen ? 'var(--color-on-amber-text)' : 'var(--color-amber-ink)',
                         fontFamily: 'var(--font-mono)',
                         fontSize: '0.88rem',
                         fontWeight: 500,

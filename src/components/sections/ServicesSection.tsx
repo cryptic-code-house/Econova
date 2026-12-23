@@ -146,9 +146,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           display: inline-flex;
           align-items: center;
           gap: 0.35rem;
-          background: rgba(242, 140, 40, 0.12);
-          border: 1px solid rgba(242, 140, 40, 0.38);
-          color: var(--color-navy);
+          background: rgba(255, 115, 0, 0.12);
+          border: 1px solid rgba(255, 115, 0, 0.42);
+          color: var(--color-charcoal);
           font-family: var(--font-mono);
           font-size: 0.72rem;
           font-weight: 500;

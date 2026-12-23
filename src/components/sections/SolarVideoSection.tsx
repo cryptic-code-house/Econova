@@ -477,7 +477,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
               }}
             >
               <div style={{ marginBottom: '0.4rem' }}>
-                <EyebrowLabel dotColor="var(--color-on-dark-text)">{currentStage.eyebrow}</EyebrowLabel>
+                <EyebrowLabel dotColor="var(--color-amber)">{currentStage.eyebrow}</EyebrowLabel>
               </div>
               <h2
                 style={{
@@ -611,9 +611,9 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                     padding: '0.4rem 0.55rem',
                     borderRadius: '6px',
                     border: '1px solid',
-                    borderColor: activeStage === idx ? 'var(--color-navy)' : 'var(--color-border-strong)',
-                    backgroundColor: activeStage === idx ? 'var(--color-navy)' : 'var(--color-surface-elevated)',
-                    color: activeStage === idx ? 'var(--color-on-dark-text)' : 'var(--color-navy)',
+                    borderColor: activeStage === idx ? 'var(--color-amber)' : 'var(--color-border-strong)',
+                    backgroundColor: activeStage === idx ? 'var(--color-amber)' : 'var(--color-surface-elevated)',
+                    color: activeStage === idx ? 'var(--color-on-amber-text)' : 'var(--color-charcoal)',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.66rem',
                     fontWeight: activeStage === idx ? 500 : 400,
@@ -669,9 +669,9 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                     padding: '0.45rem 0.75rem',
                     borderRadius: '6px',
                     border: '1px solid',
-                    borderColor: activeStage === idx ? 'var(--color-navy)' : 'var(--color-border-strong)',
-                    backgroundColor: activeStage === idx ? 'var(--color-navy)' : 'var(--color-surface-elevated)',
-                    color: activeStage === idx ? 'var(--color-on-dark-text)' : 'var(--color-navy)',
+                    borderColor: activeStage === idx ? 'var(--color-amber)' : 'var(--color-border-strong)',
+                    backgroundColor: activeStage === idx ? 'var(--color-amber)' : 'var(--color-surface-elevated)',
+                    color: activeStage === idx ? 'var(--color-on-amber-text)' : 'var(--color-charcoal)',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.68rem',
                   }}

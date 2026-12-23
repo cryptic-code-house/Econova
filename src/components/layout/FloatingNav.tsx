@@ -150,8 +150,8 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
       ? 'inset 0 1px 0 0 rgba(255, 255, 255, 0.2)'
       : 'inset 0 1px 0 0 rgba(255, 255, 255, 0.6)';
 
-  const brandBg = isInverted ? 'var(--color-navy)' : 'var(--color-amber)';
-  const brandFg = isInverted ? 'var(--color-on-dark-text)' : 'var(--color-on-amber-text)';
+  const brandBg = 'var(--color-amber)';
+  const brandFg = 'var(--color-on-amber-text)';
   const itemTextColor = isInverted ? 'var(--color-navy)' : 'var(--color-on-dark-text)';
 
   return (
