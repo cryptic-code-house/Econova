@@ -1,44 +1,61 @@
 :root {
   /* ==========================================================================
-     Econova Brand Colour System (Derived Directly from Logo: Navy, White & Solar Orange)
+     Econova Solar EPC Corporate Colour System
      ========================================================================== */
-  --color-brand-navy: #0f2b5b;
-  --color-brand-navy-deep: #0b1e3d;
-  --color-cobalt: #1f3e7a;
-  --color-cobalt-bright: #2d59ad;
+  --color-navy: #14283F;
+  --color-navy-deep: #0E1D2E;
+  --color-charcoal: #202B38;
+  --color-amber: #F5A623;
+  --color-amber-hover: #E09416;
+  --color-amber-ink: #9A6106;
+  --color-warm-white: #F8F9FA;
+  --color-slate-grey: #64748B;
 
-  --color-accent: #f58220;
-  --color-accent-bright: #ff942e;
-  --color-accent-muted: #9e4e0b;
+  /* Semantic Brand Aliases */
+  --color-brand-navy: var(--color-navy);
+  --color-brand-navy-deep: var(--color-navy-deep);
+  --color-cobalt: var(--color-charcoal);
+  --color-accent: var(--color-amber);
+  --color-accent-bright: var(--color-amber);
+  --color-accent-muted: var(--color-amber-ink);
 
-  /* Unified Clean Light Architectural Surfaces */
-  --color-primary-background: #ffffff;
-  --color-secondary-background: #f4f6f9;
-  --color-surface-elevated: #ffffff;
-  --color-light-background: #ffffff;
-  --color-light-surface: #e9eef5;
+  /* Unified Warm White Surfaces */
+  --color-primary-background: var(--color-warm-white);
+  --color-secondary-background: var(--color-warm-white);
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-subtle: #EEF1F4;
+  --color-light-background: var(--color-warm-white);
+  --color-light-surface: #EEF1F4;
 
   /* Typography Ink Tokens */
-  --color-primary-text: #0f2b5b;
-  --color-secondary-text: #334155;
-  --color-muted-text: #5a6a82;
-  --color-kpi-text: #475569;
-  --color-ink-dark: #0f2b5b;
-  --color-ink-dark-secondary: #1e3a6d;
-  --color-ink-dark-muted: #475569;
-  --color-on-dark-text: #f8fafc;
-  --color-on-dark-muted: rgba(248, 250, 252, 0.8);
+  --color-primary-text: var(--color-navy);
+  --color-secondary-text: var(--color-charcoal);
+  --color-muted-text: var(--color-slate-grey);
+  --color-kpi-text: var(--color-slate-grey);
+  --color-ink-dark: var(--color-navy);
+  --color-ink-dark-secondary: var(--color-charcoal);
+  --color-ink-dark-muted: var(--color-slate-grey);
+  --color-on-dark-text: var(--color-warm-white);
+  --color-on-dark-muted: rgba(248, 249, 250, 0.78);
+  --color-on-amber-text: var(--color-navy);
 
   /* Borders & Hairlines */
-  --color-border: rgba(15, 43, 91, 0.14);
-  --color-border-dark: rgba(248, 250, 252, 0.18);
-  --color-border-light: rgba(15, 43, 91, 0.14);
+  --color-border: rgba(20, 40, 63, 0.12);
+  --color-border-strong: rgba(20, 40, 63, 0.24);
+  --color-border-dark: rgba(248, 249, 250, 0.16);
+  --color-border-light: rgba(20, 40, 63, 0.12);
 
-  /* Adaptive Liquid-Glass Navigation Tokens */
-  --color-navigation: rgba(248, 250, 252, 0.16);
-  --color-navigation-dark: rgba(15, 43, 91, 0.14);
+  /* Scrims & Overlays */
+  --color-scrim-mobile: linear-gradient(180deg, rgba(20, 40, 63, 0.68) 0%, rgba(20, 40, 63, 0.5) 44%, rgba(20, 40, 63, 0.88) 100%);
+  --color-scrim-desktop: linear-gradient(90deg, rgba(20, 40, 63, 0.88) 0%, rgba(20, 40, 63, 0.52) 45%, rgba(20, 40, 63, 0.16) 78%), linear-gradient(180deg, rgba(20, 40, 63, 0.45) 0%, transparent 26%, transparent 74%, rgba(20, 40, 63, 0.74) 100%);
+  --color-backdrop: rgba(20, 40, 63, 0.62);
+
+  /* Navigation Surface Tokens */
+  --color-nav-dark-bg: rgba(20, 40, 63, 0.82);
+  --color-nav-light-bg: rgba(248, 249, 250, 0.92);
+  --color-nav-brand-pill: rgba(255, 255, 255, 0.96);
   --color-button: var(--color-accent);
-  --color-interactive: var(--color-accent-bright);
+  --color-interactive: var(--color-amber-hover);
 
   /* ==========================================================================
      Typography System

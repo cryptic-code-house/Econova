@@ -17,7 +17,7 @@ const ProjectPhotoSlot: React.FC<{ project: PortfolioProject }> = ({ project }) 
           overflow: 'hidden',
           border: '1px solid var(--color-border-light)',
           aspectRatio: '16 / 10',
-          backgroundColor: '#d9dfe4',
+          backgroundColor: 'var(--color-surface-subtle)',
         }}
       >
         <img
@@ -36,8 +36,8 @@ const ProjectPhotoSlot: React.FC<{ project: PortfolioProject }> = ({ project }) 
       aria-label={`Installation photo placeholder for ${project.title}`}
       style={{
         borderRadius: '10px',
-        border: '1px dashed rgba(15, 43, 91, 0.25)',
-        backgroundColor: 'var(--color-secondary-background)',
+        border: '1px dashed var(--color-border-strong)',
+        backgroundColor: 'var(--color-surface-elevated)',
         aspectRatio: '16 / 10',
         padding: '1rem',
         display: 'flex',
@@ -45,7 +45,7 @@ const ProjectPhotoSlot: React.FC<{ project: PortfolioProject }> = ({ project }) 
         justifyContent: 'space-between',
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: '0.64rem', letterSpacing: '0.04em', color: 'var(--color-cobalt)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: '0.64rem', letterSpacing: '0.04em', color: 'var(--color-slate-grey)' }}>
         <span>INSTALLATION DOCUMENTATION</span>
         <Camera size={14} aria-hidden="true" />
       </div>
@@ -221,7 +221,7 @@ export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps>
           transition: transform 0.35s var(--ease-expo-out);
         }
         .eco-portfolio-row:hover {
-          background-color: var(--color-secondary-background);
+          background-color: var(--color-surface-subtle);
         }
         .eco-portfolio-row:hover .eco-row-shift {
           transform: translateX(8px);

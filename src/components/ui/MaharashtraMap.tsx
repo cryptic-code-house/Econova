@@ -27,7 +27,7 @@ export const MaharashtraMap: React.FC = () => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%', gap: '1rem' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
-        <span className="eyebrow-label" style={{ color: 'var(--color-cobalt)' }}>
+        <span className="eyebrow-label" style={{ color: 'var(--color-slate-grey)' }}>
           Maharashtra Operational Reach
         </span>
         <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', fontWeight: 500, color: 'var(--color-accent-muted)' }}>
@@ -38,7 +38,7 @@ export const MaharashtraMap: React.FC = () => {
       <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', minHeight: 165 }}>
         <svg viewBox="0 0 100 92" style={{ width: '100%', height: '100%', overflow: 'visible' }}>
           {dots.map((pt, i) => (
-            <circle key={i} cx={pt.x} cy={pt.y} r="0.65" fill="rgba(15, 43, 91, 0.16)" />
+            <circle key={i} cx={pt.x} cy={pt.y} r="0.65" fill="rgba(20, 40, 63, 0.16)" />
           ))}
 
           {MAHARASHTRA_NODES.filter((n) => !n.isHq).map((node) => (
@@ -48,7 +48,7 @@ export const MaharashtraMap: React.FC = () => {
               y1={48}
               x2={node.x}
               y2={node.y}
-              stroke="rgba(245, 130, 32, 0.55)"
+              stroke="rgba(245, 166, 35, 0.55)"
               strokeWidth="0.5"
               strokeDasharray="1.5 1.5"
             />
@@ -67,19 +67,19 @@ export const MaharashtraMap: React.FC = () => {
                   cx={node.x}
                   cy={node.y}
                   r={active ? 4.4 : 3}
-                  fill={active ? 'rgba(245, 130, 32, 0.25)' : 'rgba(15, 43, 91, 0.12)'}
+                  fill={active ? 'rgba(245, 166, 35, 0.25)' : 'rgba(20, 40, 63, 0.12)'}
                 />
                 <circle
                   cx={node.x}
                   cy={node.y}
                   r={active ? 1.9 : 1.4}
-                  fill={active ? '#f58220' : '#1f3e7a'}
+                  fill={active ? '#F5A623' : '#202B38'}
                 />
                 <text
                   x={node.x}
                   y={node.y - 3.6}
                   textAnchor="middle"
-                  fill={active ? '#9e4e0b' : '#0f2b5b'}
+                  fill={active ? '#9A6106' : '#14283F'}
                   fontSize="3.2"
                   fontFamily="IBM Plex Mono, monospace"
                   fontWeight={active ? 600 : 500}

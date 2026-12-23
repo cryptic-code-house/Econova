@@ -52,7 +52,7 @@ export const AuthorityStrip: React.FC = () => {
               style={{
                 padding: '1.2rem 1.25rem',
                 borderRadius: '10px',
-                backgroundColor: 'var(--color-secondary-background)',
+                backgroundColor: 'var(--color-surface-elevated)',
                 border: '1px solid var(--color-border)',
               }}
             >
@@ -61,7 +61,7 @@ export const AuthorityStrip: React.FC = () => {
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.66rem',
                   fontWeight: 500,
-                  color: 'var(--color-cobalt)',
+                  color: 'var(--color-slate-grey)',
                   letterSpacing: '0.06em',
                   marginBottom: '0.35rem',
                 }}

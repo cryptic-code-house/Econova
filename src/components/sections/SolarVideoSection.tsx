@@ -328,7 +328,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
       style={{
         position: 'relative',
         zIndex: 10,
-        backgroundColor: '#d9dfe4',
+        backgroundColor: 'var(--color-surface-subtle)',
         isolation: 'isolate',
         overflow: 'hidden',
       }}
@@ -342,7 +342,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
           height: useScrollScrub ? '100dvh' : 'auto',
           minHeight: useScrollScrub ? '100svh' : undefined,
           overflow: 'hidden',
-          backgroundColor: '#d9dfe4',
+          backgroundColor: 'var(--color-surface-subtle)',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
@@ -354,7 +354,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
         {isMobile && useScrollScrub && (
           <div className="container-arch" style={{ position: 'relative', zIndex: 2, flexShrink: 0, color: 'var(--color-brand-navy)' }}>
             <div style={{ marginBottom: '0.28rem' }}>
-              <EyebrowLabel dotColor="#f58220">{currentStage.eyebrow}</EyebrowLabel>
+              <EyebrowLabel dotColor="var(--color-amber)">{currentStage.eyebrow}</EyebrowLabel>
             </div>
             <h2
               style={{
@@ -392,7 +392,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
             aspectRatio: !isMobile && useScrollScrub ? undefined : '16 / 9',
             maxHeight: isMobile && useScrollScrub ? '40dvh' : undefined,
             marginBlock: isMobile && useScrollScrub ? 'auto' : undefined,
-            backgroundColor: '#d9dfe4',
+            backgroundColor: 'var(--color-surface-subtle)',
             overflow: 'hidden',
             flexShrink: 0,
           }}
@@ -424,7 +424,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#000000',
+                color: 'var(--color-navy)',
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.8rem',
               }}
@@ -442,7 +442,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                 inset: 0,
                 pointerEvents: 'none',
                 background:
-                  'linear-gradient(180deg, rgba(220,226,232,0.52) 0%, transparent 24%, transparent 82%, rgba(0,0,0,0.22) 100%)',
+                  'linear-gradient(180deg, rgba(248, 249, 250, 0.52) 0%, transparent 24%, transparent 82%, rgba(20, 40, 63, 0.22) 100%)',
               }}
             />
           )}
@@ -469,15 +469,15 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                 maxWidth: '410px',
                 padding: '0.95rem 1.2rem',
                 borderRadius: '10px',
-                background: 'rgba(15, 43, 91, 0.86)',
+                background: 'rgba(20, 40, 63, 0.88)',
                 backdropFilter: 'blur(12px) saturate(140%)',
                 WebkitBackdropFilter: 'blur(12px) saturate(140%)',
-                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 28px rgba(15, 43, 91, 0.2)',
-                color: '#ffffff',
+                boxShadow: 'inset 0 1px 0 rgba(248, 249, 250, 0.16), 0 8px 28px rgba(20, 40, 63, 0.22)',
+                color: 'var(--color-on-dark-text)',
               }}
             >
               <div style={{ marginBottom: '0.4rem' }}>
-                <EyebrowLabel dotColor="#f58220">{currentStage.eyebrow}</EyebrowLabel>
+                <EyebrowLabel dotColor="var(--color-amber)">{currentStage.eyebrow}</EyebrowLabel>
               </div>
               <h2
                 style={{
@@ -486,7 +486,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                   lineHeight: 1.18,
                   letterSpacing: '-0.03em',
                   margin: '0 0 0.35rem',
-                  color: '#F8FAFC',
+                  color: 'var(--color-on-dark-text)',
                 }}
               >
                 {currentStage.title}
@@ -498,7 +498,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                   fontWeight: 300,
                   lineHeight: 1.4,
                   letterSpacing: '-0.015em',
-                  color: 'rgba(241, 245, 249, 0.88)',
+                  color: 'rgba(248, 249, 250, 0.88)',
                 }}
               >
                 {currentStage.caption}
@@ -514,10 +514,10 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                 maxWidth: '380px',
                 padding: '0.65rem 0.95rem',
                 borderRadius: '8px',
-                backgroundColor: 'rgba(15, 43, 91, 0.84)',
+                backgroundColor: 'rgba(20, 40, 63, 0.86)',
                 backdropFilter: 'blur(10px)',
                 WebkitBackdropFilter: 'blur(10px)',
-                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.14)',
+                boxShadow: 'inset 0 1px 0 rgba(248, 249, 250, 0.14)',
               }}
             >
               <div
@@ -526,7 +526,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                   justifyContent: 'space-between',
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.68rem',
-                  color: '#F8FAFC',
+                  color: 'var(--color-on-dark-text)',
                   letterSpacing: '0.04em',
                 }}
               >
@@ -576,7 +576,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                   width: '100%',
                   height: '3px',
                   borderRadius: '2px',
-                  backgroundColor: 'rgba(15, 43, 91, 0.16)',
+                  backgroundColor: 'var(--color-border)',
                   overflow: 'hidden',
                 }}
               >
@@ -611,9 +611,9 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                     padding: '0.4rem 0.55rem',
                     borderRadius: '6px',
                     border: '1px solid',
-                    borderColor: activeStage === idx ? 'var(--color-brand-navy)' : 'rgba(15, 43, 91, 0.22)',
-                    backgroundColor: activeStage === idx ? 'var(--color-brand-navy)' : 'rgba(255,255,255,0.6)',
-                    color: activeStage === idx ? 'var(--color-accent-bright)' : 'var(--color-brand-navy)',
+                    borderColor: activeStage === idx ? 'var(--color-navy)' : 'var(--color-border-strong)',
+                    backgroundColor: activeStage === idx ? 'var(--color-navy)' : 'var(--color-surface-elevated)',
+                    color: activeStage === idx ? 'var(--color-amber)' : 'var(--color-navy)',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.66rem',
                     fontWeight: activeStage === idx ? 500 : 400,
@@ -633,7 +633,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
           /* Reduced-Motion Clean Chapter Stepper Fallback */
           <div className="container-arch" style={{ paddingTop: '1.35rem', color: 'var(--color-brand-navy)' }}>
             <div style={{ marginBottom: '0.45rem' }}>
-              <EyebrowLabel dotColor="#f58220">{currentStage.eyebrow}</EyebrowLabel>
+              <EyebrowLabel dotColor="var(--color-amber)">{currentStage.eyebrow}</EyebrowLabel>
             </div>
             <h2
               style={{
@@ -669,9 +669,9 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                     padding: '0.45rem 0.75rem',
                     borderRadius: '6px',
                     border: '1px solid',
-                    borderColor: activeStage === idx ? 'var(--color-brand-navy)' : 'rgba(15, 43, 91, 0.22)',
-                    backgroundColor: activeStage === idx ? 'var(--color-brand-navy)' : 'rgba(255,255,255,0.6)',
-                    color: activeStage === idx ? 'var(--color-accent-bright)' : 'var(--color-brand-navy)',
+                    borderColor: activeStage === idx ? 'var(--color-navy)' : 'var(--color-border-strong)',
+                    backgroundColor: activeStage === idx ? 'var(--color-navy)' : 'var(--color-surface-elevated)',
+                    color: activeStage === idx ? 'var(--color-amber)' : 'var(--color-navy)',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.68rem',
                   }}

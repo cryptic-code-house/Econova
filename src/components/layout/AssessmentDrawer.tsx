@@ -147,7 +147,7 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
         zIndex: 60,
         display: 'flex',
         justifyContent: 'flex-end',
-        backgroundColor: 'rgba(11, 30, 61, 0.56)',
+        backgroundColor: 'var(--color-backdrop)',
         backdropFilter: 'blur(6px)',
         overscrollBehavior: 'contain',
       }}
@@ -161,8 +161,8 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
           height: '100%',
           overflowY: 'auto',
           overscrollBehavior: 'contain',
-          backgroundColor: '#ffffff',
-          color: 'var(--color-brand-navy)',
+          backgroundColor: 'var(--color-surface-elevated)',
+          color: 'var(--color-navy)',
           borderLeft: '1px solid var(--color-border)',
           padding: 'clamp(1.5rem, 3vw, 2.5rem)',
           display: 'flex',
@@ -173,7 +173,7 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
       >
         <div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.75rem' }}>
-            <span className="eyebrow-label" style={{ color: 'var(--color-cobalt)' }}>
+            <span className="eyebrow-label" style={{ color: 'var(--color-slate-grey)' }}>
               Site Assessment Request
             </span>
             <button
@@ -185,7 +185,7 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
                 height: 36,
                 borderRadius: 'var(--radius-button)',
                 border: '1px solid var(--color-border)',
-                backgroundColor: 'var(--color-secondary-background)',
+                backgroundColor: 'var(--color-surface-subtle)',
                 color: 'var(--color-brand-navy)',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -208,8 +208,8 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
               style={{
                 padding: '0.9rem 1.05rem',
                 borderRadius: 'var(--radius-button)',
-                backgroundColor: 'rgba(245, 130, 32, 0.1)',
-                border: '1px solid rgba(245, 130, 32, 0.35)',
+                backgroundColor: 'rgba(245, 166, 35, 0.1)',
+                border: '1px solid rgba(245, 166, 35, 0.38)',
                 marginBottom: '1.4rem',
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.72rem',
@@ -236,7 +236,7 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
               style={{
                 padding: '1.75rem 1.4rem',
                 borderRadius: 'var(--radius-card-sm)',
-                backgroundColor: 'var(--color-secondary-background)',
+                backgroundColor: 'var(--color-surface-subtle)',
                 border: '1px solid var(--color-border)',
               }}
             >
@@ -311,9 +311,9 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
                         padding: '0.42rem 0.78rem',
                         borderRadius: 'var(--radius-button)',
                         border: '1px solid',
-                        borderColor: projectType === type ? 'var(--color-brand-navy)' : 'var(--color-border)',
-                        backgroundColor: projectType === type ? 'var(--color-brand-navy)' : 'var(--color-secondary-background)',
-                        color: projectType === type ? '#ffffff' : 'var(--color-brand-navy)',
+                        borderColor: projectType === type ? 'var(--color-navy)' : 'var(--color-border)',
+                        backgroundColor: projectType === type ? 'var(--color-navy)' : 'var(--color-surface-subtle)',
+                        color: projectType === type ? 'var(--color-on-dark-text)' : 'var(--color-navy)',
                         fontFamily: 'var(--font-mono)',
                         fontSize: '0.68rem',
                         fontWeight: projectType === type ? 500 : 400,
@@ -427,7 +427,7 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
           <a
             href={BRAND.emailHref}
             onClick={() => trackConversion('handoff_click', { channel: 'email', segment, source: 'assessment_drawer_footer' })}
-            style={{ color: 'var(--color-cobalt)' }}
+            style={{ color: 'var(--color-charcoal)' }}
           >
             {BRAND.email}
           </a>

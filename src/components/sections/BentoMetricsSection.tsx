@@ -288,7 +288,7 @@ export const BentoMetricsSection: React.FC<BentoMetricsSectionProps> = ({ reduce
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                <span className="eyebrow-label" style={{ color: 'var(--color-cobalt)' }}>
+                <span className="eyebrow-label" style={{ color: 'var(--color-slate-grey)' }}>
                   Complete EPC Scope
                 </span>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', fontWeight: 500, color: 'var(--color-accent-muted)' }}>
@@ -309,7 +309,7 @@ export const BentoMetricsSection: React.FC<BentoMetricsSectionProps> = ({ reduce
                     style={{
                       padding: '0.55rem 0.75rem',
                       borderRadius: '6px',
-                      backgroundColor: 'var(--color-secondary-background)',
+                      backgroundColor: 'var(--color-surface-subtle)',
                       border: '1px solid var(--color-border)',
                       fontFamily: 'var(--font-mono)',
                       fontSize: '0.7rem',

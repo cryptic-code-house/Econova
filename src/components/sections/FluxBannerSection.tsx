@@ -16,7 +16,7 @@ export const FluxBannerSection: React.FC<FluxBannerSectionProps> = ({
         position: 'relative',
         zIndex: 10,
         minHeight: 'clamp(460px, 68vh, 640px)',
-        backgroundColor: 'var(--color-brand-navy-deep)',
+        backgroundColor: 'var(--color-navy)',
         display: 'flex',
         alignItems: 'center',
         overflow: 'hidden',
@@ -53,7 +53,7 @@ export const FluxBannerSection: React.FC<FluxBannerSectionProps> = ({
 
       <div className="container-arch" style={{ position: 'relative', zIndex: 2, display: 'flex', justifyContent: 'flex-end' }}>
         <div style={{ maxWidth: '520px' }}>
-          <div style={{ marginBottom: '1rem', color: '#ffffff' }}>
+          <div style={{ marginBottom: '1rem', color: 'var(--color-on-dark-text)' }}>
             <EyebrowLabel>Our Performance</EyebrowLabel>
           </div>
           <h2
@@ -63,7 +63,7 @@ export const FluxBannerSection: React.FC<FluxBannerSectionProps> = ({
               lineHeight: 1.18,
               letterSpacing: '-0.03em',
               margin: '0 0 1.15rem',
-              color: '#ffffff',
+              color: 'var(--color-on-dark-text)',
             }}
           >
             Built for 25-year thermal resilience and maximum kWh yield.
@@ -72,7 +72,7 @@ export const FluxBannerSection: React.FC<FluxBannerSectionProps> = ({
             style={{
               fontSize: 'var(--text-body)',
               fontWeight: 300,
-              color: 'rgba(248, 250, 252, 0.86)',
+              color: 'rgba(248, 249, 250, 0.86)',
               lineHeight: 1.5,
               letterSpacing: '-0.01em',
               margin: '0 0 1.75rem',
@@ -89,11 +89,11 @@ export const FluxBannerSection: React.FC<FluxBannerSectionProps> = ({
 
       <style>{`
         .eco-resilience-scrim {
-          background: linear-gradient(180deg, rgba(11, 30, 61, 0.52) 0%, rgba(11, 30, 61, 0.88) 58%, rgba(11, 30, 61, 0.94) 100%);
+          background: linear-gradient(180deg, rgba(20, 40, 63, 0.54) 0%, rgba(20, 40, 63, 0.88) 58%, rgba(20, 40, 63, 0.95) 100%);
         }
         @media (min-width: 768px) {
           .eco-resilience-scrim {
-            background: linear-gradient(90deg, rgba(11, 30, 61, 0.16) 0%, rgba(11, 30, 61, 0.74) 46%, rgba(11, 30, 61, 0.95) 100%);
+            background: linear-gradient(90deg, rgba(20, 40, 63, 0.18) 0%, rgba(20, 40, 63, 0.76) 46%, rgba(20, 40, 63, 0.95) 100%);
           }
         }
       `}</style>

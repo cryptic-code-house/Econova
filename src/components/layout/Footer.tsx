@@ -22,11 +22,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
       }}
     >
       <div className="container-arch">
-        {/* Unified Brand Navy Card with Logo Badge & Solar Orange CTAs */}
+        {/* Unified Deep Navy Footer Card with Logo Badge & Solar Amber CTAs */}
         <div
           style={{
-            backgroundColor: 'var(--color-brand-navy)',
-            color: '#ffffff',
+            backgroundColor: 'var(--color-navy)',
+            color: 'var(--color-on-dark-text)',
             borderRadius: '20px',
             padding: 'clamp(2rem, 3.5vw, 3.5rem)',
             display: 'grid',
@@ -49,7 +49,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
                   lineHeight: 1.18,
                   letterSpacing: '-0.03em',
                   margin: '0 0 1.5rem',
-                  color: '#ffffff',
+                  color: 'var(--color-on-dark-text)',
                 }}
               >
                 {BRAND.footerDescription}
@@ -80,10 +80,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
             <div style={{ display: 'flex', alignItems: 'center', gap: '1.15rem', flexWrap: 'wrap' }}>
               <div
                 style={{
-                  backgroundColor: '#ffffff',
+                  backgroundColor: 'var(--color-surface-elevated)',
                   borderRadius: '12px',
                   padding: '0.65rem 0.9rem',
-                  boxShadow: '0 6px 20px rgba(0, 0, 0, 0.16)',
+                  boxShadow: '0 6px 20px rgba(14, 29, 46, 0.2)',
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -106,7 +106,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
                     fontWeight: 500,
                     letterSpacing: '-0.03em',
                     lineHeight: 1.08,
-                    color: '#ffffff',
+                    color: 'var(--color-on-dark-text)',
                   }}
                 >
                   Econova Power
@@ -148,14 +148,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
                   <a
                     href={BRAND.phoneHref}
                     onClick={() => trackConversion('handoff_click', { channel: 'phone', source: 'footer_desk' })}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', minHeight: '28px', color: '#ffffff' }}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', minHeight: '28px', color: 'var(--color-on-dark-text)' }}
                   >
                     <Phone size={13} /> {BRAND.phoneDisplay}
                   </a>
                   <a
                     href={BRAND.emailHref}
                     onClick={() => trackConversion('handoff_click', { channel: 'email', source: 'footer_desk' })}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', minHeight: '28px', color: '#ffffff' }}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', minHeight: '28px', color: 'var(--color-on-dark-text)' }}
                   >
                     <Mail size={13} /> {BRAND.email}
                   </a>
@@ -165,7 +165,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-on-dark-muted)', marginBottom: '0.35rem' }}>
                   Primary Reach
                 </div>
-                <div style={{ display: 'inline-flex', alignItems: 'flex-start', gap: '0.4rem', fontWeight: 400, color: '#ffffff' }}>
+                <div style={{ display: 'inline-flex', alignItems: 'flex-start', gap: '0.4rem', fontWeight: 400, color: 'var(--color-on-dark-text)' }}>
                   <MapPin size={14} style={{ flexShrink: 0, marginTop: 3, color: 'var(--color-accent-bright)' }} />
                   <span>{BRAND.regions.join(' · ')}</span>
                 </div>
@@ -201,8 +201,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
           padding: 0.9rem 0;
           background: none;
           border: none;
-          border-bottom: 1px solid rgba(248, 250, 252, 0.2);
-          color: #ffffff;
+          border-bottom: 1px solid var(--color-border-dark);
+          color: var(--color-on-dark-text);
           font-size: 1rem;
           font-weight: 400;
           letter-spacing: -0.02em;

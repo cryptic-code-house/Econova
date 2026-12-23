@@ -77,7 +77,7 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         <div>
-          <span className="eyebrow-label" style={{ color: 'var(--color-cobalt)', marginBottom: '0.65rem' }}>
+          <span className="eyebrow-label" style={{ color: 'var(--color-slate-grey)', marginBottom: '0.65rem' }}>
             Capacity &amp; ROI Estimator
           </span>
           <h3 style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.15, margin: 0, color: 'var(--color-brand-navy)' }}>
@@ -95,9 +95,9 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
                 padding: '0.5rem 0.95rem',
                 borderRadius: 'var(--radius-button)',
                 border: '1px solid',
-                borderColor: segment === seg ? 'var(--color-brand-navy)' : 'var(--color-border)',
-                backgroundColor: segment === seg ? 'var(--color-brand-navy)' : '#ffffff',
-                color: segment === seg ? '#ffffff' : 'var(--color-brand-navy)',
+                borderColor: segment === seg ? 'var(--color-navy)' : 'var(--color-border)',
+                backgroundColor: segment === seg ? 'var(--color-navy)' : 'var(--color-surface-elevated)',
+                color: segment === seg ? 'var(--color-on-dark-text)' : 'var(--color-navy)',
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.72rem',
                 fontWeight: 500,
@@ -149,8 +149,8 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
 
       <div
         style={{
-          backgroundColor: 'var(--color-brand-navy)',
-          color: '#ffffff',
+          backgroundColor: 'var(--color-navy)',
+          color: 'var(--color-on-dark-text)',
           borderRadius: 'var(--radius-card-sm)',
           padding: 'clamp(1.35rem, 2.5vw, 2rem)',
           display: 'flex',

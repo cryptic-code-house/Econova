@@ -102,8 +102,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           zIndex: 1,
           pointerEvents: 'none',
           background: isMobile
-            ? 'linear-gradient(180deg, rgba(11, 30, 61, 0.62) 0%, rgba(11, 30, 61, 0.44) 44%, rgba(11, 30, 61, 0.84) 100%)'
-            : 'linear-gradient(90deg, rgba(11, 30, 61, 0.84) 0%, rgba(11, 30, 61, 0.46) 44%, rgba(11, 30, 61, 0.14) 78%), linear-gradient(180deg, rgba(11, 30, 61, 0.42) 0%, transparent 26%, transparent 74%, rgba(11, 30, 61, 0.72) 100%)',
+            ? 'var(--color-scrim-mobile)'
+            : 'var(--color-scrim-desktop)',
         }}
       />
 
@@ -131,7 +131,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               lineHeight: 1.125,
               letterSpacing: '-0.04em',
               margin: '0 0 1.45rem',
-              color: '#ffffff',
+              color: 'var(--color-on-dark-text)',
             }}
           >
             Powering Maharashtra
@@ -169,12 +169,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           style={{
             fontSize: 'var(--text-body)',
             fontWeight: 300,
-            color: 'rgba(248, 250, 252, 0.92)',
+            color: 'rgba(248, 249, 250, 0.92)',
             lineHeight: 1.4,
             letterSpacing: '-0.015em',
             maxWidth: '370px',
             margin: 0,
-            textShadow: '0 1px 10px rgba(11, 30, 61, 0.5)',
+            textShadow: '0 1px 10px rgba(20, 40, 63, 0.5)',
           }}
         >
           {BRAND.homepageDescription}
@@ -192,24 +192,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             padding: '1rem 1.2rem',
             borderRadius: '14px',
             border: 'none',
-            backgroundColor: 'var(--color-accent)',
-            color: 'var(--color-brand-navy-deep)',
+            backgroundColor: 'var(--color-amber)',
+            color: 'var(--color-on-amber-text)',
             textAlign: 'left',
             transition: 'background-color 0.22s ease, transform 0.22s ease',
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = 'var(--color-accent-bright)';
+            e.currentTarget.style.backgroundColor = 'var(--color-amber-hover)';
             e.currentTarget.style.transform = 'translateY(-2px)';
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = 'var(--color-accent)';
+            e.currentTarget.style.backgroundColor = 'var(--color-amber)';
             e.currentTarget.style.transform = 'translateY(0)';
           }}
         >
           <div>
             <span
               className="eyebrow-label"
-              style={{ '--dot-color': 'var(--color-brand-navy-deep)', color: 'var(--color-brand-navy-deep)', fontSize: '0.68rem', marginBottom: '0.25rem' } as React.CSSProperties}
+              style={{ '--dot-color': 'var(--color-on-amber-text)', color: 'var(--color-on-amber-text)', fontSize: '0.68rem', marginBottom: '0.25rem' } as React.CSSProperties}
             >
               Product Breakdown
             </span>
@@ -222,7 +222,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               width: 34,
               height: 34,
               borderRadius: '8px',
-              backgroundColor: 'rgba(11, 30, 61, 0.12)',
+              backgroundColor: 'rgba(20, 40, 63, 0.14)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',

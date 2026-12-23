@@ -125,34 +125,34 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
 
   const isInverted = surface === 'light' || surface === 'accent';
 
-  // Consistent frosted pill across Hero/Banner (dark navy) and Light corporate sections
+  // Consistent frosted pill across Hero/Banner (Deep Navy) and Light corporate sections (Warm White)
   const navBarBackground =
     surface === 'dark'
-      ? 'linear-gradient(180deg, rgba(15, 43, 91, 0.62) 0%, rgba(15, 43, 91, 0.44) 100%)'
-      : 'linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(244, 246, 249, 0.78) 100%)';
+      ? 'var(--color-nav-dark-bg)'
+      : 'var(--color-nav-light-bg)';
 
   const navBarShadow =
     surface === 'dark'
-      ? 'inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 6px 24px rgba(11, 30, 61, 0.22)'
-      : 'inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(15, 43, 91, 0.1), 0 6px 20px rgba(15, 43, 91, 0.08)';
+      ? 'inset 0 1px 0 0 rgba(248, 249, 250, 0.16), 0 6px 24px rgba(14, 29, 46, 0.28)'
+      : 'inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 0 0 1px var(--color-border), 0 6px 20px rgba(20, 40, 63, 0.08)';
 
   const lensBackground =
     hoveredIdx !== null
       ? surface === 'dark'
-        ? 'rgba(255, 255, 255, 0.16)'
-        : 'rgba(15, 43, 91, 0.09)'
+        ? 'rgba(248, 249, 250, 0.16)'
+        : 'rgba(20, 40, 63, 0.08)'
       : surface === 'dark'
-        ? 'rgba(255, 255, 255, 0.1)'
-        : 'rgba(15, 43, 91, 0.06)';
+        ? 'rgba(248, 249, 250, 0.1)'
+        : 'rgba(20, 40, 63, 0.05)';
 
   const lensShadow =
     surface === 'dark'
-      ? 'inset 0 1px 0 0 rgba(255, 255, 255, 0.22)'
+      ? 'inset 0 1px 0 0 rgba(248, 249, 250, 0.2)'
       : 'inset 0 1px 0 0 rgba(255, 255, 255, 0.6)';
 
-  const brandBg = isInverted ? 'var(--color-brand-navy)' : 'var(--color-accent)';
-  const brandFg = isInverted ? '#ffffff' : 'var(--color-brand-navy-deep)';
-  const itemTextColor = isInverted ? 'var(--color-brand-navy)' : '#f8fafc';
+  const brandBg = isInverted ? 'var(--color-navy)' : 'var(--color-amber)';
+  const brandFg = isInverted ? 'var(--color-on-dark-text)' : 'var(--color-on-amber-text)';
+  const itemTextColor = isInverted ? 'var(--color-navy)' : 'var(--color-on-dark-text)';
 
   return (
     <>
@@ -190,13 +190,13 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
               height: '38px',
               padding: '0 14px 0 11px',
               borderRadius: '9999px',
-              border: '1px solid rgba(15, 43, 91, 0.14)',
-              backgroundColor: 'rgba(255, 255, 255, 0.96)',
+              border: '1px solid var(--color-border)',
+              backgroundColor: 'var(--color-nav-brand-pill)',
               backdropFilter: 'blur(14px) saturate(150%)',
               WebkitBackdropFilter: 'blur(14px) saturate(150%)',
-              color: 'var(--color-brand-navy)',
+              color: 'var(--color-navy)',
               fontFamily: 'var(--font-display)',
-              boxShadow: '0 4px 14px rgba(11, 30, 61, 0.14)',
+              boxShadow: '0 4px 14px rgba(20, 40, 63, 0.12)',
               transition:
                 'background-color 0.35s var(--ease-expo-out), color 0.35s var(--ease-expo-out), filter 0.25s ease',
             }}
@@ -222,7 +222,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
               <span style={{ fontSize: '0.74rem', fontWeight: 600, letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>
                 ECONOVA
               </span>
-              <span style={{ fontSize: '0.5rem', fontWeight: 500, letterSpacing: '0.07em', color: 'var(--color-accent-muted)', whiteSpace: 'nowrap' }}>
+              <span style={{ fontSize: '0.5rem', fontWeight: 500, letterSpacing: '0.07em', color: 'var(--color-slate-grey)', whiteSpace: 'nowrap' }}>
                 POWER SOLUTIONS
               </span>
             </span>
@@ -376,8 +376,8 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
               padding: '0 14px',
               borderRadius: '9999px',
               border: 'none',
-              background: mobileOpen ? '#ffffff' : navBarBackground,
-              color: mobileOpen ? 'var(--color-brand-navy)' : itemTextColor,
+              background: mobileOpen ? 'var(--color-surface-elevated)' : navBarBackground,
+              color: mobileOpen ? 'var(--color-navy)' : itemTextColor,
               backdropFilter: 'blur(16px) saturate(165%)',
               WebkitBackdropFilter: 'blur(16px) saturate(165%)',
               boxShadow: navBarShadow,
@@ -427,7 +427,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
             position: 'fixed',
             inset: 0,
             zIndex: 45,
-            backgroundColor: 'rgba(11, 30, 61, 0.96)',
+            backgroundColor: 'rgba(20, 40, 63, 0.97)',
             backdropFilter: 'blur(18px)',
             WebkitBackdropFilter: 'blur(18px)',
             display: 'flex',
@@ -453,9 +453,9 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
                   padding: '1rem 1.15rem',
                   borderRadius: '10px',
                   border: 'none',
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.12)',
-                  color: '#ffffff',
+                  background: 'rgba(248, 249, 250, 0.08)',
+                  boxShadow: 'inset 0 0 0 1px var(--color-border-dark)',
+                  color: 'var(--color-on-dark-text)',
                   fontSize: '1.15rem',
                   fontWeight: 300,
                   letterSpacing: '-0.02em',

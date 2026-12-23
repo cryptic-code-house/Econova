@@ -13,9 +13,9 @@ export const ManifestoSection: React.FC<ManifestoSectionProps> = () => {
       style={{
         position: 'relative',
         zIndex: 10,
-        backgroundColor: 'var(--color-secondary-background)',
+        backgroundColor: 'var(--color-primary-background)',
         color: 'var(--color-primary-text)',
-        borderTop: '3px solid var(--color-accent)',
+        borderTop: '1px solid var(--color-border)',
         borderBottom: '1px solid var(--color-border)',
         paddingBlock: 'clamp(4.5rem, 8vw, 7.5rem)',
       }}
@@ -50,7 +50,7 @@ export const ManifestoSection: React.FC<ManifestoSectionProps> = () => {
           }}
         >
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem', color: 'var(--color-cobalt)', fontWeight: 500 }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem', color: 'var(--color-slate-grey)', fontWeight: 500 }}>
               Approach · {BRAND.approach.title}
             </div>
             <p style={{ margin: 0, fontSize: '0.94rem', fontWeight: 400, lineHeight: 1.5, color: 'var(--color-secondary-text)' }}>
@@ -58,7 +58,7 @@ export const ManifestoSection: React.FC<ManifestoSectionProps> = () => {
             </p>
           </div>
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem', color: 'var(--color-cobalt)', fontWeight: 500 }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem', color: 'var(--color-slate-grey)', fontWeight: 500 }}>
               Our Mission
             </div>
             <p style={{ margin: 0, fontSize: '0.94rem', fontWeight: 400, lineHeight: 1.5, color: 'var(--color-secondary-text)' }}>
@@ -66,7 +66,7 @@ export const ManifestoSection: React.FC<ManifestoSectionProps> = () => {
             </p>
           </div>
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem', color: 'var(--color-cobalt)', fontWeight: 500 }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem', color: 'var(--color-slate-grey)', fontWeight: 500 }}>
               Our Vision
             </div>
             <p style={{ margin: 0, fontSize: '0.94rem', fontWeight: 400, lineHeight: 1.5, color: 'var(--color-secondary-text)' }}>

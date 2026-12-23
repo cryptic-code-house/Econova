@@ -118,16 +118,16 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           gap: 1.35rem;
           transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
         }
-        .eco-svc-code { color: var(--color-cobalt); transition: color 0.2s ease; }
-        .eco-svc-title { color: var(--color-brand-navy); transition: color 0.2s ease; }
-        .eco-svc-copy { color: var(--color-secondary-text); transition: color 0.2s ease; }
-        .eco-svc-list { color: var(--color-secondary-text); transition: color 0.2s ease; }
-        .eco-svc-app { color: var(--color-muted-text); transition: color 0.2s ease; }
+        .eco-svc-code { color: var(--color-slate-grey); transition: color 0.2s ease; }
+        .eco-svc-title { color: var(--color-navy); transition: color 0.2s ease; }
+        .eco-svc-copy { color: var(--color-charcoal); transition: color 0.2s ease; }
+        .eco-svc-list { color: var(--color-charcoal); transition: color 0.2s ease; }
+        .eco-svc-app { color: var(--color-slate-grey); transition: color 0.2s ease; }
         .eco-svc-badge {
           padding: 0.22rem 0.6rem;
           border-radius: 4px;
-          background-color: rgba(245, 130, 32, 0.14);
-          color: var(--color-accent-muted);
+          background-color: var(--color-surface-subtle);
+          color: var(--color-navy);
           font-family: var(--font-mono);
           font-size: 0.64rem;
           font-weight: 500;
@@ -145,9 +145,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           display: inline-flex;
           align-items: center;
           gap: 0.35rem;
-          background: rgba(245, 130, 32, 0.12);
-          border: 1px solid rgba(245, 130, 32, 0.35);
-          color: var(--color-brand-navy);
+          background: var(--color-surface-subtle);
+          border: 1px solid var(--color-border);
+          color: var(--color-navy);
           font-family: var(--font-mono);
           font-size: 0.72rem;
           font-weight: 500;
@@ -157,34 +157,34 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
         .eco-service-card:hover {
-          background-color: var(--color-brand-navy);
-          border-color: var(--color-brand-navy);
-          color: #ffffff;
+          background-color: var(--color-navy);
+          border-color: var(--color-navy);
+          color: var(--color-on-dark-text);
         }
         .eco-service-card:hover .eco-svc-title {
-          color: #ffffff;
+          color: var(--color-on-dark-text);
         }
         .eco-service-card:hover .eco-svc-code {
-          color: var(--color-accent-bright);
+          color: var(--color-amber);
         }
         .eco-service-card:hover .eco-svc-copy,
         .eco-service-card:hover .eco-svc-list {
-          color: rgba(248, 250, 252, 0.88);
+          color: rgba(248, 249, 250, 0.88);
         }
         .eco-service-card:hover .eco-svc-app {
-          color: rgba(248, 250, 252, 0.7);
+          color: var(--color-on-dark-muted);
         }
         .eco-service-card:hover .eco-svc-badge {
-          background-color: var(--color-accent);
-          color: var(--color-brand-navy-deep);
+          background-color: var(--color-amber);
+          color: var(--color-on-amber-text);
         }
         .eco-service-card:hover .eco-svc-footer {
-          border-top-color: rgba(248, 250, 252, 0.18);
+          border-top-color: var(--color-border-dark);
         }
         .eco-service-card:hover .eco-svc-arrow {
-          background-color: var(--color-accent);
-          border-color: var(--color-accent);
-          color: var(--color-brand-navy-deep);
+          background-color: var(--color-amber);
+          border-color: var(--color-amber);
+          color: var(--color-on-amber-text);
         }
       `}</style>
     </section>

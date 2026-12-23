@@ -101,7 +101,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ reducedMotion })
                     backgroundClip: 'content-box',
                     border: 'none',
                     borderRadius: '2px',
-                    backgroundColor: idx <= activePhase ? 'var(--color-accent)' : 'rgba(15, 43, 91, 0.14)',
+                    backgroundColor: idx <= activePhase ? 'var(--color-amber)' : 'var(--color-border)',
                     transition: 'background-color 0.25s ease',
                   }}
                 />
@@ -174,7 +174,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ reducedMotion })
                 </div>
                 <div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', marginBottom: '0.5rem' }}>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--color-cobalt)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 500 }}>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--color-slate-grey)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 500 }}>
                       {step.phase}
                     </span>
                     <h3 style={{ fontSize: 'var(--text-h3)', fontWeight: 500, letterSpacing: '-0.025em', lineHeight: 1.2, margin: 0, color: 'var(--color-brand-navy)' }}>
