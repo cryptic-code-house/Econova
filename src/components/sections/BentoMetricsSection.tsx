@@ -135,13 +135,14 @@ export const BentoMetricsSection: React.FC<BentoMetricsSectionProps> = ({ reduce
             gap: 'clamp(0.9rem, 1.4vw, 1.25rem)',
           }}
         >
-          {/* Row 1: 80+ Projects & 600 kW Installed Capacity */}
+          {/* Row 1: 80+ Projects & 600 kW Installed Capacity (Primary Navy Focal Cards) */}
           {topRowStats.map((stat) => (
             <div
               key={stat.label}
               style={{
-                backgroundColor: 'var(--color-surface-elevated)',
-                border: '1px solid var(--color-border)',
+                backgroundColor: 'var(--color-navy)',
+                color: 'var(--color-on-dark-text)',
+                border: '1px solid var(--color-navy)',
                 borderRadius: 'var(--radius-bento)',
                 padding: 'clamp(1.6rem, 2.8vw, 2.4rem)',
                 minHeight: '215px',
@@ -167,7 +168,7 @@ export const BentoMetricsSection: React.FC<BentoMetricsSectionProps> = ({ reduce
                     letterSpacing: '-0.045em',
                     lineHeight: 1,
                     whiteSpace: 'nowrap',
-                    color: 'var(--color-brand-navy)',
+                    color: 'var(--color-amber)',
                   }}
                 >
                   <AnimatedStatValue
@@ -185,7 +186,7 @@ export const BentoMetricsSection: React.FC<BentoMetricsSectionProps> = ({ reduce
                     fontSize: '0.68rem',
                     fontWeight: 500,
                     letterSpacing: '0.08em',
-                    color: 'var(--color-accent-muted)',
+                    color: 'var(--color-on-dark-muted)',
                     textTransform: 'uppercase',
                   }}
                 >
@@ -194,10 +195,10 @@ export const BentoMetricsSection: React.FC<BentoMetricsSectionProps> = ({ reduce
               </div>
 
               <div>
-                <h3 style={{ fontSize: 'var(--text-h4)', fontWeight: 500, letterSpacing: '-0.02em', margin: '0 0 0.4rem', color: 'var(--color-brand-navy)' }}>
+                <h3 style={{ fontSize: 'var(--text-h4)', fontWeight: 500, letterSpacing: '-0.02em', margin: '0 0 0.4rem', color: 'var(--color-on-dark-text)' }}>
                   {stat.label}
                 </h3>
-                <p style={{ margin: 0, fontSize: '0.92rem', fontWeight: 400, color: 'var(--color-secondary-text)', lineHeight: 1.48, maxWidth: '36ch' }}>
+                <p style={{ margin: 0, fontSize: '0.92rem', fontWeight: 400, color: 'var(--color-on-dark-muted)', lineHeight: 1.48, maxWidth: '36ch' }}>
                   {stat.detail}
                 </p>
               </div>

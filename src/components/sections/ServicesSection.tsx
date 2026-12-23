@@ -108,8 +108,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         .eco-service-card {
           height: 100%;
           background-color: var(--color-surface-elevated);
-          color: var(--color-brand-navy);
+          color: var(--color-navy);
           border: 1px solid var(--color-border);
+          border-top: 3px solid var(--color-navy);
           border-radius: var(--radius-card-sm);
           padding: clamp(1.45rem, 2.2vw, 1.9rem);
           display: flex;
@@ -159,6 +160,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         .eco-service-card:hover {
           background-color: var(--color-navy);
           border-color: var(--color-navy);
+          border-top-color: var(--color-amber);
           color: var(--color-on-dark-text);
         }
         .eco-service-card:hover .eco-svc-title {
