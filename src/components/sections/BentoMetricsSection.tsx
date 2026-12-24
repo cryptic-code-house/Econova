@@ -131,16 +131,15 @@ export const BentoMetricsSection: React.FC<BentoMetricsSectionProps> = ({ reduce
           {/* Row 1: Balanced 3-Column KPI Cards (No Empty Space) */}
           <div className="eco-bento-kpis">
             {stats.map((stat, idx) => {
-              const isDark = idx < 2;
-              const bg = idx === 0 ? 'var(--color-brand-blue)' : idx === 1 ? 'var(--color-deep-blue)' : 'var(--color-cool-grey)';
-              const fg = isDark ? 'var(--color-on-dark-text)' : 'var(--color-brand-navy)';
+              const bg = idx % 2 === 0 ? 'var(--color-brand-blue)' : 'var(--color-deep-blue)';
+              const fg = 'var(--color-on-dark-text)';
               return (
                 <div
                   key={stat.label}
                   style={{
                     backgroundColor: bg,
                     color: fg,
-                    border: isDark ? '1px solid transparent' : '1px solid var(--color-border)',
+                    border: '1px solid transparent',
                     borderRadius: 'var(--radius-bento)',
                     padding: 'clamp(1.5rem, 2.5vw, 2.15rem)',
                     display: 'flex',
