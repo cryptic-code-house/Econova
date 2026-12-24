@@ -35,10 +35,10 @@ export const MaharashtraMap: React.FC = () => {
         </span>
       </div>
 
-      <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', minHeight: 165 }}>
+      <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', maxHeight: 240, minHeight: 165 }}>
         <svg viewBox="0 0 100 92" style={{ width: '100%', height: '100%', overflow: 'visible' }}>
           {dots.map((pt, i) => (
-            <circle key={i} cx={pt.x} cy={pt.y} r="0.65" fill="rgba(16, 42, 67, 0.16)" />
+            <circle key={i} cx={pt.x} cy={pt.y} r="0.65" fill="rgba(31, 62, 122, 0.16)" />
           ))}
 
           {MAHARASHTRA_NODES.filter((n) => !n.isHq).map((node) => (
@@ -48,7 +48,7 @@ export const MaharashtraMap: React.FC = () => {
               y1={48}
               x2={node.x}
               y2={node.y}
-              stroke="rgba(242, 140, 40, 0.6)"
+              stroke="rgba(245, 130, 32, 0.65)"
               strokeWidth="0.5"
               strokeDasharray="1.5 1.5"
             />
@@ -67,19 +67,19 @@ export const MaharashtraMap: React.FC = () => {
                   cx={node.x}
                   cy={node.y}
                   r={active ? 4.4 : 3}
-                  fill={active ? 'rgba(242, 140, 40, 0.24)' : 'rgba(16, 42, 67, 0.12)'}
+                  fill={active ? 'rgba(245, 130, 32, 0.24)' : 'rgba(31, 62, 122, 0.12)'}
                 />
                 <circle
                   cx={node.x}
                   cy={node.y}
                   r={active ? 1.9 : 1.4}
-                  fill={active ? '#FF7300' : '#102A43'}
+                  fill={active ? '#F58220' : '#1F3E7A'}
                 />
                 <text
                   x={node.x}
                   y={node.y - 3.6}
                   textAnchor="middle"
-                  fill={active ? '#C84E00' : '#102A43'}
+                  fill={active ? '#E06F0F' : '#1F3E7A'}
                   fontSize="3.2"
                   fontFamily="IBM Plex Mono, monospace"
                   fontWeight={active ? 600 : 500}

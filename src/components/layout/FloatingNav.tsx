@@ -133,19 +133,19 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
 
   const navBarShadow =
     surface === 'dark'
-      ? 'inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 6px 20px rgba(11, 31, 51, 0.3)'
-      : 'inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 0 0 1px var(--color-border), 0 6px 18px rgba(16, 42, 67, 0.08)';
+      ? 'inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 6px 20px rgba(15, 23, 32, 0.3)'
+      : 'inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 0 0 1px var(--color-border), 0 6px 18px rgba(15, 23, 32, 0.08)';
 
   const lensBackground =
     hoveredIdx !== null
       ? 'var(--color-amber)'
       : surface === 'dark'
         ? 'rgba(255, 255, 255, 0.1)'
-        : 'rgba(16, 42, 67, 0.05)';
+        : 'rgba(31, 62, 122, 0.06)';
 
   const lensShadow =
     hoveredIdx !== null
-      ? 'inset 0 1px 0 0 rgba(255, 255, 255, 0.28), 0 2px 10px rgba(255, 115, 0, 0.28)'
+      ? 'inset 0 1px 0 0 rgba(255, 255, 255, 0.28), 0 2px 10px rgba(245, 130, 32, 0.28)'
       : surface === 'dark'
         ? 'inset 0 1px 0 0 rgba(255, 255, 255, 0.2)'
         : 'inset 0 1px 0 0 rgba(255, 255, 255, 0.6)';
@@ -196,7 +196,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
               WebkitBackdropFilter: 'blur(14px) saturate(150%)',
               color: 'var(--color-navy)',
               fontFamily: 'var(--font-display)',
-              boxShadow: '0 4px 12px rgba(11, 31, 51, 0.12)',
+              boxShadow: '0 4px 12px rgba(15, 23, 32, 0.12)',
               transition:
                 'background-color 0.35s var(--ease-expo-out), color 0.35s var(--ease-expo-out), filter 0.25s ease',
             }}
@@ -415,7 +415,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
             position: 'fixed',
             inset: 0,
             zIndex: 45,
-            backgroundColor: 'rgba(11, 31, 51, 0.97)',
+            backgroundColor: 'rgba(15, 23, 32, 0.97)',
             backdropFilter: 'blur(18px)',
             WebkitBackdropFilter: 'blur(18px)',
             display: 'flex',

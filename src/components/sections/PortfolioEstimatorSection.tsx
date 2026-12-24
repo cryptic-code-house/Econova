@@ -86,7 +86,7 @@ export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps>
                         justifyContent: 'center',
                         padding: '0.32rem 0.65rem',
                         borderRadius: '4px',
-                        backgroundColor: isOpen ? 'var(--color-amber)' : 'rgba(255, 115, 0, 0.12)',
+                        backgroundColor: isOpen ? 'var(--color-amber)' : 'rgba(245, 130, 32, 0.12)',
                         color: isOpen ? 'var(--color-on-amber-text)' : 'var(--color-amber-ink)',
                         fontFamily: 'var(--font-mono)',
                         fontSize: '0.88rem',

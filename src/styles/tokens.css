@@ -1,62 +1,72 @@
 :root {
   /* ==========================================================================
-     Econova Navy Blue & Solar Orange Corporate Colour System
+     Econova Approved Brand Colour Palette
      ========================================================================== */
-  --color-navy: #102A43;
-  --color-navy-deep: #0B1F33;
-  --color-charcoal: #202B36;
-  --color-amber: #FF7300;
-  --color-amber-hover: #E66200;
-  --color-amber-ink: #C84E00;
-  --color-warm-white: #FFFFFF;
-  --color-soft-stone: #F4F6F8;
-  --color-slate-grey: #64748B;
+  --color-brand-blue: #1F3E7A;
+  --color-deep-blue: #17305F;
+  --color-dark-base: #0F1720;
+  --color-soft-navy: #17212F;
+  --color-solar-orange: #F58220;
+  --color-orange-hover: #E06F0F;
+  --color-cool-grey: #F2F4F7;
+  --color-white: #FFFFFF;
+
+  /* Core Aliases */
+  --color-navy: var(--color-brand-blue);
+  --color-navy-deep: var(--color-dark-base);
+  --color-charcoal: var(--color-dark-base);
+  --color-amber: var(--color-solar-orange);
+  --color-amber-hover: var(--color-orange-hover);
+  --color-amber-ink: var(--color-orange-hover);
+  --color-warm-white: var(--color-white);
+  --color-soft-stone: var(--color-cool-grey);
+  --color-slate-grey: rgba(23, 33, 47, 0.68);
 
   /* Semantic Brand Aliases */
-  --color-brand-navy: var(--color-navy);
-  --color-brand-navy-deep: var(--color-navy-deep);
-  --color-cobalt: var(--color-navy);
-  --color-accent: var(--color-amber);
-  --color-accent-bright: var(--color-amber);
-  --color-accent-muted: var(--color-amber-ink);
+  --color-brand-navy: var(--color-brand-blue);
+  --color-brand-navy-deep: var(--color-deep-blue);
+  --color-cobalt: var(--color-brand-blue);
+  --color-accent: var(--color-solar-orange);
+  --color-accent-bright: var(--color-solar-orange);
+  --color-accent-muted: var(--color-orange-hover);
 
-  /* Clean White & Light Grey Surfaces */
-  --color-primary-background: var(--color-warm-white);
-  --color-secondary-background: var(--color-soft-stone);
-  --color-surface-elevated: #FFFFFF;
-  --color-surface-subtle: var(--color-soft-stone);
-  --color-light-background: var(--color-warm-white);
-  --color-light-surface: var(--color-soft-stone);
+  /* Clean White & Cool Light Grey Surfaces */
+  --color-primary-background: var(--color-white);
+  --color-secondary-background: var(--color-cool-grey);
+  --color-surface-elevated: var(--color-white);
+  --color-surface-subtle: var(--color-cool-grey);
+  --color-light-background: var(--color-white);
+  --color-light-surface: var(--color-cool-grey);
 
   /* Typography Ink Tokens */
-  --color-primary-text: var(--color-charcoal);
-  --color-secondary-text: var(--color-charcoal);
-  --color-muted-text: var(--color-slate-grey);
-  --color-kpi-text: var(--color-slate-grey);
-  --color-ink-dark: var(--color-navy);
-  --color-ink-dark-secondary: var(--color-charcoal);
-  --color-ink-dark-muted: var(--color-slate-grey);
-  --color-on-dark-text: #FFFFFF;
-  --color-on-dark-muted: rgba(255, 255, 255, 0.78);
-  --color-on-amber-text: var(--color-charcoal);
+  --color-primary-text: var(--color-dark-base);
+  --color-secondary-text: var(--color-soft-navy);
+  --color-muted-text: rgba(23, 33, 47, 0.68);
+  --color-kpi-text: rgba(23, 33, 47, 0.68);
+  --color-ink-dark: var(--color-brand-blue);
+  --color-ink-dark-secondary: var(--color-soft-navy);
+  --color-ink-dark-muted: rgba(23, 33, 47, 0.68);
+  --color-on-dark-text: var(--color-white);
+  --color-on-dark-muted: rgba(255, 255, 255, 0.8);
+  --color-on-amber-text: var(--color-dark-base);
 
   /* Borders & Hairlines */
-  --color-border: rgba(16, 42, 67, 0.13);
-  --color-border-strong: rgba(16, 42, 67, 0.26);
+  --color-border: rgba(31, 62, 122, 0.14);
+  --color-border-strong: rgba(31, 62, 122, 0.28);
   --color-border-dark: rgba(255, 255, 255, 0.16);
-  --color-border-light: rgba(16, 42, 67, 0.13);
+  --color-border-light: rgba(31, 62, 122, 0.14);
 
   /* Scrims & Overlays */
-  --color-scrim-mobile: linear-gradient(180deg, rgba(11, 31, 51, 0.68) 0%, rgba(11, 31, 51, 0.48) 44%, rgba(11, 31, 51, 0.88) 100%);
-  --color-scrim-desktop: linear-gradient(90deg, rgba(11, 31, 51, 0.88) 0%, rgba(11, 31, 51, 0.5) 45%, rgba(11, 31, 51, 0.14) 78%), linear-gradient(180deg, rgba(11, 31, 51, 0.42) 0%, transparent 26%, transparent 74%, rgba(11, 31, 51, 0.72) 100%);
-  --color-backdrop: rgba(11, 31, 51, 0.62);
+  --color-scrim-mobile: linear-gradient(180deg, rgba(15, 23, 32, 0.66) 0%, rgba(15, 23, 32, 0.46) 44%, rgba(15, 23, 32, 0.88) 100%);
+  --color-scrim-desktop: linear-gradient(90deg, rgba(15, 23, 32, 0.88) 0%, rgba(15, 23, 32, 0.5) 45%, rgba(15, 23, 32, 0.14) 78%), linear-gradient(180deg, rgba(15, 23, 32, 0.4) 0%, transparent 26%, transparent 74%, rgba(15, 23, 32, 0.72) 100%);
+  --color-backdrop: rgba(15, 23, 32, 0.62);
 
   /* Navigation Surface Tokens */
-  --color-nav-dark-bg: rgba(16, 42, 67, 0.86);
+  --color-nav-dark-bg: rgba(15, 23, 32, 0.86);
   --color-nav-light-bg: rgba(255, 255, 255, 0.94);
   --color-nav-brand-pill: rgba(255, 255, 255, 0.97);
-  --color-button: var(--color-accent);
-  --color-interactive: var(--color-amber-hover);
+  --color-button: var(--color-solar-orange);
+  --color-interactive: var(--color-orange-hover);
 
   /* ==========================================================================
      Typography System

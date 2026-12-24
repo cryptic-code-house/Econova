@@ -25,7 +25,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
         {/* Unified Deep Navy Footer Card with Logo Badge & Solar Amber CTAs */}
         <div
           style={{
-            backgroundColor: 'var(--color-navy)',
+            backgroundColor: 'var(--color-dark-base)',
             color: 'var(--color-on-dark-text)',
             borderRadius: '20px',
             padding: 'clamp(2rem, 3.5vw, 3.5rem)',

@@ -63,7 +63,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         paddingBottom: isMobile ? '1.35rem' : 'clamp(1.5rem, 3.2vh, 2.5rem)',
         overflow: 'hidden',
         isolation: 'isolate',
-        backgroundColor: 'var(--color-brand-navy-deep)',
+        backgroundColor: 'var(--color-dark-base)',
       }}
     >
       {/* VIDEO A: Contained Background Product Overview */}
@@ -174,7 +174,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             letterSpacing: '-0.015em',
             maxWidth: '370px',
             margin: 0,
-            textShadow: '0 1px 10px rgba(11, 31, 51, 0.5)',
+            textShadow: '0 1px 10px rgba(15, 23, 32, 0.5)',
           }}
         >
           {BRAND.homepageDescription}
