@@ -138,17 +138,17 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
 
   const lensBackground =
     hoveredIdx !== null
-      ? surface === 'dark'
-        ? 'rgba(255, 255, 255, 0.15)'
-        : 'rgba(16, 42, 67, 0.08)'
+      ? 'var(--color-amber)'
       : surface === 'dark'
         ? 'rgba(255, 255, 255, 0.1)'
         : 'rgba(16, 42, 67, 0.05)';
 
   const lensShadow =
-    surface === 'dark'
-      ? 'inset 0 1px 0 0 rgba(255, 255, 255, 0.2)'
-      : 'inset 0 1px 0 0 rgba(255, 255, 255, 0.6)';
+    hoveredIdx !== null
+      ? 'inset 0 1px 0 0 rgba(255, 255, 255, 0.28), 0 2px 10px rgba(255, 115, 0, 0.28)'
+      : surface === 'dark'
+        ? 'inset 0 1px 0 0 rgba(255, 255, 255, 0.2)'
+        : 'inset 0 1px 0 0 rgba(255, 255, 255, 0.6)';
 
   const brandBg = 'var(--color-amber)';
   const brandFg = 'var(--color-on-amber-text)';
@@ -277,6 +277,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
 
             {NAV_ITEMS.map((item, idx) => {
               const isActive = activeId === item.id;
+              const isHovered = hoveredIdx === idx;
               const isHighlighted = targetIdx === idx;
               return (
                 <button
@@ -299,14 +300,14 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
                     border: 'none',
                     borderRadius: '9999px',
                     background: 'transparent',
-                    color: itemTextColor,
+                    color: isHovered ? 'var(--color-on-amber-text)' : itemTextColor,
                     opacity: isHighlighted ? 1 : 0.72,
                     fontFamily: 'var(--font-display)',
                     fontSize: '0.76rem',
-                    fontWeight: isActive ? 500 : 400,
+                    fontWeight: isHovered || isActive ? 500 : 400,
                     letterSpacing: '-0.01em',
                     whiteSpace: 'nowrap',
-                    transition: 'color 0.3s var(--ease-expo-out), opacity 0.24s ease',
+                    transition: 'color 0.25s var(--ease-expo-out), opacity 0.24s ease',
                   }}
                 >
                   {item.label}
