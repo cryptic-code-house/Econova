@@ -152,7 +152,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
 
   const brandBg = 'var(--color-amber)';
   const brandFg = 'var(--color-on-amber-text)';
-  const itemTextColor = isInverted ? 'var(--color-navy)' : 'var(--color-on-dark-text)';
+  const itemTextColor = isInverted ? 'var(--color-white)' : 'var(--color-on-dark-text)';
 
   return (
     <>
@@ -194,7 +194,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
               backgroundColor: 'var(--color-nav-brand-pill)',
               backdropFilter: 'blur(14px) saturate(150%)',
               WebkitBackdropFilter: 'blur(14px) saturate(150%)',
-              color: 'var(--color-navy)',
+              color: 'var(--color-white)',
               fontFamily: 'var(--font-display)',
               boxShadow: '0 4px 12px rgba(15, 23, 32, 0.12)',
               transition:
@@ -365,7 +365,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
               borderRadius: '9999px',
               border: 'none',
               background: mobileOpen ? 'var(--color-surface-elevated)' : navBarBackground,
-              color: mobileOpen ? 'var(--color-navy)' : itemTextColor,
+              color: mobileOpen ? 'var(--color-white)' : itemTextColor,
               backdropFilter: 'blur(16px) saturate(165%)',
               WebkitBackdropFilter: 'blur(16px) saturate(165%)',
               boxShadow: navBarShadow,

@@ -79,7 +79,7 @@ export const MaharashtraMap: React.FC = () => {
                   x={node.x}
                   y={node.y - 3.6}
                   textAnchor="middle"
-                  fill={active ? '#E06F0F' : '#1F3E7A'}
+                  fill={active ? '#E06F0F' : '#FFFFFF'}
                   fontSize="3.2"
                   fontFamily="IBM Plex Mono, monospace"
                   fontWeight={active ? 600 : 500}

@@ -162,7 +162,7 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
           overflowY: 'auto',
           overscrollBehavior: 'contain',
           backgroundColor: 'var(--color-surface-elevated)',
-          color: 'var(--color-navy)',
+          color: 'var(--color-white)',
           borderLeft: '1px solid var(--color-border)',
           padding: 'clamp(1.5rem, 3vw, 2.5rem)',
           display: 'flex',

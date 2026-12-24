@@ -424,7 +424,7 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: 'var(--color-navy)',
+                color: 'var(--color-white)',
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.8rem',
               }}

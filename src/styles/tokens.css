@@ -23,7 +23,7 @@
   --color-slate-grey: rgba(23, 33, 47, 0.68);
 
   /* Semantic Brand Aliases */
-  --color-brand-navy: var(--color-brand-blue);
+  --color-brand-navy: var(--color-white);
   --color-brand-navy-deep: var(--color-deep-blue);
   --color-cobalt: var(--color-brand-blue);
   --color-accent: var(--color-solar-orange);
@@ -43,7 +43,7 @@
   --color-secondary-text: var(--color-soft-navy);
   --color-muted-text: rgba(23, 33, 47, 0.68);
   --color-kpi-text: rgba(23, 33, 47, 0.68);
-  --color-ink-dark: var(--color-brand-blue);
+  --color-ink-dark: var(--color-white);
   --color-ink-dark-secondary: var(--color-soft-navy);
   --color-ink-dark-muted: rgba(23, 33, 47, 0.68);
   --color-on-dark-text: var(--color-white);
