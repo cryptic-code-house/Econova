@@ -25,6 +25,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
             <EyebrowLabel>EPC Process</EyebrowLabel>
           </div>
           <h2
+            className="scroll-unblur"
             style={{
               fontSize: 'var(--text-h2-compact)',
               fontWeight: 300,
@@ -59,6 +60,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
                 {step.number}
               </div>
               <h3
+                className="scroll-unblur"
                 style={{
                   fontSize: 'var(--text-h3)',
                   fontWeight: 500,
@@ -71,6 +73,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
                 {step.title}
               </h3>
               <p
+                className="scroll-unblur"
                 style={{
                   margin: 0,
                   fontSize: '0.9rem',

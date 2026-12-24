@@ -30,7 +30,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           <div style={{ marginBottom: '0.85rem' }}>
             <EyebrowLabel>Solutions</EyebrowLabel>
           </div>
-          <h2 style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, lineHeight: 1.167, letterSpacing: '-0.04em', margin: 0, maxWidth: '640px', color: 'var(--color-brand-navy)' }}>
+          <h2 className="scroll-unblur" style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, lineHeight: 1.167, letterSpacing: '-0.04em', margin: 0, maxWidth: '640px', color: 'var(--color-brand-navy)' }}>
             Solar systems for every load profile.
           </h2>
         </div>
@@ -39,10 +39,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           {SOLAR_SERVICES.map((svc: SolarService) => (
             <article key={svc.id} className="eco-service-card">
               <div>
-                <h3 className="eco-svc-title" style={{ fontSize: 'var(--text-h3)', fontWeight: 500, letterSpacing: '-0.025em', lineHeight: 1.22, margin: '0 0 0.65rem' }}>
+                <h3 className="eco-svc-title scroll-unblur" style={{ fontSize: 'var(--text-h3)', fontWeight: 500, letterSpacing: '-0.025em', lineHeight: 1.22, margin: '0 0 0.65rem' }}>
                   {svc.title}
                 </h3>
-                <p className="eco-svc-copy" style={{ margin: 0, fontSize: 'var(--text-body)', fontWeight: 400, lineHeight: 1.5 }}>
+                <p className="eco-svc-copy scroll-unblur" style={{ margin: 0, fontSize: 'var(--text-body)', fontWeight: 400, lineHeight: 1.5 }}>
                   {svc.description}
                 </p>
               </div>

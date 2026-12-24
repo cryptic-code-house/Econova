@@ -25,6 +25,7 @@ export const ManifestoSection: React.FC<ManifestoSectionProps> = () => {
           <EyebrowLabel dotColor="var(--color-accent)">Who We Are</EyebrowLabel>
 
           <p
+            className="scroll-unblur"
             style={{
               fontSize: 'var(--text-manifesto)',
               fontWeight: 300,

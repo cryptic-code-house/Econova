@@ -123,7 +123,7 @@ export const BentoMetricsSection: React.FC<BentoMetricsSectionProps> = ({ reduce
           <div style={{ marginBottom: '0.85rem' }}>
             <EyebrowLabel>Track Record &amp; Regional Footprint</EyebrowLabel>
           </div>
-          <h2 style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.167, margin: 0, color: 'var(--color-brand-navy)' }}>
+          <h2 className="scroll-unblur" style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.167, margin: 0, color: 'var(--color-brand-navy)' }}>
             Solar EPC Expertise Across Maharashtra.
           </h2>
         </div>

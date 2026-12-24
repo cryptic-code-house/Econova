@@ -4,6 +4,7 @@ import { HeroSection } from './components/sections/HeroSection';
 import { ManifestoSection } from './components/sections/ManifestoSection';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { useMediaQuery } from './hooks/useMediaQuery';
+import { useScrollUnblur } from './hooks/useScrollUnblur';
 import type { AssessmentPrefill } from './state/sceneStore';
 import type { CustomerSegment } from './utils/solarCalculations';
 import { trackConversion } from './utils/analytics';
@@ -35,6 +36,7 @@ export function App() {
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
 
   const { scrollTo } = useSmoothScroll(reducedMotion);
+  useScrollUnblur(reducedMotion);
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerPrefill, setDrawerPrefill] = useState<AssessmentPrefill | null>(null);

@@ -43,6 +43,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
                 {BRAND.tagline}
               </span>
               <h2
+                className="scroll-unblur"
                 style={{
                   fontSize: 'clamp(1.6rem, 2.5vw, 2.35rem)',
                   fontWeight: 300,

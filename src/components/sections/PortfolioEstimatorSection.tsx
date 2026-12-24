@@ -39,7 +39,7 @@ export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps>
               <div style={{ marginBottom: '0.85rem' }}>
                 <EyebrowLabel>Sample EPC Portfolio</EyebrowLabel>
               </div>
-              <h2 style={{ fontSize: 'var(--text-h2)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.167, margin: 0 }}>
+              <h2 className="scroll-unblur" style={{ fontSize: 'var(--text-h2)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.167, margin: 0 }}>
                 Representative Ahilyanagar deployments.
               </h2>
             </div>

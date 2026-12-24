@@ -187,7 +187,21 @@ input[type='range'].solar-range::-webkit-slider-thumb:hover {
   transform: scale(1.15);
 }
 
+/* Scroll-driven text unblur */
+.scroll-unblur {
+  --unblur: 0;
+  filter: blur(calc((1 - var(--unblur)) * 7px));
+  opacity: calc(0.28 + var(--unblur) * 0.72);
+  transform: translateY(calc((1 - var(--unblur)) * 10px));
+  will-change: filter, opacity, transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .scroll-unblur {
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
   *,
   *::before,
   *::after {
