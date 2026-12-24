@@ -48,6 +48,9 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
     [segment, monthlyBillInr, roofAreaSqFt]
   );
 
+  const maxRoofSlider = segment === 'Residential' ? 4000 : 35000;
+  const neededAreaForFullBill = result.billDrivenKw * 100;
+
   const whatsappUrl = useMemo(
     () =>
       buildWhatsAppEstimateUrl(BRAND.whatsappDigits, {
@@ -85,33 +88,38 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
           </h3>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
-          {(['Industrial', 'Commercial', 'Residential'] as CustomerSegment[]).map((seg) => (
-            <button
-              key={seg}
-              type="button"
-              onClick={() => handleSegmentChange(seg)}
-              style={{
-                padding: '0.5rem 0.95rem',
-                borderRadius: 'var(--radius-button)',
-                border: '1px solid',
-                borderColor: segment === seg ? 'var(--color-amber)' : 'var(--color-border)',
-                backgroundColor: segment === seg ? 'var(--color-amber)' : 'var(--color-surface-elevated)',
-                color: segment === seg ? 'var(--color-on-amber-text)' : 'var(--color-charcoal)',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.72rem',
-                fontWeight: 500,
-              }}
-            >
-              {seg}
-            </button>
-          ))}
+        <div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--color-muted-text)', marginBottom: '0.45rem', textTransform: 'uppercase' }}>
+            1. Property Type
+          </div>
+          <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+            {(['Industrial', 'Commercial', 'Residential'] as CustomerSegment[]).map((seg) => (
+              <button
+                key={seg}
+                type="button"
+                onClick={() => handleSegmentChange(seg)}
+                style={{
+                  padding: '0.5rem 0.95rem',
+                  borderRadius: 'var(--radius-button)',
+                  border: '1px solid',
+                  borderColor: segment === seg ? 'var(--color-amber)' : 'var(--color-border)',
+                  backgroundColor: segment === seg ? 'var(--color-amber)' : 'var(--color-surface-elevated)',
+                  color: segment === seg ? 'var(--color-on-amber-text)' : 'var(--color-charcoal)',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.72rem',
+                  fontWeight: 500,
+                }}
+              >
+                {seg}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.88rem', marginBottom: '0.5rem' }}>
-            <span style={{ color: 'var(--color-secondary-text)' }}>Monthly Electricity Bill</span>
-            <strong style={{ fontFamily: 'var(--font-mono)', fontWeight: 500, color: 'var(--color-brand-navy)' }}>₹{monthlyBillInr.toLocaleString('en-IN')}</strong>
+            <span style={{ color: 'var(--color-secondary-text)' }}>2. Monthly Electricity Bill</span>
+            <strong style={{ fontFamily: 'var(--font-mono)', fontWeight: 500, color: 'var(--color-brand-navy)' }}>₹{monthlyBillInr.toLocaleString('en-IN')} / mo</strong>
           </div>
           <input
             type="range"
@@ -127,7 +135,7 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
 
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.88rem', marginBottom: '0.5rem' }}>
-            <span style={{ color: 'var(--color-secondary-text)' }}>Shadow-Free Roof / Land Area</span>
+            <span style={{ color: 'var(--color-secondary-text)' }}>3. Open Roof / Land Area</span>
             <strong style={{ fontFamily: 'var(--font-mono)', fontWeight: 500, color: 'var(--color-brand-navy)' }}>{roofAreaSqFt.toLocaleString('en-IN')} sq.ft</strong>
           </div>
           <input
@@ -135,15 +143,51 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
             aria-label="Shadow-free roof or land area in square feet"
             className="solar-range"
             min={segment === 'Residential' ? 200 : 1000}
-            max={segment === 'Residential' ? 4000 : 35000}
+            max={maxRoofSlider}
             step={segment === 'Residential' ? 100 : 500}
             value={roofAreaSqFt}
             onChange={(e) => setRoofAreaSqFt(Number(e.target.value))}
           />
+          {result.isRoofLimited && (
+            <div
+              style={{
+                marginTop: '0.6rem',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.5rem',
+                fontSize: '0.78rem',
+                color: 'var(--color-amber-ink)',
+                lineHeight: 1.4,
+              }}
+            >
+              <span>
+                Roof area caps size at {result.maxRoofKw} kW (need {neededAreaForFullBill.toLocaleString('en-IN')} sq.ft for full bill).
+              </span>
+              <button
+                type="button"
+                onClick={() => setRoofAreaSqFt(Math.min(maxRoofSlider, neededAreaForFullBill))}
+                style={{
+                  padding: '0.28rem 0.65rem',
+                  borderRadius: 'var(--radius-button)',
+                  border: '1px solid var(--color-amber)',
+                  backgroundColor: 'var(--color-amber)',
+                  color: 'var(--color-on-amber-text)',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.68rem',
+                  fontWeight: 500,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                Fit full bill
+              </button>
+            </div>
+          )}
         </div>
 
         <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--color-muted-text)', lineHeight: 1.48 }}>
-          Indicative estimate at ~₹{result.tariffInrPerKwh}/kWh tariff, 1,500 kWh/kW/year, and 100 sq.ft/kW. Actual cost, savings, payback, and subsidy eligibility depend on site conditions, DISCOM tariffs, current policy, and final engineering specs.
+          Based on ~₹{result.tariffInrPerKwh}/unit tariff and ~100 sq.ft per kW. Final sizing is confirmed during site audit.
         </p>
       </div>
 
@@ -168,34 +212,35 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
               {result.recommendedKw} kW
             </div>
             {result.isRoofLimited && (
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-on-dark-muted)', marginTop: '0.25rem' }}>
-                Sized to fit available roof area (max {result.maxRoofKw} kW)
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--color-on-dark-muted)', marginTop: '0.25rem' }}>
+                Capped by roof space ({result.maxRoofKw} kW max)
               </div>
             )}
           </div>
           <div style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--color-on-dark-muted)' }}>
-            <div>Area Used: {result.requiredAreaSqFt.toLocaleString('en-IN')} sq.ft</div>
+            <div>Space Used: {result.requiredAreaSqFt.toLocaleString('en-IN')} sq.ft</div>
             <div>Payback: ~{result.estimatedPaybackYears} yrs</div>
           </div>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-on-dark-muted)' }}>EST. ANNUAL SAVINGS</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-on-dark-muted)' }}>EST. YEARLY SAVINGS</div>
             <div style={{ fontSize: '1.25rem', fontWeight: 500 }}>₹{result.estimatedAnnualSavingsInr.toLocaleString('en-IN')}</div>
+            <div style={{ fontSize: '0.74rem', color: 'var(--color-on-dark-muted)' }}>~₹{Math.round(result.estimatedAnnualSavingsInr / 12).toLocaleString('en-IN')} / mo</div>
           </div>
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-on-dark-muted)' }}>ANNUAL GENERATION</div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 500 }}>{result.annualUnitsKwh.toLocaleString('en-IN')} kWh</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-on-dark-muted)' }}>POWER GENERATED / YR</div>
+            <div style={{ fontSize: '1.25rem', fontWeight: 500 }}>{result.annualUnitsKwh.toLocaleString('en-IN')} units</div>
           </div>
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-on-dark-muted)' }}>CO₂ OFFSET / YEAR</div>
-            <div style={{ fontSize: '1.15rem', fontWeight: 500 }}>{result.co2OffsetTonsPerYear} tons</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-on-dark-muted)' }}>CARBON SAVED / YR</div>
+            <div style={{ fontSize: '1.15rem', fontWeight: 500 }}>{result.co2OffsetTonsPerYear} tons CO₂</div>
           </div>
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-on-dark-muted)' }}>PM SURYA GHAR SUBSIDY</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-on-dark-muted)' }}>GOVT. SUBSIDY</div>
             <div style={{ fontSize: '1.15rem', fontWeight: 500, color: result.subsidyInr > 0 ? 'var(--color-on-dark-text)' : 'var(--color-on-dark-muted)' }}>
-              {result.subsidyInr > 0 ? `₹${result.subsidyInr.toLocaleString('en-IN')}` : 'N/A (C&I)'}
+              {result.subsidyInr > 0 ? `₹${result.subsidyInr.toLocaleString('en-IN')}` : 'Homes only'}
             </div>
           </div>
         </div>
