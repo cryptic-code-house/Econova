@@ -1,6 +1,5 @@
 import React from 'react';
 import { EPC_PROCESS_STEPS } from '../../data/epcProcess';
-import { EyebrowLabel } from '../ui/EyebrowLabel';
 
 interface ProcessSectionProps {
   reducedMotion?: boolean;
@@ -21,9 +20,6 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
     >
       <div className="container-arch">
         <div style={{ marginBottom: 'clamp(2rem, 3.5vw, 3rem)' }}>
-          <div style={{ marginBottom: '0.85rem' }}>
-            <EyebrowLabel>EPC Process</EyebrowLabel>
-          </div>
           <h2
             className="scroll-unblur"
             style={{

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { BRAND } from '../../data/brand';
 import { MaharashtraMap } from '../ui/MaharashtraMap';
-import { EyebrowLabel } from '../ui/EyebrowLabel';
 
 const completedTargets = new Set<string>();
 
@@ -119,9 +118,6 @@ export const BentoMetricsSection: React.FC<BentoMetricsSectionProps> = ({ reduce
     >
       <div className="container-arch">
         <div style={{ marginBottom: 'clamp(2rem, 3.5vw, 2.75rem)' }}>
-          <div style={{ marginBottom: '0.85rem' }}>
-            <EyebrowLabel>Track Record &amp; Regional Footprint</EyebrowLabel>
-          </div>
           <h2 className="scroll-unblur" style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.167, margin: 0, color: 'var(--color-brand-navy)' }}>
             Solar EPC Expertise Across Maharashtra.
           </h2>

@@ -173,9 +173,9 @@ export const AssessmentDrawer: React.FC<AssessmentDrawerProps> = ({
       >
         <div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.75rem' }}>
-            <span className="eyebrow-label" style={{ color: 'var(--color-slate-grey)' }}>
+            <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 500, color: 'var(--color-brand-navy)' }}>
               Site Assessment Request
-            </span>
+            </h3>
             <button
               type="button"
               aria-label="Close assessment drawer"

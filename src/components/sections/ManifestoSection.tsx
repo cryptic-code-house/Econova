@@ -1,5 +1,4 @@
 import React from 'react';
-import { EyebrowLabel } from '../ui/EyebrowLabel';
 import { BRAND } from '../../data/brand';
 
 interface ManifestoSectionProps {
@@ -22,7 +21,16 @@ export const ManifestoSection: React.FC<ManifestoSectionProps> = () => {
     >
       <div className="container-arch">
         <div className="eco-manifesto-top">
-          <EyebrowLabel dotColor="var(--color-accent)">Who We Are</EyebrowLabel>
+          <h2
+            style={{
+              fontSize: '0.95rem',
+              fontWeight: 500,
+              margin: 0,
+              color: 'var(--color-secondary-text)',
+            }}
+          >
+            Who We Are
+          </h2>
 
           <p
             className="scroll-unblur"

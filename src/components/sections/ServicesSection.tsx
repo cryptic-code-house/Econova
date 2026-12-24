@@ -1,7 +1,6 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { SOLAR_SERVICES, type SolarService } from '../../data/services';
-import { EyebrowLabel } from '../ui/EyebrowLabel';
 import type { CustomerSegment } from '../../utils/solarCalculations';
 
 interface ServicesSectionProps {
@@ -27,9 +26,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
     >
       <div className="container-arch">
         <div style={{ marginBottom: 'clamp(2rem, 3.5vw, 3rem)' }}>
-          <div style={{ marginBottom: '0.85rem' }}>
-            <EyebrowLabel>Solutions</EyebrowLabel>
-          </div>
           <h2 className="scroll-unblur" style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, lineHeight: 1.167, letterSpacing: '-0.04em', margin: 0, maxWidth: '640px', color: 'var(--color-brand-navy)' }}>
             Solar systems for every load profile.
           </h2>

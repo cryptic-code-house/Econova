@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { PORTFOLIO_PROJECTS } from '../../data/portfolio';
 import { SolarEstimator } from '../ui/SolarEstimator';
-import { EyebrowLabel } from '../ui/EyebrowLabel';
 import type { AssessmentPrefill } from '../../state/sceneStore';
 import type { CustomerSegment } from '../../utils/solarCalculations';
 
@@ -34,18 +33,10 @@ export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps>
       <div className="container-arch" style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', gap: 'clamp(3.5rem, 6.5vw, 5.5rem)' }}>
         {/* Verified Featured Deployments */}
         <div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1.25rem', marginBottom: '2.5rem' }}>
-            <div>
-              <div style={{ marginBottom: '0.85rem' }}>
-                <EyebrowLabel>Sample EPC Portfolio</EyebrowLabel>
-              </div>
-              <h2 className="scroll-unblur" style={{ fontSize: 'var(--text-h2)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.167, margin: 0 }}>
-                Representative Ahilyanagar deployments.
-              </h2>
-            </div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-label)', color: 'var(--color-ink-dark-muted)' }}>
-              INDUSTRIAL · COMMERCIAL · RESIDENTIAL
-            </div>
+          <div style={{ marginBottom: '2.5rem' }}>
+            <h2 className="scroll-unblur" style={{ fontSize: 'var(--text-h2)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.167, margin: 0 }}>
+              Representative Ahilyanagar deployments.
+            </h2>
           </div>
 
           <div>

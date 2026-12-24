@@ -80,16 +80,13 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         <div>
-          <span className="eyebrow-label" style={{ color: 'var(--color-slate-grey)', marginBottom: '0.65rem' }}>
-            Capacity &amp; ROI Estimator
-          </span>
           <h3 style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.15, margin: 0, color: 'var(--color-brand-navy)' }}>
             Size your solar plant in seconds.
           </h3>
         </div>
 
         <div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--color-muted-text)', marginBottom: '0.45rem', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--color-muted-text)', marginBottom: '0.45rem', fontWeight: 500 }}>
             1. Property Type
           </div>
           <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
@@ -205,7 +202,7 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: '1px solid var(--color-border-dark)', paddingBottom: '1rem' }}>
           <div>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-on-dark-muted)' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 500, color: 'var(--color-on-dark-muted)' }}>
               Recommended Plant Size
             </span>
             <div style={{ fontSize: 'clamp(2.4rem, 4vw, 3.2rem)', fontWeight: 300, letterSpacing: '-0.04em', color: 'var(--color-on-dark-text)', lineHeight: 1.05 }}>
@@ -225,20 +222,20 @@ export const SolarEstimator: React.FC<SolarEstimatorProps> = ({
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-on-dark-muted)' }}>EST. YEARLY SAVINGS</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--color-on-dark-muted)' }}>Est. Yearly Savings</div>
             <div style={{ fontSize: '1.25rem', fontWeight: 500 }}>₹{result.estimatedAnnualSavingsInr.toLocaleString('en-IN')}</div>
             <div style={{ fontSize: '0.74rem', color: 'var(--color-on-dark-muted)' }}>~₹{Math.round(result.estimatedAnnualSavingsInr / 12).toLocaleString('en-IN')} / mo</div>
           </div>
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-on-dark-muted)' }}>POWER GENERATED / YR</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--color-on-dark-muted)' }}>Power Generated / Yr</div>
             <div style={{ fontSize: '1.25rem', fontWeight: 500 }}>{result.annualUnitsKwh.toLocaleString('en-IN')} units</div>
           </div>
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-on-dark-muted)' }}>CARBON SAVED / YR</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--color-on-dark-muted)' }}>Carbon Saved / Yr</div>
             <div style={{ fontSize: '1.15rem', fontWeight: 500 }}>{result.co2OffsetTonsPerYear} tons CO₂</div>
           </div>
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-on-dark-muted)' }}>GOVT. SUBSIDY</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--color-on-dark-muted)' }}>Govt. Subsidy</div>
             <div style={{ fontSize: '1.15rem', fontWeight: 500, color: result.subsidyInr > 0 ? 'var(--color-on-dark-text)' : 'var(--color-on-dark-muted)' }}>
               {result.subsidyInr > 0 ? `₹${result.subsidyInr.toLocaleString('en-IN')}` : 'Homes only'}
             </div>

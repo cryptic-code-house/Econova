@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { EyebrowLabel } from '../ui/EyebrowLabel';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -353,9 +352,6 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
         {/* Mobile Top Stage Copy (renders above video in dedicated mobile layout) */}
         {isMobile && useScrollScrub && (
           <div className="container-arch" style={{ position: 'relative', zIndex: 2, flexShrink: 0, color: 'var(--color-brand-navy)' }}>
-            <div style={{ marginBottom: '0.28rem' }}>
-              <EyebrowLabel dotColor="var(--color-amber)">{currentStage.eyebrow}</EyebrowLabel>
-            </div>
             <h2
               style={{
                 fontSize: 'clamp(1.22rem, 5.2vw, 1.55rem)',
@@ -476,9 +472,6 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
                 color: 'var(--color-on-dark-text)',
               }}
             >
-              <div style={{ marginBottom: '0.4rem' }}>
-                <EyebrowLabel dotColor="var(--color-amber)">{currentStage.eyebrow}</EyebrowLabel>
-              </div>
               <h2
                 style={{
                   fontSize: 'var(--text-h3)',
@@ -632,9 +625,6 @@ export const SolarVideoSection: React.FC<SolarVideoSectionProps> = ({
         ) : (
           /* Reduced-Motion Clean Chapter Stepper Fallback */
           <div className="container-arch" style={{ paddingTop: '1.35rem', color: 'var(--color-brand-navy)' }}>
-            <div style={{ marginBottom: '0.45rem' }}>
-              <EyebrowLabel dotColor="var(--color-amber)">{currentStage.eyebrow}</EyebrowLabel>
-            </div>
             <h2
               style={{
                 fontSize: 'var(--text-h2-compact)',

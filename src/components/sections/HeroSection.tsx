@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { BRAND } from '../../data/brand';
-import { EyebrowLabel } from '../ui/EyebrowLabel';
 
 interface HeroSectionProps {
   onExploreFilm: () => void;
@@ -120,10 +119,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         }}
       >
         <div style={{ maxWidth: '580px' }}>
-          <div style={{ marginBottom: '1.15rem', color: 'var(--color-on-dark-text)' }}>
-            <EyebrowLabel dotColor="var(--color-on-dark-text)">{BRAND.tagline}</EyebrowLabel>
-          </div>
-
           <h1
             style={{
               fontSize: 'var(--text-hero)',
@@ -207,12 +202,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           }}
         >
           <div>
-            <span
-              className="eyebrow-label"
-              style={{ '--dot-color': 'var(--color-on-amber-text)', color: 'var(--color-on-amber-text)', fontSize: '0.68rem', marginBottom: '0.25rem' } as React.CSSProperties}
-            >
-              Product Breakdown
-            </span>
             <div style={{ fontSize: '0.96rem', fontWeight: 500, letterSpacing: '-0.02em' }}>
               Scroll Solar Architecture
             </div>

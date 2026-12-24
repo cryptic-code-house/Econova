@@ -36,12 +36,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
         >
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '2.75rem' }}>
             <div>
-              <span
-                className="eyebrow-label"
-                style={{ '--dot-color': 'var(--color-on-dark-text)', color: 'var(--color-on-dark-muted)', marginBottom: '1rem' } as React.CSSProperties}
-              >
-                {BRAND.tagline}
-              </span>
               <h2
                 className="scroll-unblur"
                 style={{
@@ -142,7 +136,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1.25rem', fontSize: '0.88rem' }}>
               <div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-on-dark-muted)', marginBottom: '0.35rem' }}>
+                <div style={{ fontSize: '0.78rem', fontWeight: 500, color: 'var(--color-on-dark-muted)', marginBottom: '0.35rem' }}>
                   Direct Desk
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontWeight: 400 }}>
@@ -163,7 +157,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAssessment }) 
                 </div>
               </div>
               <div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-on-dark-muted)', marginBottom: '0.35rem' }}>
+                <div style={{ fontSize: '0.78rem', fontWeight: 500, color: 'var(--color-on-dark-muted)', marginBottom: '0.35rem' }}>
                   Primary Reach
                 </div>
                 <div style={{ display: 'inline-flex', alignItems: 'flex-start', gap: '0.4rem', fontWeight: 400, color: 'var(--color-on-dark-text)' }}>
