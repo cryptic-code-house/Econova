@@ -1,23 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import {
-  MAHARASHTRA_BORDER_LON_LAT,
-  MAHARASHTRA_NODES,
-  projectMaharashtra,
-} from '../../data/maharashtraMap';
-
-function isPointInPolygon(x: number, y: number, poly: { x: number; y: number }[]): boolean {
-  let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const xi = poly[i].x;
-    const yi = poly[i].y;
-    const xj = poly[j].x;
-    const yj = poly[j].y;
-
-    const intersect = yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi;
-    if (intersect) inside = !inside;
-  }
-  return inside;
-}
+import { MAHARASHTRA_DOTS, MAHARASHTRA_NODES } from '../../data/maharashtraMap';
 
 export const MaharashtraMap: React.FC = () => {
   const [selectedId, setSelectedId] = useState<string>('ahilyanagar');
@@ -32,25 +14,6 @@ export const MaharashtraMap: React.FC = () => {
     []
   );
 
-  const { dots, outlinePath } = useMemo(() => {
-    const poly = MAHARASHTRA_BORDER_LON_LAT.map(([lon, lat]) => projectMaharashtra(lon, lat));
-    const path =
-      poly
-        .map((pt, idx) => `${idx === 0 ? 'M' : 'L'} ${pt.x} ${pt.y}`)
-        .join(' ') + ' Z';
-
-    const pts: { x: number; y: number }[] = [];
-    const step = 2.15;
-    for (let gx = 4; gx <= 96; gx += step) {
-      for (let gy = 4; gy <= 78; gy += step) {
-        if (isPointInPolygon(gx, gy, poly)) {
-          pts.push({ x: Number(gx.toFixed(2)), y: Number(gy.toFixed(2)) });
-        }
-      }
-    }
-    return { dots: pts, outlinePath: path };
-  }, []);
-
   return (
     <div className="eco-map-layout">
       <div
@@ -64,22 +27,14 @@ export const MaharashtraMap: React.FC = () => {
         }}
       >
         <svg
-          viewBox="0 0 100 82"
+          viewBox="0 0 100 83"
           preserveAspectRatio="xMidYMid meet"
           style={{ width: '100%', height: '100%', overflow: 'visible' }}
           role="img"
           aria-label="Maharashtra operational reach map showing Ahilyanagar, Pune, Nashik, and Chhatrapati Sambhajinagar"
         >
-          <path
-            d={outlinePath}
-            fill="rgba(31, 62, 122, 0.05)"
-            stroke="rgba(31, 62, 122, 0.25)"
-            strokeWidth="0.4"
-            strokeLinejoin="round"
-          />
-
-          {dots.map((pt, i) => (
-            <circle key={i} cx={pt.x} cy={pt.y} r="0.52" fill="rgba(31, 62, 122, 0.34)" />
+          {MAHARASHTRA_DOTS.map(([dx, dy], i) => (
+            <circle key={i} cx={dx} cy={dy} r="0.52" fill="rgba(31, 62, 122, 0.42)" />
           ))}
 
           {MAHARASHTRA_NODES.filter((n) => !n.isHq).map((node) => (
@@ -98,11 +53,27 @@ export const MaharashtraMap: React.FC = () => {
           {MAHARASHTRA_NODES.map((node) => {
             const active = node.id === selected.id;
             const labelOffsetY =
-              node.id === 'pune' ? 4.4 : node.id === 'ahilyanagar' ? 4.2 : -3.2;
+              node.id === 'pune'
+                ? 5.0
+                : node.id === 'ahilyanagar'
+                  ? 2.8
+                  : node.id === 'sambhajinagar'
+                    ? -3.0
+                    : -3.2;
             const labelOffsetX =
-              node.id === 'sambhajinagar' ? 2.5 : node.id === 'nashik' ? -1.5 : 0;
+              node.id === 'sambhajinagar'
+                ? 2.2
+                : node.id === 'ahilyanagar'
+                  ? 3.2
+                  : node.id === 'nashik'
+                    ? -1.5
+                    : 0;
             const textAnchor =
-              node.id === 'sambhajinagar' ? 'start' : node.id === 'nashik' ? 'end' : 'middle';
+              node.id === 'sambhajinagar' || node.id === 'ahilyanagar'
+                ? 'start'
+                : node.id === 'nashik'
+                  ? 'end'
+                  : 'middle';
 
             return (
               <g
