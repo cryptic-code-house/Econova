@@ -145,182 +145,79 @@ export const BentoMetricsSection: React.FC<BentoMetricsSectionProps> = ({ reduce
                 border: '1px solid var(--color-navy)',
                 borderRadius: 'var(--radius-bento)',
                 padding: 'clamp(1.6rem, 2.8vw, 2.4rem)',
-                minHeight: '215px',
+                minHeight: '175px',
                 overflow: 'hidden',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                gap: '1.5rem',
+                gap: '1.15rem',
               }}
             >
               <div
                 style={{
-                  display: 'flex',
-                  alignItems: 'baseline',
-                  justifyContent: 'space-between',
-                  gap: '1rem',
+                  fontSize: 'clamp(2.75rem, 4.4vw, 4.25rem)',
+                  fontWeight: 300,
+                  letterSpacing: '-0.045em',
+                  lineHeight: 1,
+                  whiteSpace: 'nowrap',
+                  color: 'var(--color-on-dark-text)',
                 }}
               >
-                <div
-                  style={{
-                    fontSize: 'clamp(2.75rem, 4.4vw, 4.25rem)',
-                    fontWeight: 300,
-                    letterSpacing: '-0.045em',
-                    lineHeight: 1,
-                    whiteSpace: 'nowrap',
-                    color: 'var(--color-on-dark-text)',
-                  }}
-                >
-                  <AnimatedStatValue
-                    statKey={stat.label}
-                    target={stat.target}
-                    suffix={stat.suffix}
-                    durationMs={stat.durationMs}
-                    shouldStart={statsTriggered}
-                    reducedMotion={reducedMotion}
-                  />
-                </div>
-                <span
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.68rem',
-                    fontWeight: 500,
-                    letterSpacing: '0.08em',
-                    color: 'var(--color-on-dark-muted)',
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  {stat.label.includes('Projects') ? '01 · PORTFOLIO' : '02 · CAPACITY'}
-                </span>
+                <AnimatedStatValue
+                  statKey={stat.label}
+                  target={stat.target}
+                  suffix={stat.suffix}
+                  durationMs={stat.durationMs}
+                  shouldStart={statsTriggered}
+                  reducedMotion={reducedMotion}
+                />
               </div>
 
-              <div>
-                <h3 style={{ fontSize: 'var(--text-h4)', fontWeight: 500, letterSpacing: '-0.02em', margin: '0 0 0.4rem', color: 'var(--color-on-dark-text)' }}>
-                  {stat.label}
-                </h3>
-                <p style={{ margin: 0, fontSize: '0.92rem', fontWeight: 400, color: 'var(--color-on-dark-muted)', lineHeight: 1.48, maxWidth: '36ch' }}>
-                  {stat.detail}
-                </p>
-              </div>
+              <h3 style={{ fontSize: 'var(--text-h4)', fontWeight: 500, letterSpacing: '-0.02em', margin: 0, color: 'var(--color-on-dark-text)' }}>
+                {stat.label}
+              </h3>
             </div>
           ))}
 
-          {/* Row 2, Col 1: 3+ yrs Experience + Complete EPC Scope */}
+          {/* Row 2, Col 1: 3+ yrs Experience */}
           <div
             style={{
+              backgroundColor: 'var(--color-surface-elevated)',
+              border: '1px solid var(--color-border)',
+              borderRadius: 'var(--radius-bento)',
+              padding: 'clamp(1.6rem, 2.8vw, 2.4rem)',
               display: 'flex',
               flexDirection: 'column',
-              gap: 'clamp(0.9rem, 1.4vw, 1.25rem)',
+              justifyContent: 'space-between',
+              gap: '1.25rem',
             }}
           >
             <div
               style={{
-                flex: 1,
-                backgroundColor: 'var(--color-surface-elevated)',
-                border: '1px solid var(--color-border)',
-                borderRadius: 'var(--radius-bento)',
-                padding: 'clamp(1.5rem, 2.8vw, 2.4rem)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: '1.25rem',
+                fontSize: 'clamp(2.75rem, 4.4vw, 4.25rem)',
+                fontWeight: 300,
+                letterSpacing: '-0.045em',
+                lineHeight: 1,
+                whiteSpace: 'nowrap',
+                color: 'var(--color-brand-navy)',
               }}
             >
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'baseline',
-                  justifyContent: 'space-between',
-                  gap: '1rem',
-                }}
-              >
-                <div
-                  style={{
-                    fontSize: 'clamp(2.75rem, 4.4vw, 4.25rem)',
-                    fontWeight: 300,
-                    letterSpacing: '-0.045em',
-                    lineHeight: 1,
-                    whiteSpace: 'nowrap',
-                    color: 'var(--color-brand-navy)',
-                  }}
-                >
-                  <AnimatedStatValue
-                    statKey={experienceStat.label}
-                    target={experienceStat.target}
-                    suffix={experienceStat.suffix}
-                    durationMs={experienceStat.durationMs}
-                    shouldStart={statsTriggered}
-                    reducedMotion={reducedMotion}
-                  />
-                </div>
-                <span
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.68rem',
-                    fontWeight: 500,
-                    letterSpacing: '0.08em',
-                    color: 'var(--color-accent-muted)',
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  03 · TRACK RECORD
-                </span>
-              </div>
-              <div>
-                <h3 style={{ fontSize: 'var(--text-h4)', fontWeight: 500, letterSpacing: '-0.02em', margin: '0 0 0.4rem', color: 'var(--color-brand-navy)' }}>
-                  {experienceStat.label}
-                </h3>
-                <p style={{ margin: 0, fontSize: '0.92rem', fontWeight: 400, color: 'var(--color-secondary-text)', lineHeight: 1.48, maxWidth: '38ch' }}>
-                  {experienceStat.detail}
-                </p>
-              </div>
+              <AnimatedStatValue
+                statKey={experienceStat.label}
+                target={experienceStat.target}
+                suffix={experienceStat.suffix}
+                durationMs={experienceStat.durationMs}
+                shouldStart={statsTriggered}
+                reducedMotion={reducedMotion}
+              />
             </div>
-
-            <div
-              style={{
-                backgroundColor: 'var(--color-surface-elevated)',
-                border: '1px solid var(--color-border)',
-                borderRadius: 'var(--radius-bento)',
-                padding: 'clamp(1.5rem, 2.8vw, 2.25rem)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: '1.1rem',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                <span className="eyebrow-label" style={{ color: 'var(--color-slate-grey)' }}>
-                  Complete EPC Scope
-                </span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', fontWeight: 500, color: 'var(--color-accent-muted)' }}>
-                  END-TO-END
-                </span>
-              </div>
-
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-                  gap: '0.55rem',
-                }}
-              >
-                {BRAND.capabilities.map((cap) => (
-                  <div
-                    key={cap}
-                    style={{
-                      padding: '0.55rem 0.75rem',
-                      borderRadius: '6px',
-                      backgroundColor: 'var(--color-surface-subtle)',
-                      border: '1px solid var(--color-border)',
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.7rem',
-                      color: 'var(--color-brand-navy)',
-                    }}
-                  >
-                    {cap}
-                  </div>
-                ))}
-              </div>
+            <div>
+              <h3 style={{ fontSize: 'var(--text-h4)', fontWeight: 500, letterSpacing: '-0.02em', margin: '0 0 0.35rem', color: 'var(--color-brand-navy)' }}>
+                {experienceStat.label}
+              </h3>
+              <p style={{ margin: 0, fontSize: '0.9rem', fontWeight: 400, color: 'var(--color-secondary-text)', lineHeight: 1.48 }}>
+                {experienceStat.detail}
+              </p>
             </div>
           </div>
 

@@ -1,65 +1,10 @@
 import React, { useState } from 'react';
-import { Camera, ChevronDown, ChevronUp } from 'lucide-react';
-import { PORTFOLIO_PROJECTS, type PortfolioProject } from '../../data/portfolio';
+import { ChevronDown, ChevronUp } from 'lucide-react';
+import { PORTFOLIO_PROJECTS } from '../../data/portfolio';
 import { SolarEstimator } from '../ui/SolarEstimator';
 import { EyebrowLabel } from '../ui/EyebrowLabel';
 import type { AssessmentPrefill } from '../../state/sceneStore';
 import type { CustomerSegment } from '../../utils/solarCalculations';
-
-const ProjectPhotoSlot: React.FC<{ project: PortfolioProject }> = ({ project }) => {
-  const [imgFailed, setImgFailed] = useState(false);
-
-  if (project.photoPath && !imgFailed) {
-    return (
-      <div
-        style={{
-          borderRadius: '10px',
-          overflow: 'hidden',
-          border: '1px solid var(--color-border-light)',
-          aspectRatio: '16 / 10',
-          backgroundColor: 'var(--color-surface-subtle)',
-        }}
-      >
-        <img
-          src={project.photoPath}
-          alt={`${project.capacityKw} kW ${project.title} in ${project.location}`}
-          onError={() => setImgFailed(true)}
-          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div
-      role="region"
-      aria-label={`Installation photo placeholder for ${project.title}`}
-      style={{
-        borderRadius: '10px',
-        border: '1px dashed var(--color-border-strong)',
-        backgroundColor: 'var(--color-surface-elevated)',
-        aspectRatio: '16 / 10',
-        padding: '1rem',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-      }}
-    >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: '0.64rem', letterSpacing: '0.04em', color: 'var(--color-slate-grey)' }}>
-        <span>INSTALLATION DOCUMENTATION</span>
-        <Camera size={14} aria-hidden="true" />
-      </div>
-      <div>
-        <div style={{ fontSize: '0.84rem', fontWeight: 500, color: 'var(--color-brand-navy)', marginBottom: '0.2rem' }}>
-          {project.capacityKw} kW · {project.category} Installation
-        </div>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-muted-text)', lineHeight: 1.4 }}>
-          {project.location} — Verified site photography pending client upload
-        </div>
-      </div>
-    </div>
-  );
-};
 
 interface PortfolioEstimatorSectionProps {
   onLockSpecs: (prefill: AssessmentPrefill) => void;
@@ -168,45 +113,31 @@ export const PortfolioEstimatorSection: React.FC<PortfolioEstimatorSectionProps>
                     <div
                       className="eco-project-reveal"
                       style={{
-                        paddingBottom: '1.75rem',
+                        paddingBottom: '1.5rem',
                         paddingRight: '0.75rem',
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))',
-                        gap: '1.35rem',
-                        alignItems: 'start',
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        justifyContent: 'space-between',
+                        gap: '1.25rem',
+                        alignItems: 'center',
                       }}
                     >
-                      <ProjectPhotoSlot project={project} />
+                      <p style={{ margin: 0, maxWidth: '54ch', fontSize: 'var(--text-body)', fontWeight: 300, color: 'var(--color-ink-dark-muted)', lineHeight: 1.48, letterSpacing: '-0.02em' }}>
+                        {project.summary}
+                      </p>
 
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                        <p style={{ margin: 0, fontSize: 'var(--text-body)', fontWeight: 300, color: 'var(--color-ink-dark-muted)', lineHeight: 1.48, letterSpacing: '-0.02em' }}>
-                          {project.summary}
-                        </p>
-                        <div style={{ fontSize: '0.86rem', fontWeight: 300 }}>
-                          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: 'var(--color-ink-dark-muted)', marginBottom: '0.22rem' }}>
-                            ENGINEERING ARCHITECTURE
-                          </div>
-                          <div>{project.architecture}</div>
+                      <div style={{ display: 'flex', gap: '1.75rem', flexWrap: 'wrap', fontFamily: 'var(--font-mono)', fontSize: '0.78rem' }}>
+                        <div>
+                          <div style={{ fontSize: '0.64rem', color: 'var(--color-ink-dark-muted)' }}>CAPACITY</div>
+                          <strong>{project.capacityKw} kW</strong>
                         </div>
-                      </div>
-
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                        <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontFamily: 'var(--font-mono)', fontSize: '0.76rem' }}>
-                          <div>
-                            <div style={{ fontSize: '0.64rem', color: 'var(--color-ink-dark-muted)' }}>CAPACITY</div>
-                            <strong>{project.capacityKw} kW</strong>
-                          </div>
-                          <div>
-                            <div style={{ fontSize: '0.64rem', color: 'var(--color-ink-dark-muted)' }}>EST. YIELD</div>
-                            <strong>{project.annualYieldMwh}</strong>
-                          </div>
-                          <div>
-                            <div style={{ fontSize: '0.64rem', color: 'var(--color-ink-dark-muted)' }}>EST. CO₂ OFFSET</div>
-                            <strong>{project.co2OffsetTons}</strong>
-                          </div>
+                        <div>
+                          <div style={{ fontSize: '0.64rem', color: 'var(--color-ink-dark-muted)' }}>EST. YIELD</div>
+                          <strong>{project.annualYieldMwh}</strong>
                         </div>
-                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.64rem', color: 'var(--color-ink-dark-muted)', lineHeight: 1.4 }}>
-                          {project.methodologyNote}
+                        <div>
+                          <div style={{ fontSize: '0.64rem', color: 'var(--color-ink-dark-muted)' }}>CO₂ OFFSET</div>
+                          <strong>{project.co2OffsetTons}</strong>
                         </div>
                       </div>
                     </div>

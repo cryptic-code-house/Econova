@@ -17,12 +17,6 @@ const ProcessSection = lazy(() =>
 const ServicesSection = lazy(() =>
   import('./components/sections/ServicesSection').then((m) => ({ default: m.ServicesSection }))
 );
-const AuthorityStrip = lazy(() =>
-  import('./components/ui/AuthorityStrip').then((m) => ({ default: m.AuthorityStrip }))
-);
-const FluxBannerSection = lazy(() =>
-  import('./components/sections/FluxBannerSection').then((m) => ({ default: m.FluxBannerSection }))
-);
 const BentoMetricsSection = lazy(() =>
   import('./components/sections/BentoMetricsSection').then((m) => ({ default: m.BentoMetricsSection }))
 );
@@ -97,12 +91,6 @@ export function App() {
           <ServicesSection
             onEstimateSegment={handleEstimateSegment}
             reducedMotion={reducedMotion}
-          />
-
-          <AuthorityStrip />
-
-          <FluxBannerSection
-            onNavigateProjects={() => scrollTo('#projects', -20)}
           />
 
           <BentoMetricsSection reducedMotion={reducedMotion} />

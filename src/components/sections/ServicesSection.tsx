@@ -26,55 +26,28 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
       }}
     >
       <div className="container-arch">
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1.5rem', marginBottom: 'clamp(2.25rem, 4vw, 3.5rem)' }}>
-          <div>
-            <div style={{ marginBottom: '0.85rem' }}>
-              <EyebrowLabel>Our Expertise</EyebrowLabel>
-            </div>
-            <h2 style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, lineHeight: 1.167, letterSpacing: '-0.04em', margin: 0, maxWidth: '640px', color: 'var(--color-brand-navy)' }}>
-              Engineered solar architectures across every load profile.
-            </h2>
+        <div style={{ marginBottom: 'clamp(2rem, 3.5vw, 3rem)' }}>
+          <div style={{ marginBottom: '0.85rem' }}>
+            <EyebrowLabel>Solutions</EyebrowLabel>
           </div>
-          <p style={{ margin: 0, maxWidth: '370px', color: 'var(--color-secondary-text)', fontSize: 'var(--text-body)', fontWeight: 400, lineHeight: 1.45 }}>
-            From multi-hundred kW industrial sheds to subsidy-backed residential rooftops under PM Surya Ghar: Muft Bijli Yojana.
-          </p>
+          <h2 style={{ fontSize: 'var(--text-h2-compact)', fontWeight: 300, lineHeight: 1.167, letterSpacing: '-0.04em', margin: 0, maxWidth: '640px', color: 'var(--color-brand-navy)' }}>
+            Solar systems for every load profile.
+          </h2>
         </div>
 
         <div className="eco-services-grid">
           {SOLAR_SERVICES.map((svc: SolarService) => (
             <article key={svc.id} className="eco-service-card">
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                  <span className="eco-svc-code" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', fontWeight: 500 }}>
-                    {svc.code} · {svc.tagline}
-                  </span>
-                  {svc.badge && (
-                    <span className="eco-svc-badge">
-                      {svc.badge}
-                    </span>
-                  )}
-                </div>
-
                 <h3 className="eco-svc-title" style={{ fontSize: 'var(--text-h3)', fontWeight: 500, letterSpacing: '-0.025em', lineHeight: 1.22, margin: '0 0 0.65rem' }}>
                   {svc.title}
                 </h3>
-                <p className="eco-svc-copy" style={{ margin: '0 0 1.05rem', fontSize: 'var(--text-body)', fontWeight: 400, lineHeight: 1.45 }}>
+                <p className="eco-svc-copy" style={{ margin: 0, fontSize: 'var(--text-body)', fontWeight: 400, lineHeight: 1.5 }}>
                   {svc.description}
                 </p>
-
-                <ul style={{ margin: 0, padding: '0 0 0 1rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.86rem' }}>
-                  {svc.highlights.map((h) => (
-                    <li key={h} className="eco-svc-list">
-                      {h}
-                    </li>
-                  ))}
-                </ul>
               </div>
 
-              <div className="eco-svc-footer">
-                <span className="eco-svc-app" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem' }}>
-                  {svc.applications.split(',')[0]}
-                </span>
+              <div className="eco-svc-footer" style={{ justifyContent: 'flex-end' }}>
                 <button
                   type="button"
                   onClick={() => onEstimateSegment(svc.segment)}
